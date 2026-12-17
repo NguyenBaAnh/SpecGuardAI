@@ -1,0 +1,23 @@
+@startuml
+hide footbox
+participant "Member" as P0
+participant "API" as P1
+participant "DB" as P2
+participant "Broker" as P3
+participant "Worker" as P4
+participant "Gemini" as P5
+P0 -> P1: 1. Analyze PR
+P1 -> P2: 2. Check + job/outbox
+P2 --> P1: 3. Commit job
+P1 --> P0: 4. 202 + jobId
+P1 -> P3: 5. Publish outbox
+P3 -> P4: 6. Deliver jobId
+P4 -> P2: 7. Claim + load context
+P4 -> P5: 8. Analyze context
+P5 --> P4: 9. JSON result
+P4 -> P2: 10. Save result + status
+P4 --> P3: 11. ACK after commit
+P0 -> P1: 12. Poll job
+P1 -> P2: 13. Read status
+P1 --> P0: 14. Result / status
+@enduml

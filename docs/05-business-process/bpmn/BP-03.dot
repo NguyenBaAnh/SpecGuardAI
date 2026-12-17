@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="Start", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+a [shape="box", style="rounded,filled", label="«user task»\nYêu cầu đồng bộ PR\n[Thành viên]"];
+b [shape="box", style="rounded,filled", label="«service task»\nKiểm tra quyền; gọi API đọc, phân trang\n[Hệ thống]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nAPI thành công?"];
+c [shape="box", style="rounded,filled", label="«service task»\nUpsert metadata, review, commit\n[Hệ thống]"];
+h [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nBase/head SHA mới?"];
+d [shape="box", style="rounded,filled", label="«service task»\nTạo snapshot; đánh dấu stale\n[Hệ thống]"];
+e [shape="box", style="rounded,filled", label="«service task»\nHiển thị diff và thời điểm sync\n[Hệ thống]"];
+x [shape="box", style="rounded,filled", label="«service task»\nGiữ dữ liệu cũ; báo lỗi\n[Hệ thống]"];
+z [shape="doublecircle", label="End", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+s -> a [label=""];
+a -> b [label=""];
+b -> g [label=""];
+g -> c [label="Có"];
+g -> x [label="Không"];
+c -> h [label=""];
+h -> d [label="Có"];
+h -> e [label="Không"];
+d -> e [label=""];
+e -> z [label=""];
+x -> z [label=""];
+}

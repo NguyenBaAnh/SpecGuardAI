@@ -1,0 +1,17 @@
+﻿ID,Scenario,Expected
+UX-01,Điều hướng đăng nhập theo role,Mở đúng workspace
+UX-02,Developer mở Admin,Không có menu và bị từ chối route
+UX-03,Lead duyệt spec IN_REVIEW,Chuyển APPROVED; khóa sửa
+UX-04,Tạo version mới,DRAFT; không ghi đè lịch sử
+UX-05,Đồng bộ và lọc PR,Danh sách đúng filter
+UX-06,Analyze PR,Job chuyển trạng thái
+UX-07,Commit mới,STALE hiển thị; khóa export
+UX-08,Accept chưa xác minh expected,Nút không khả dụng
+UX-09,Accept sau xác minh,ACCEPTED
+UX-10,Sửa test đã duyệt,Revision tăng; PENDING
+UX-11,Xung đột ETag,"Giữ input, đề nghị reload"
+UX-12,Coverage thiếu dữ liệu,N/A
+UX-13,Tab/keyboard/focus,"Có focus rõ, không mắc kẹt"
+UX-14,Viewport mobile,Không cắt nội dung chính
+UX-15,Diff chứa HTML,Render dạng text
+UX-16,API timeout,Thông báo và retry phù hợp

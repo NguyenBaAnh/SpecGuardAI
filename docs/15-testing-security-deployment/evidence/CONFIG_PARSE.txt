@@ -1,0 +1,7 @@
+PASS YAML parsing docker-compose.yml
+PASS YAML parsing docker-compose.frontend.yml
+PASS YAML parsing docker-compose.deploy.yml
+PASS YAML parsing .github/workflows/ci-cd.yml
+PASS XML parse backend/pom.xml
+PASS JSON parse frontend/package-lock.json
+Not equivalent to docker compose config, nginx -t, or GitHub Actions validation.

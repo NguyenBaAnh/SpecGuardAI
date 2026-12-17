@@ -1,0 +1,65 @@
+x-runtime: &runtime
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+services:
+  db:
+    <<: *runtime
+    image: postgres:16
+    environment:
+      POSTGRES_DB: specguard
+      POSTGRES_USER: ${DATABASE_USER:-specguard}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD}
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  rabbitmq:
+    <<: *runtime
+    image: rabbitmq:3.13-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBIT_USER:-specguard}
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:?Set RABBIT_PASSWORD}
+    volumes: [rabbit_data:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD-SHELL, "rabbitmq-diagnostics -q check_running && rabbitmq-diagnostics -q check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    <<: *runtime
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to released GHCR hash or tag}
+    env_file: .env.deploy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/specguard
+      RABBIT_HOST: rabbitmq
+      SECURE_COOKIES: "true"
+      CORS_ORIGINS: ${DEPLOY_ORIGIN:?Set HTTPS DEPLOY_ORIGIN}
+      PASSWORD_RESET_URL: ${DEPLOY_ORIGIN:?Set HTTPS DEPLOY_ORIGIN}/reset-password
+    depends_on:
+      db: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=128m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+  frontend:
+    <<: *runtime
+    image: ${FRONTEND_IMAGE:?Set FRONTEND_IMAGE to released GHCR hash or tag}
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ['127.0.0.1:${DEPLOY_HTTP_PORT:-8081}:8080']
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+volumes:
+  pg_data:
+  rabbit_data:

@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB, pack=true, packmode="array2", bgcolor="white", pad="0.2", nodesep="0.32", ranksep="0.48", splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=0.8];
+User [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- email: String<BR ALIGN="LEFT"/>- passwordHash: String<BR ALIGN="LEFT"/>- status: AccountStatus<BR ALIGN="LEFT"/>- systemRole: SystemRole</TD></TR><TR><TD ALIGN="LEFT">+ changeProfile(): void<BR ALIGN="LEFT"/>+ lock(): void</TD></TR></TABLE>>];
+RefreshSession [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>RefreshSession</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- userId: UUID<BR ALIGN="LEFT"/>- tokenHash: String<BR ALIGN="LEFT"/>- expiresAt: Instant<BR ALIGN="LEFT"/>- revokedAt: Instant?</TD></TR><TR><TD ALIGN="LEFT">+ revoke(): void<BR ALIGN="LEFT"/>+ isUsable(): boolean</TD></TR></TABLE>>];
+Project [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>Project</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- name: String<BR ALIGN="LEFT"/>- archived: boolean<BR ALIGN="LEFT"/>- members: List&lt;ProjectMember&gt;</TD></TR><TR><TD ALIGN="LEFT">+ addMember(): void<BR ALIGN="LEFT"/>+ removeMember(): void<BR ALIGN="LEFT"/>+ changeRole(): void<BR ALIGN="LEFT"/>+ archive(): void</TD></TR></TABLE>>];
+ProjectMember [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>ProjectMember</B></TD></TR><TR><TD ALIGN="LEFT">- userId: UUID<BR ALIGN="LEFT"/>- role: ProjectRole</TD></TR><TR><TD ALIGN="LEFT">+ role(): ProjectRole</TD></TR></TABLE>>];
+RepositoryConnection [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>RepositoryConnection</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- projectId: UUID<BR ALIGN="LEFT"/>- provider: GitKind<BR ALIGN="LEFT"/>- externalId: String<BR ALIGN="LEFT"/>- owner: String<BR ALIGN="LEFT"/>- name: String<BR ALIGN="LEFT"/>- credentialRef: String?</TD></TR><TR><TD ALIGN="LEFT">+ repositoryKey(): String</TD></TR></TABLE>>];
+RiskPolicy [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>RiskPolicy</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- projectId: UUID<BR ALIGN="LEFT"/>- version: int<BR ALIGN="LEFT"/>- weights: List&lt;Double&gt;<BR ALIGN="LEFT"/>- thresholds: List&lt;Double&gt;</TD></TR><TR><TD ALIGN="LEFT">+ classify(): RiskLevel</TD></TR></TABLE>>];
+Project -> ProjectMember [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1..*",labeldistance=1.5];
+User -> RefreshSession [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+User -> ProjectMember [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+Project -> RepositoryConnection [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+Project -> RiskPolicy [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+}

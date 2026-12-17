@@ -1,0 +1,7 @@
+Date (Asia/Ho_Chi_Minh): 2026-12-16
+Linux verification environment, OpenJDK runtime 21; Eclipse Java compiler ECJ 3.40.0.
+Node.js 24.24.0; frontend npm ci from package-lock; npm test 39 passing; TypeScript + Vite production build passing.
+Direct Maven Central artifact download enabled compilation using Spring Boot 3.5.16 BOM versions, Spring Security 6.5.11, Jackson 2.21.4, Testcontainers 1.21.4, independently compiled source.
+Maven verify not completed: Java dependency resolution in verification environment failed because proxy TLS trust/network resolution could not be completed; no TLS verification was disabled.
+JUnit Platform console 1.12.2 selected three packages api/security/domain, 22 tests pass. Integration suite compiled but NOT_RUN (Docker daemon/CLI not present).
+Docker build, Nginx syntax runtime, Compose startup, HTTP smoke, Trivy image scanning, GitHub Actions, GHCR publication, backup/restore, live external Git and Gemini: NOT_RUN.

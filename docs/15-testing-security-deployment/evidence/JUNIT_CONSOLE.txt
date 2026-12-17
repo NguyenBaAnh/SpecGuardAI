@@ -1,0 +1,50 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+[Fatal Error] :1:9: XML document structures must start and end within the same entity.
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  ├─ AuthRateLimiterTest ✔
+│  │  ├─ capacityDoesNotEvictActiveKeys() ✔
+│  │  ├─ limitsAndResetsPerKey() ✔
+│  │  └─ concurrentRequestsRespectLimit() ✔
+│  ├─ CryptoSecurityTest ✔
+│  │  ├─ argon2SaltAndPasswordVerification() ✔
+│  │  ├─ gcmAuthenticatesCiphertextAndPurpose() ✔
+│  │  ├─ tokenHashAndCsrfAreDifferentFromRawToken() ✔
+│  │  ├─ jwtRejectsTamperingAndMalformedToken() ✔
+│  │  └─ expiredSignedJwtIsRejected() ✔
+│  ├─ BoundarySecurityTest ✔
+│  │  ├─ invalidPolicyAndFeatureRejected() ✔
+│  │  ├─ missingUsableFeatureRejected() ✔
+│  │  ├─ thresholdsAreInclusive() ✔
+│  │  ├─ internalDtdAndEntityRejected() ✔
+│  │  ├─ legitimateJacocoExternalDtdDoesNotNeedNetwork() ✔
+│  │  └─ malformedAndDuplicateCountersRejected() ✔
+│  ├─ DomainTest ✔
+│  │  ├─ missingFeaturesAreNotZero() ✔
+│  │  ├─ jacocoRejectsNegativeCounters() ✔
+│  │  └─ validatesPatchCountsAndEvidence() ✔
+│  └─ ContractSecurityTest ✔
+│     ├─ acceptsTwelveCharacterPassword() ✔
+│     ├─ rejectsMassAssignmentOfAdminRole() ✔
+│     ├─ rejectsShortPasswordAndMalformedEmail() ✔
+│     ├─ rejectsInvalidProviderAndTimeout() ✔
+│     └─ rejectsUnrecognizedAnalysisStrategy() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 593 ms
+[         8 containers found      ]
+[         0 containers skipped    ]
+[         8 containers started    ]
+[         0 containers aborted    ]
+[         8 containers successful ]
+[         0 containers failed     ]
+[        22 tests found           ]
+[         0 tests skipped         ]
+[        22 tests started         ]
+[         0 tests aborted         ]
+[        22 tests successful      ]
+[         0 tests failed          ]
+

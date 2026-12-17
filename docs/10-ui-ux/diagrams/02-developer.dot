@@ -1,0 +1,20 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.32, ranksep=0.5, fontname="DejaVu Sans", label="Developer – từ đặc tả đến test", labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#edf2f7", color="#64748b", fontname="DejaVu Sans", fontsize=10]; edge [color="#64748b", fontname="DejaVu Sans", fontsize=9];
+diff [label="SCR-13\nDiff Viewer"];
+editor [label="SCR-10\nĐặc tả & hợp đồng"];
+login [label="SCR-01\nĐăng nhập"];
+overview [label="SCR-12\nPR Workspace"];
+projects [label="SCR-05\nDanh sách dự án"];
+pulls [label="SCR-11\nPull Requests"];
+specs [label="SCR-09\nDanh sách đặc tả"];
+tests [label="SCR-17\nTest Laboratory"];
+login -> projects [label=""];
+projects -> specs [label=""];
+specs -> editor [label="Tạo / gửi duyệt"];
+editor -> pulls [label="Spec đã được Lead duyệt"];
+pulls -> overview [label="Link spec / Analyze"];
+overview -> diff [label=""];
+diff -> overview [label=""];
+overview -> tests [label="Job completed"];
+tests -> tests [label="Sửa revision / duyệt / xuất"];
+tests -> overview [label="Commit mới: đồng bộ lại"];
+}

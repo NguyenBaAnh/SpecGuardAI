@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=.18, nodesep=.30, ranksep=.40]; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#526b83", fontname="DejaVu Sans", fontsize=12, margin=".15,.10"]; edge [color="#526b83", fontname="DejaVu Sans", fontsize=10];
+ui [label="Presentation
+React + TypeScript"];
+api [label="API / Controller
+Spring MVC, Security"];
+app [label="Application
+Use cases, transactions, ports"];
+dom [label="Domain
+Entities, policies, contracts"];
+inf [label="Infrastructure
+JPA, Git, AI, AMQP adapters"];
+db [label="PostgreSQL / RabbitMQ / External APIs"];
+ui -> api [label="REST"];
+api -> app [label="Commands / queries"];
+app -> dom [label="Business rules"];
+inf -> app [label="Implements ports"];
+inf -> dom [label="Implements repository ports"];
+inf -> db [label="I/O"];
+}

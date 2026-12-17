@@ -1,0 +1,35 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="Start", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+a [shape="box", style="rounded,filled", label="«user task»\nYêu cầu phân tích; chọn sinh test nếu cần\n[Thành viên]"];
+b [shape="box", style="rounded,filled", label="«service task»\nKiểm tra quyền; cố định SHA/spec/policy/config\n[API]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nJob trùng đang chạy?"];
+c [shape="box", style="rounded,filled", label="«service task»\nTrả job ID hiện có\n[API]"];
+d [shape="box", style="rounded,filled", label="«service task»\nLưu PENDING; đưa job vào queue\n[API]"];
+e [shape="box", style="rounded,filled", label="«service task»\nRUNNING: lấy context, lọc secret, AST\n[Worker]"];
+f [shape="box", style="rounded,filled", label="«service task»\nGọi LLM; kiểm tra schema/evidence\n[Worker]"];
+h [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nKết quả hợp lệ?"];
+i [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nLỗi tạm thời và còn lượt?"];
+j [shape="box", style="rounded,filled", label="«service task»\nRETRY / PENDING; backoff\n[Worker]"];
+k [shape="box", style="rounded,filled", label="«service task»\nFAILED; lưu lỗi đã lọc\n[Worker]"];
+l [shape="box", style="rounded,filled", label="«service task»\nTính risk; lưu kết quả COMPLETED\n[Worker]"];
+z [shape="doublecircle", label="End", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+s -> a [label=""];
+a -> b [label=""];
+b -> g [label=""];
+g -> c [label="Có"];
+g -> d [label="Không"];
+c -> z [label=""];
+d -> e [label=""];
+e -> f [label=""];
+f -> h [label=""];
+h -> l [label="Có"];
+h -> i [label="Không"];
+i -> j [label="Có"];
+j -> e [label=""];
+i -> k [label="Không"];
+k -> z [label=""];
+l -> z [label=""];
+}

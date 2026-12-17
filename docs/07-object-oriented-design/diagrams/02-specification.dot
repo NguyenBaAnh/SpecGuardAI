@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB, pack=true, packmode="array2", bgcolor="white", pad="0.2", nodesep="0.32", ranksep="0.48", splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=0.8];
+Specification [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>Specification</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- projectId: UUID<BR ALIGN="LEFT"/>- code: String<BR ALIGN="LEFT"/>- title: String</TD></TR><TR><TD ALIGN="LEFT">+ createVersion(): SpecVersion</TD></TR></TABLE>>];
+SpecVersion [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>SpecVersion</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- specId: UUID<BR ALIGN="LEFT"/>- number: int<BR ALIGN="LEFT"/>- status: SpecStatus<BR ALIGN="LEFT"/>- criteria: List&lt;AcceptanceCriterion&gt;<BR ALIGN="LEFT"/>- contracts: List&lt;MethodContract&gt;</TD></TR><TR><TD ALIGN="LEFT">+ addCriterion(): void<BR ALIGN="LEFT"/>+ submit(): void<BR ALIGN="LEFT"/>+ approve(): void<BR ALIGN="LEFT"/>+ returnToDraft(): void</TD></TR></TABLE>>];
+AcceptanceCriterion [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>AcceptanceCriterion</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- code: String<BR ALIGN="LEFT"/>- text: String<BR ALIGN="LEFT"/>- givenWhenThen: String?</TD></TR><TR><TD ALIGN="LEFT">+ code(): String</TD></TR></TABLE>>];
+MethodContract [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>MethodContract</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- signature: String<BR ALIGN="LEFT"/>- pre: String<BR ALIGN="LEFT"/>- post: String<BR ALIGN="LEFT"/>- invariant: String<BR ALIGN="LEFT"/>- exceptions: String<BR ALIGN="LEFT"/>- frame: String<BR ALIGN="LEFT"/>- jml: String?<BR ALIGN="LEFT"/>- criterionIds: Set&lt;UUID&gt;</TD></TR><TR><TD ALIGN="LEFT">+ signature(): String</TD></TR></TABLE>>];
+IssueLink [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>IssueLink</B></TD></TR><TR><TD ALIGN="LEFT">- specId: UUID<BR ALIGN="LEFT"/>- repositoryId: UUID<BR ALIGN="LEFT"/>- issueNumber: long</TD></TR><TR><TD ALIGN="LEFT">+ issueNumber(): long</TD></TR></TABLE>>];
+PrSpecLink [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>PrSpecLink</B></TD></TR><TR><TD ALIGN="LEFT">- prId: UUID<BR ALIGN="LEFT"/>- specVersionId: UUID</TD></TR><TR><TD ALIGN="LEFT">+ specVersionId(): UUID</TD></TR></TABLE>>];
+Specification -> SpecVersion [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1..*",labeldistance=1.5];
+SpecVersion -> AcceptanceCriterion [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+SpecVersion -> MethodContract [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+MethodContract -> AcceptanceCriterion [arrowhead=none,taillabel="0..*",headlabel="0..*",labeldistance=1.5];
+Specification -> IssueLink [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+SpecVersion -> PrSpecLink [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+}

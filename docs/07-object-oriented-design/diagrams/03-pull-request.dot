@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=TB, pack=true, packmode="array2", bgcolor="white", pad="0.2", nodesep="0.32", ranksep="0.48", splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=0.8];
+PullRequest [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>PullRequest</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- repositoryId: UUID<BR ALIGN="LEFT"/>- number: long<BR ALIGN="LEFT"/>- title: String<BR ALIGN="LEFT"/>- author: String<BR ALIGN="LEFT"/>- baseBranch: String<BR ALIGN="LEFT"/>- headBranch: String<BR ALIGN="LEFT"/>- state: GitPrState<BR ALIGN="LEFT"/>- currentSnapshotId: UUID<BR ALIGN="LEFT"/>- openedAt: Instant<BR ALIGN="LEFT"/>- updatedAt: Instant</TD></TR><TR><TD ALIGN="LEFT">+ observe(): void<BR ALIGN="LEFT"/>+ updateState(): void</TD></TR></TABLE>>];
+PrSnapshot [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>PrSnapshot</B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- prId: UUID<BR ALIGN="LEFT"/>- baseSha: String<BR ALIGN="LEFT"/>- headSha: String<BR ALIGN="LEFT"/>- files: List&lt;ChangedFile&gt;<BR ALIGN="LEFT"/>- capturedAt: Instant</TD></TR><TR><TD ALIGN="LEFT">+ sameRevision(): boolean</TD></TR></TABLE>>];
+ChangedFile [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>ChangedFile</B></TD></TR><TR><TD ALIGN="LEFT">- path: String<BR ALIGN="LEFT"/>- patch: String?<BR ALIGN="LEFT"/>- additions: int<BR ALIGN="LEFT"/>- deletions: int<BR ALIGN="LEFT"/>- completeness: DiffCompleteness</TD></TR><TR><TD ALIGN="LEFT">+ hasCompletePatch(): boolean</TD></TR></TABLE>>];
+PrReview [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>PrReview</B></TD></TR><TR><TD ALIGN="LEFT">- externalId: String<BR ALIGN="LEFT"/>- author: String<BR ALIGN="LEFT"/>- state: String<BR ALIGN="LEFT"/>- submittedAt: Instant</TD></TR><TR><TD ALIGN="LEFT">+ isHumanReview(): boolean</TD></TR></TABLE>>];
+PrEvent [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>PrEvent</B></TD></TR><TR><TD ALIGN="LEFT">- externalId: String<BR ALIGN="LEFT"/>- type: String<BR ALIGN="LEFT"/>- occurredAt: Instant</TD></TR><TR><TD ALIGN="LEFT">+ type(): String</TD></TR></TABLE>>];
+PullRequest -> PrSnapshot [arrowhead=none,taillabel="1",headlabel="1..*",labeldistance=1.5];
+PrSnapshot -> ChangedFile [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+PullRequest -> PrReview [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+PullRequest -> PrEvent [arrowhead=none,taillabel="1",headlabel="0..*",labeldistance=1.5];
+}

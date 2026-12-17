@@ -1,0 +1,29 @@
+PASS masked weighted risk
+PASS masked feature list
+PASS risk high
+PASS boundary medium
+PASS boundary critical
+PASS zero score
+PASS reject invalid score
+PASS reject missing features
+PASS reject invalid policy
+PASS valid hunk
+PASS line count
+PASS HEAD evidence
+PASS BASE evidence
+PASS out-of-range line
+PASS truncated hunk
+PASS null patch
+PASS new file hunk
+PASS AES GCM roundtrip
+PASS nonce uniqueness
+PASS AAD purpose mismatch
+PASS wrong key
+PASS token uniqueness
+PASS sha256
+PASS JaCoCo report-level counters
+PASS reject negative counter
+PASS reject duplicate line counter
+PASS reject internal entity declaration
+PASS reject missing line counter
+TOTAL 28 PASSED

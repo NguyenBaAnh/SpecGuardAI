@@ -1,0 +1,18 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=.18, nodesep=.30, ranksep=.40]; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#526b83", fontname="DejaVu Sans", fontsize=12, margin=".15,.10"]; edge [color="#526b83", fontname="DejaVu Sans", fontsize=10];
+u [label="Developer / Reviewer / Lead / Admin"];
+s [label="SpecGuard AI
+Web application"];
+g [label="GitHub API
+Read-only"];
+l [label="Gemini API
+Untrusted output"];
+e [label="Email service
+Password reset"];
+c [label="External CI
+JaCoCo report"];
+u -> s [label="HTTPS"];
+s -> g [label="GET"];
+s -> l [label="Sanitized context"];
+s -> e [label="Reset link"];
+c -> s [label="Manual import"];
+}

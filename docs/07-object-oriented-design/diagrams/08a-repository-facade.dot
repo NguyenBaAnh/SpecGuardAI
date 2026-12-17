@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=TB, pack=true, packmode="array2", bgcolor="white", pad="0.2", nodesep="0.32", ranksep="0.48", splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=0.8];
+AuthorizationService [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>AuthorizationService</B></TD></TR><TR><TD ALIGN="LEFT">- memberships: ProjectRepository</TD></TR><TR><TD ALIGN="LEFT">+ require(): void</TD></TR></TABLE>>];
+ProjectRepository [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>&lt;&lt;interface&gt;&gt;<BR/>ProjectRepository</B></TD></TR><TR><TD ALIGN="LEFT">+ findById(): Optional&lt;Project&gt;<BR ALIGN="LEFT"/>+ save(): void</TD></TR></TABLE>>];
+JpaProjectRepository [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>JpaProjectRepository</B></TD></TR><TR><TD ALIGN="LEFT">- mapper: ProjectMapper</TD></TR><TR><TD ALIGN="LEFT">+ findById(): Optional&lt;Project&gt;<BR ALIGN="LEFT"/>+ save(): void</TD></TR></TABLE>>];
+AnalysisRepository [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>&lt;&lt;interface&gt;&gt;<BR/>AnalysisRepository</B></TD></TR><TR><TD ALIGN="LEFT">+ findActive(): Optional&lt;AnalysisJob&gt;<BR ALIGN="LEFT"/>+ save(): void<BR ALIGN="LEFT"/>+ saveResult(): void</TD></TR></TABLE>>];
+PrAnalysisFacade [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>PrAnalysisFacade</B></TD></TR><TR><TD ALIGN="LEFT">- authorization: AuthorizationService<BR ALIGN="LEFT"/>- repository: AnalysisRepository</TD></TR><TR><TD ALIGN="LEFT">+ request(): UUID</TD></TR></TABLE>>];
+AuthorizationService -> ProjectRepository [style=dashed,arrowhead=vee,taillabel="",headlabel="",labeldistance=1.5];
+JpaProjectRepository -> ProjectRepository [style=dashed,arrowhead=empty,taillabel="",headlabel="",labeldistance=1.5];
+PrAnalysisFacade -> AuthorizationService [style=dashed,arrowhead=vee,taillabel="",headlabel="",labeldistance=1.5];
+PrAnalysisFacade -> AnalysisRepository [style=dashed,arrowhead=vee,taillabel="",headlabel="",labeldistance=1.5];
+}

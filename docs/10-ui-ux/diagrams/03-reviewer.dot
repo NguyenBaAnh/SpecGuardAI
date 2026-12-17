@@ -1,0 +1,21 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.32, ranksep=0.5, fontname="DejaVu Sans", label="Reviewer – kiểm tra thay đổi", labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#edf2f7", color="#64748b", fontname="DejaVu Sans", fontsize=10]; edge [color="#64748b", fontname="DejaVu Sans", fontsize=9];
+compliance [label="SCR-16\nĐối chiếu đặc tả"];
+diff [label="SCR-13\nDiff Viewer"];
+login [label="SCR-01\nĐăng nhập"];
+overview [label="SCR-12\nPR Workspace"];
+projects [label="SCR-05\nDanh sách dự án"];
+pulls [label="SCR-11\nPull Requests"];
+review [label="SCR-15\nAI Review"];
+risk [label="SCR-14\nĐánh giá rủi ro"];
+tests [label="SCR-17\nTest Laboratory"];
+login -> projects [label=""];
+projects -> pulls [label=""];
+pulls -> overview [label=""];
+overview -> diff [label=""];
+diff -> risk [label=""];
+risk -> review [label=""];
+review -> compliance [label=""];
+compliance -> tests [label=""];
+tests -> review [label=""];
+review -> overview [label="Quyết định nội bộ"];
+}

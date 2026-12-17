@@ -1,0 +1,29 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=.18, nodesep=.30, ranksep=.40]; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#526b83", fontname="DejaVu Sans", fontsize=12, margin=".15,.10"]; edge [color="#526b83", fontname="DejaVu Sans", fontsize=10];
+ui [label="Web UI"];
+identity [label="Identity & Access"];
+project [label="Project"];
+spec [label="Specification"];
+pr [label="Pull Request"];
+analysis [label="Analysis / Risk"];
+test [label="Test Laboratory"];
+review [label="Review"];
+report [label="Analytics"];
+admin [label="Administration"];
+shared [label="Shared ports
+Audit / Events"];
+ui -> identity [label=""];
+ui -> project [label=""];
+ui -> report [label=""];
+project -> identity [label=""];
+spec -> project [label=""];
+pr -> project [label=""];
+analysis -> pr [label=""];
+analysis -> spec [label=""];
+test -> analysis [label=""];
+review -> analysis [label=""];
+report -> review [label=""];
+report -> pr [label=""];
+admin -> identity [label=""];
+admin -> shared [label=""];
+analysis -> shared [label=""];
+}

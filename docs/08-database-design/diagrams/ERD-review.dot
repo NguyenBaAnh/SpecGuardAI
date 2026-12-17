@@ -1,0 +1,37 @@
+digraph ERD {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.25,ranksep=0.55,splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=8,color="#526477",arrowsize=0.7];
+test_candidates [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>test_candidates</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">analysis_id : uuid</TD></TR><TR><TD ALIGN="LEFT">current_revision : integer</TD></TR><TR><TD ALIGN="LEFT">status : text</TD></TR><TR><TD ALIGN="LEFT">version : bigint</TD></TR></TABLE>>];
+test_revisions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>test_revisions</B></TD></TR><TR><TD ALIGN="LEFT">candidate_id : uuid</TD></TR><TR><TD ALIGN="LEFT">number : integer</TD></TR><TR><TD ALIGN="LEFT">editor_id : uuid</TD></TR></TABLE>>];
+test_data [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>test_data</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">candidate_id : uuid</TD></TR><TR><TD ALIGN="LEFT">revision : integer</TD></TR></TABLE>>];
+test_revision_criteria [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>test_revision_criteria</B></TD></TR><TR><TD ALIGN="LEFT">candidate_id : uuid</TD></TR><TR><TD ALIGN="LEFT">revision : integer</TD></TR><TR><TD ALIGN="LEFT">analysis_id : uuid</TD></TR><TR><TD ALIGN="LEFT">criterion_id : uuid</TD></TR></TABLE>>];
+test_decisions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>test_decisions</B></TD></TR><TR><TD ALIGN="LEFT">candidate_id : uuid</TD></TR><TR><TD ALIGN="LEFT">revision : integer</TD></TR><TR><TD ALIGN="LEFT">actor_id : uuid</TD></TR><TR><TD ALIGN="LEFT">status : text</TD></TR></TABLE>>];
+finding_decisions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>finding_decisions</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">finding_id : uuid</TD></TR><TR><TD ALIGN="LEFT">actor_id : uuid</TD></TR><TR><TD ALIGN="LEFT">status : text</TD></TR></TABLE>>];
+human_assessments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>human_assessments</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">analysis_id : uuid</TD></TR><TR><TD ALIGN="LEFT">criterion_id : uuid</TD></TR><TR><TD ALIGN="LEFT">actor_id : uuid</TD></TR><TR><TD ALIGN="LEFT">status : text</TD></TR></TABLE>>];
+review_decisions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>review_decisions</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">analysis_id : uuid</TD></TR><TR><TD ALIGN="LEFT">reviewer_id : uuid</TD></TR></TABLE>>];
+manual_comments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>manual_comments</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">snapshot_id : uuid</TD></TR><TR><TD ALIGN="LEFT">author_id : uuid</TD></TR><TR><TD ALIGN="LEFT">path : text</TD></TR></TABLE>>];
+analysis_results [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>analysis_results</B></TD></TR></TABLE>>];
+pr_snapshots [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>pr_snapshots</B></TD></TR></TABLE>>];
+review_findings [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>review_findings</B></TD></TR></TABLE>>];
+spec_assessments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>spec_assessments</B></TD></TR></TABLE>>];
+users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>users</B></TD></TR></TABLE>>];
+analysis_results -> test_candidates [dir=both,arrowtail="tee",arrowhead="crow",label="analysis_id"];
+test_candidates -> test_revisions [dir=both,arrowtail="tee",arrowhead="crow",label="candidate_id"];
+users -> test_revisions [dir=both,arrowtail="tee",arrowhead="crow",label="editor_id"];
+test_revisions -> test_data [dir=both,arrowtail="tee",arrowhead="crow",label="candidate_id,revision"];
+test_revisions -> test_revision_criteria [dir=both,arrowtail="tee",arrowhead="crow",label="candidate_id,revision"];
+test_candidates -> test_revision_criteria [dir=both,arrowtail="tee",arrowhead="crow",label="candidate_id,analysis_id"];
+spec_assessments -> test_revision_criteria [dir=both,arrowtail="tee",arrowhead="crow",label="analysis_id,criterion_id"];
+users -> test_decisions [dir=both,arrowtail="tee",arrowhead="crow",label="actor_id"];
+test_revisions -> test_decisions [dir=both,arrowtail="tee",arrowhead="crow",label="candidate_id,revision"];
+review_findings -> finding_decisions [dir=both,arrowtail="tee",arrowhead="crow",label="finding_id"];
+users -> finding_decisions [dir=both,arrowtail="tee",arrowhead="crow",label="actor_id"];
+users -> human_assessments [dir=both,arrowtail="tee",arrowhead="crow",label="actor_id"];
+spec_assessments -> human_assessments [dir=both,arrowtail="tee",arrowhead="crow",label="analysis_id,criterion_id"];
+analysis_results -> review_decisions [dir=both,arrowtail="tee",arrowhead="crow",label="analysis_id"];
+users -> review_decisions [dir=both,arrowtail="tee",arrowhead="crow",label="reviewer_id"];
+pr_snapshots -> manual_comments [dir=both,arrowtail="tee",arrowhead="crow",label="snapshot_id"];
+users -> manual_comments [dir=both,arrowtail="tee",arrowhead="crow",label="author_id"];
+test_revisions -> test_candidates [dir=both,arrowtail="tee",arrowhead="tee",label="id,current_revision"];
+}

@@ -1,0 +1,28 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="Start", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+a [shape="box", style="rounded,filled", label="«user task»\nĐọc diff, risk, finding và từng AC\n[Reviewer / Lead]"];
+b [shape="box", style="rounded,filled", label="«service task»\nKiểm tra snapshot và phiên bản hiện tại\n[Hệ thống]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nKết quả stale?"];
+c [shape="box", style="rounded,filled", label="«service task»\nChặn duyệt; yêu cầu phân tích lại\n[Hệ thống]"];
+d [shape="box", style="rounded,filled", label="«user task»\nXác nhận / sửa / bác bỏ finding và AC\n[Reviewer / Lead]"];
+h [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nĐạt yêu cầu review?"];
+e [shape="box", style="rounded,filled", label="«user task»\nChọn APPROVED nội bộ\n[Reviewer / Lead]"];
+f [shape="box", style="rounded,filled", label="«user task»\nChọn CHANGES_REQUESTED + lý do\n[Reviewer / Lead]"];
+i [shape="box", style="rounded,filled", label="«service task»\nKiểm tra lại freshness; lưu audit\n[Hệ thống]"];
+z [shape="doublecircle", label="End", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+s -> a [label=""];
+a -> b [label=""];
+b -> g [label=""];
+g -> c [label="Có"];
+g -> d [label="Không"];
+c -> z [label=""];
+d -> h [label=""];
+h -> e [label="Có"];
+h -> f [label="Không"];
+e -> i [label=""];
+f -> i [label=""];
+i -> z [label=""];
+}

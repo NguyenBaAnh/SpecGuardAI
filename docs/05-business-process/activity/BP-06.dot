@@ -1,0 +1,36 @@
+// Semantic graph; use the matching .drawio or .svg for the swimlane layout.
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="", width="0.22", fixedsize="true", style="filled", fillcolor="#26374a", fontcolor="white", fontsize="8"];
+a [shape="box", style="rounded,filled", label="Sinh ứng viên JUnit và test data PENDING\n[Worker]"];
+b [shape="box", style="rounded,filled", label="Đọc AC, input, expected và code\n[Thành viên]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="Quyết định?"];
+c [shape="box", style="rounded,filled", label="Chỉnh sửa test / expected\n[Thành viên]"];
+d [shape="box", style="rounded,filled", label="Lưu revision mới PENDING\n[Hệ thống]"];
+e [shape="box", style="rounded,filled", label="Xác nhận revision\n[Thành viên]"];
+f [shape="box", style="rounded,filled", label="Lưu REJECTED và lý do\n[Hệ thống]"];
+h [shape="diamond", style="filled", fillcolor="#fff2d7", label="Hiện hành và đủ điều kiện?"];
+i [shape="box", style="rounded,filled", label="Lưu ACCEPTED và audit\n[Hệ thống]"];
+j [shape="box", style="rounded,filled", label="Yêu cầu xuất bộ test\n[Thành viên]"];
+k [shape="box", style="rounded,filled", label="Kiểm tra lại; xuất .java và JSON hợp lệ\n[Hệ thống]"];
+x [shape="box", style="rounded,filled", label="Từ chối; yêu cầu xác minh lại\n[Hệ thống]"];
+z [shape="doublecircle", label="", width="0.22", fixedsize="true", style="filled", fillcolor="#26374a", fontcolor="white", fontsize="8"];
+s -> a [label=""];
+a -> b [label=""];
+b -> g [label=""];
+g -> c [label="Sửa"];
+c -> d [label=""];
+d -> b [label=""];
+g -> e [label="Duyệt"];
+g -> f [label="Từ chối"];
+e -> h [label=""];
+h -> i [label="Có"];
+h -> x [label="Không"];
+i -> j [label=""];
+j -> k [label=""];
+k -> z [label=""];
+x -> z [label=""];
+f -> z [label=""];
+}

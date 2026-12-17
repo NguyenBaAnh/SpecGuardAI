@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=TB, pack=true, packmode="array2", bgcolor="white", pad="0.2", nodesep="0.32", ranksep="0.48", splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569",arrowsize=0.8];
+GitProvider [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>&lt;&lt;interface&gt;&gt;<BR/>GitProvider</B></TD></TR><TR><TD ALIGN="LEFT">+ getRepository(): RepoInfo<BR ALIGN="LEFT"/>+ listPullRequests(): Page&lt;PrInfo&gt;<BR ALIGN="LEFT"/>+ getDiff(): DiffBundle<BR ALIGN="LEFT"/>+ getFileContent(): SourceFile</TD></TR></TABLE>>];
+GitHubAdapter [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>GitHubAdapter</B></TD></TR><TR><TD ALIGN="LEFT">- client: HttpClient</TD></TR><TR><TD ALIGN="LEFT">+ getRepository(): RepoInfo<BR ALIGN="LEFT"/>+ listPullRequests(): Page&lt;PrInfo&gt;<BR ALIGN="LEFT"/>+ getDiff(): DiffBundle<BR ALIGN="LEFT"/>+ getFileContent(): SourceFile</TD></TR></TABLE>>];
+GitLabAdapter [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>GitLabAdapter</B></TD></TR><TR><TD ALIGN="LEFT">- client: HttpClient</TD></TR><TR><TD ALIGN="LEFT">+ getRepository(): RepoInfo<BR ALIGN="LEFT"/>+ listPullRequests(): Page&lt;PrInfo&gt;<BR ALIGN="LEFT"/>+ getDiff(): DiffBundle<BR ALIGN="LEFT"/>+ getFileContent(): SourceFile</TD></TR></TABLE>>];
+GitProviderFactory [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#52677C"><TR><TD BGCOLOR="#E5EDF6"><B>GitProviderFactory</B></TD></TR><TR><TD ALIGN="LEFT">- providers: Map&lt;GitKind, GitProvider&gt;</TD></TR><TR><TD ALIGN="LEFT">+ resolve(): GitProvider</TD></TR></TABLE>>];
+GitHubAdapter -> GitProvider [style=dashed,arrowhead=empty,taillabel="",headlabel="",labeldistance=1.5];
+GitLabAdapter -> GitProvider [style=dashed,arrowhead=empty,taillabel="",headlabel="",labeldistance=1.5];
+GitProviderFactory -> GitProvider [style=dashed,arrowhead=vee,taillabel="",headlabel="",labeldistance=1.5];
+}

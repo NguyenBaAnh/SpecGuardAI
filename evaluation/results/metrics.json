@@ -1,0 +1,53 @@
+{
+  "RULE_BASED": {
+    "evaluated": 240,
+    "attempted": 240,
+    "accuracy": 0.1,
+    "macro_precision": 0.027777777777777776,
+    "macro_recall": 0.25,
+    "macro_f1": 0.049999999999999996,
+    "ordinal_mae": 1.4333333333333333,
+    "labels": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "CRITICAL"
+    ],
+    "confusion_matrix": [
+      [
+        24,
+        0,
+        0,
+        0
+      ],
+      [
+        64,
+        0,
+        0,
+        0
+      ],
+      [
+        128,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        24,
+        0
+      ]
+    ]
+  },
+  "LLM_ONLY": {
+    "evaluated": 0,
+    "attempted": 0,
+    "status": "NOT_RUN"
+  },
+  "HYBRID": {
+    "evaluated": 0,
+    "attempted": 0,
+    "status": "NOT_RUN"
+  }
+}

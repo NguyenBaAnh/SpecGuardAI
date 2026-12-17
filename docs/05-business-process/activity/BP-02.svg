@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="940" viewBox="0 0 780 940">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#253948"/></marker></defs>
+<rect width="780" height="940" fill="white"/>
+<rect x="10" y="10" width="260" height="920" fill="#ffffff" stroke="#6c7a85" stroke-width="1.3"/>
+<rect x="10" y="10" width="260" height="42" fill="#e6edf3" stroke="#6c7a85" stroke-width="1.3"/>
+<text x="140.0" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#172b3a"><tspan x="140.0" dy="0">Thành viên dự án</tspan></text>
+<rect x="270" y="10" width="260" height="920" fill="#ffffff" stroke="#6c7a85" stroke-width="1.3"/>
+<rect x="270" y="10" width="260" height="42" fill="#e6edf3" stroke="#6c7a85" stroke-width="1.3"/>
+<text x="400.0" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#172b3a"><tspan x="400.0" dy="0">Hệ thống</tspan></text>
+<rect x="530" y="10" width="240" height="920" fill="#ffffff" stroke="#6c7a85" stroke-width="1.3"/>
+<rect x="530" y="10" width="240" height="42" fill="#e6edf3" stroke="#6c7a85" stroke-width="1.3"/>
+<text x="650.0" y="36" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#172b3a"><tspan x="650.0" dy="0">Tech Lead</tspan></text>
+<polyline points="140,90 140,140" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="250,170 280,170 280,260 290,260" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="400,290 400,320" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="310,350 260,350 260,440 250,440" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="400,380 400,390 140,390 140,200" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="250,440 550,440" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="650,470 650,500" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="560,530 520,530 520,620 510,620" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="650,560 650,570 270,570 270,170 250,170" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="290,620 260,620 260,710 250,710" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="140,740 140,800 290,800" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="400,830 400,880" fill="none" stroke="#253948" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="140" cy="80" r="10" fill="#182a39"/>
+<rect x="30.0" y="140.0" width="220" height="60" rx="10" fill="#f5f8fb" stroke="#354858" stroke-width="1.6"/>
+<text x="140" y="165.2" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172b3a"><tspan x="140" dy="0">Tạo / sửa bản DRAFT,</tspan><tspan x="140" dy="21.599999999999998">AC và contract</tspan></text>
+<rect x="290.0" y="230.0" width="220" height="60" rx="10" fill="#f5f8fb" stroke="#354858" stroke-width="1.6"/>
+<text x="400" y="255.2" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172b3a"><tspan x="400" dy="0">Kiểm tra mã, trường</tspan><tspan x="400" dy="21.599999999999998">bắt buộc</tspan></text>
+<polygon points="400,320.0 490.0,350 400,380.0 310.0,350" fill="#fff8e5" stroke="#354858" stroke-width="1.6"/>
+<text x="400" y="355.0" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="normal" fill="#172b3a"><tspan x="400" dy="0">Hợp lệ?</tspan></text>
+<rect x="30.0" y="410.0" width="220" height="60" rx="10" fill="#f5f8fb" stroke="#354858" stroke-width="1.6"/>
+<text x="140" y="435.2" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172b3a"><tspan x="140" dy="0">Gửi duyệt</tspan><tspan x="140" dy="21.599999999999998">(IN_REVIEW)</tspan></text>
+<rect x="550.0" y="410.0" width="200" height="60" rx="10" fill="#f5f8fb" stroke="#354858" stroke-width="1.6"/>
+<text x="650" y="446.0" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172b3a"><tspan x="650" dy="0">Xem xét đặc tả</tspan></text>
+<polygon points="650,500.0 740.0,530 650,560.0 560.0,530" fill="#fff8e5" stroke="#354858" stroke-width="1.6"/>
+<text x="650" y="535.0" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="normal" fill="#172b3a"><tspan x="650" dy="0">Chấp nhận?</tspan></text>
+<rect x="290.0" y="590.0" width="220" height="60" rx="10" fill="#f5f8fb" stroke="#354858" stroke-width="1.6"/>
+<text x="400" y="615.2" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172b3a"><tspan x="400" dy="0">Lưu APPROVED bất</tspan><tspan x="400" dy="21.599999999999998">biến</tspan></text>
+<rect x="30.0" y="680.0" width="220" height="60" rx="10" fill="#f5f8fb" stroke="#354858" stroke-width="1.6"/>
+<text x="140" y="705.2" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172b3a"><tspan x="140" dy="0">Chọn issue / PR cùng</tspan><tspan x="140" dy="21.599999999999998">project</tspan></text>
+<rect x="290.0" y="770.0" width="220" height="60" rx="10" fill="#f5f8fb" stroke="#354858" stroke-width="1.6"/>
+<text x="400" y="795.2" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172b3a"><tspan x="400" dy="0">Xác minh và lưu link</tspan><tspan x="400" dy="21.599999999999998">version</tspan></text>
+<circle cx="400" cy="890" r="10" fill="white" stroke="#182a39" stroke-width="1.8"/><circle cx="400" cy="890" r="6.4" fill="#182a39"/>
+<rect x="216.640625" y="361.5" width="39.359375" height="22.0" rx="2" fill="white" fill-opacity="0.96"/>
+<text x="236.3203125" y="377.5" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="normal" fill="#172b3a"><tspan x="236.3203125" dy="0">[Có]</tspan></text>
+<rect x="301.375" y="394.0" width="67.25" height="22.0" rx="2" fill="white" fill-opacity="0.96"/>
+<text x="335.0" y="410.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="normal" fill="#172b3a"><tspan x="335.0" dy="0">[Không]</tspan></text>
+<rect x="510.3203125" y="504.0" width="39.359375" height="22.0" rx="2" fill="white" fill-opacity="0.96"/>
+<text x="530.0" y="520.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="normal" fill="#172b3a"><tspan x="530.0" dy="0">[Có]</tspan></text>
+<rect x="291.828125" y="526.0" width="146.34375" height="40.0" rx="2" fill="white" fill-opacity="0.96"/>
+<text x="365.0" y="542.0" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="normal" fill="#172b3a"><tspan x="365.0" dy="0">[Không: trả DRAFT</tspan><tspan x="365.0" dy="18.0">+ lý do]</tspan></text>
+</svg>

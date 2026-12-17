@@ -1,0 +1,7107 @@
+{
+  "schemas": {
+    "Problem": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 400,
+          "maximum": 599
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fieldErrors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "field",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "status",
+        "code",
+        "traceId"
+      ],
+      "additionalProperties": false
+    },
+    "User": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "LOCKED"
+          ]
+        },
+        "systemRole": {
+          "type": "string",
+          "enum": [
+            "USER",
+            "ADMIN"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "fullName",
+        "status",
+        "systemRole",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Register": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "password": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "email",
+        "fullName",
+        "password"
+      ],
+      "additionalProperties": false
+    },
+    "Login": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ],
+      "additionalProperties": false
+    },
+    "Token": {
+      "type": "object",
+      "properties": {
+        "accessToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "tokenType": {
+          "type": "string",
+          "enum": [
+            "Bearer"
+          ]
+        },
+        "expiresIn": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "accessToken",
+        "tokenType",
+        "expiresIn"
+      ],
+      "additionalProperties": false
+    },
+    "Forgot": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        }
+      },
+      "required": [
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    "Reset": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "newPassword": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "token",
+        "newPassword"
+      ],
+      "additionalProperties": false
+    },
+    "ProfileUpdate": {
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "fullName"
+      ],
+      "additionalProperties": false
+    },
+    "PasswordChange": {
+      "type": "object",
+      "properties": {
+        "currentPassword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "newPassword": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "currentPassword",
+        "newPassword"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "Project": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "archived",
+        "createdBy",
+        "createdAt",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "MemberInput": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "DEVELOPER",
+            "REVIEWER",
+            "LEAD"
+          ]
+        }
+      },
+      "required": [
+        "userId",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "RoleChange": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "DEVELOPER",
+            "REVIEWER",
+            "LEAD"
+          ]
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "Member": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "DEVELOPER",
+            "REVIEWER",
+            "LEAD"
+          ]
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "RiskPolicyInput": {
+      "type": "object",
+      "properties": {
+        "weights": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "criticality": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "testGap": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "complexity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "spec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "llm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "size",
+            "criticality",
+            "testGap",
+            "complexity",
+            "spec",
+            "llm"
+          ],
+          "additionalProperties": false
+        },
+        "mediumAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "highAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "criticalAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "criticalModules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "required": [
+        "weights",
+        "mediumAt",
+        "highAt",
+        "criticalAt"
+      ],
+      "additionalProperties": false
+    },
+    "RiskPolicy": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "weights": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "criticality": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "testGap": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "complexity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "spec": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "llm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "size",
+            "criticality",
+            "testGap",
+            "complexity",
+            "spec",
+            "llm"
+          ],
+          "additionalProperties": false
+        },
+        "mediumAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "highAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "criticalAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "criticalModules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "weights",
+        "mediumAt",
+        "highAt",
+        "criticalAt"
+      ],
+      "additionalProperties": false
+    },
+    "RepositoryInput": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "GITHUB"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "readToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "provider",
+        "owner",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "Repository": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "projectId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "GITHUB",
+            "GITLAB"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "provider",
+        "owner",
+        "name",
+        "active"
+      ],
+      "additionalProperties": false
+    },
+    "SpecInput": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "Specification": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "projectId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "latestVersionId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "code",
+        "title",
+        "latestVersionId"
+      ],
+      "additionalProperties": false
+    },
+    "VersionInput": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "SpecVersion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "specId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "IN_REVIEW",
+            "APPROVED",
+            "ARCHIVED"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "createdBy": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "approvedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "specId",
+        "number",
+        "status",
+        "content",
+        "version",
+        "createdBy",
+        "approvedBy",
+        "approvedAt"
+      ],
+      "additionalProperties": false
+    },
+    "CriterionInput": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "criterionText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "givenWhenThen": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "code",
+        "criterionText",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "Criterion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "criterionText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "givenWhenThen": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "criterionText",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "ContractInput": {
+      "type": "object",
+      "properties": {
+        "signature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "precondition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "postcondition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "invariant": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "frameCondition": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "jml": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "criterionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "required": [
+        "signature",
+        "precondition",
+        "postcondition",
+        "criterionIds"
+      ],
+      "additionalProperties": false
+    },
+    "MethodContract": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "precondition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "postcondition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "invariant": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "exceptions": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "frameCondition": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "jml": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "criterionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "signature",
+        "precondition",
+        "postcondition",
+        "criterionIds"
+      ],
+      "additionalProperties": false
+    },
+    "Reason": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "IssueLink": {
+      "type": "object",
+      "properties": {
+        "repositoryId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "issueNumber": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "repositoryId",
+        "issueNumber"
+      ],
+      "additionalProperties": false
+    },
+    "SpecLinks": {
+      "type": "object",
+      "properties": {
+        "specVersionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "specVersionIds"
+      ],
+      "additionalProperties": false
+    },
+    "PullRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "repositoryId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "projectId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "baseBranch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "headBranch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "CLOSED",
+            "MERGED"
+          ]
+        },
+        "currentSnapshotId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "openedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mergedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "repositoryId",
+        "projectId",
+        "number",
+        "title",
+        "author",
+        "baseBranch",
+        "headBranch",
+        "state",
+        "currentSnapshotId",
+        "openedAt",
+        "updatedAt",
+        "mergedAt",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "prId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "baseSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "headSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "prId",
+        "baseSha",
+        "headSha",
+        "complete",
+        "capturedAt"
+      ],
+      "additionalProperties": false
+    },
+    "ChangedFile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "previousPath": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "patch": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 500000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "additions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deletions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changeStatus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "completeness": {
+          "type": "string",
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "MISSING",
+            "BINARY"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "previousPath",
+        "patch",
+        "additions",
+        "deletions",
+        "changeStatus",
+        "completeness"
+      ],
+      "additionalProperties": false
+    },
+    "Reviewer": {
+      "type": "object",
+      "properties": {
+        "externalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "reviewerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "externalId",
+        "reviewerName"
+      ],
+      "additionalProperties": false
+    },
+    "ExternalReview": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "isHuman": {
+          "type": "boolean"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "author",
+        "state",
+        "isHuman",
+        "submittedAt"
+      ],
+      "additionalProperties": false
+    },
+    "PrEvent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "eventType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "eventType",
+        "actor",
+        "occurredAt"
+      ],
+      "additionalProperties": false
+    },
+    "SyncResult": {
+      "type": "object",
+      "properties": {
+        "upserted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "snapshotsCreated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          }
+        },
+        "syncedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "upserted",
+        "snapshotsCreated",
+        "partial",
+        "warnings",
+        "syncedAt"
+      ],
+      "additionalProperties": false
+    },
+    "AnalysisRequest": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "RULE_BASED",
+            "LLM_ONLY",
+            "HYBRID"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "Job": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "snapshotId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "specVersionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "policyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "configId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "RULE_BASED",
+            "LLM_ONLY",
+            "HYBRID"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED"
+          ]
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "resultId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finishedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "snapshotId",
+        "specVersionIds",
+        "policyId",
+        "configId",
+        "strategy",
+        "status",
+        "attempts",
+        "resultId",
+        "errorMessage",
+        "createdAt",
+        "finishedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Analysis": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "jobId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "snapshotId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "promptVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "freshness": {
+          "type": "string",
+          "enum": [
+            "CURRENT",
+            "STALE"
+          ]
+        },
+        "contextComplete": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "jobId",
+        "snapshotId",
+        "summary",
+        "model",
+        "promptVersion",
+        "freshness",
+        "contextComplete",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "RiskAssessment": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          }
+        },
+        "featureMask": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "policyId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "score",
+        "level",
+        "reasons",
+        "featureMask",
+        "features",
+        "policyId"
+      ],
+      "additionalProperties": false
+    },
+    "Finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lineNumber": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "side": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "BASE",
+                "HEAD"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "message",
+        "severity",
+        "path",
+        "lineNumber",
+        "side",
+        "verified"
+      ],
+      "additionalProperties": false
+    },
+    "FindingDecisionInput": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "CONFIRMED",
+            "DISMISSED"
+          ]
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "status",
+        "comment"
+      ],
+      "additionalProperties": false
+    },
+    "FindingDecision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "findingId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "CONFIRMED",
+            "DISMISSED"
+          ]
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "findingId",
+        "actorId",
+        "status",
+        "comment",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "Assessment": {
+      "type": "object",
+      "properties": {
+        "criterionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "specVersionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aiStatus": {
+          "type": "string",
+          "enum": [
+            "SATISFIED",
+            "PARTIAL",
+            "NOT_SATISFIED",
+            "UNKNOWN"
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "humanStatus": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "SATISFIED",
+                "PARTIAL",
+                "NOT_SATISFIED",
+                "UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "criterionId",
+        "specVersionId",
+        "aiStatus",
+        "evidence",
+        "humanStatus"
+      ],
+      "additionalProperties": false
+    },
+    "AssessmentInput": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "SATISFIED",
+            "PARTIAL",
+            "NOT_SATISFIED",
+            "UNKNOWN"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "HumanAssessment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "criterionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "SATISFIED",
+            "PARTIAL",
+            "NOT_SATISFIED",
+            "UNKNOWN"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "criterionId",
+        "actorId",
+        "status",
+        "reason",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "ImpactLabel": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "path",
+        "label",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "TestData": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "expected": {},
+        "exceptionType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "needsConfirmation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "input",
+        "needsConfirmation"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "expected",
+              "exceptionType"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "needsConfirmation": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "expected"
+                ]
+              },
+              {
+                "required": [
+                  "exceptionType"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "TestRevisionInput": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100000
+        },
+        "criterionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "uniqueItems": true
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/TestData"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "code",
+        "criterionIds",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "TestRevision": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "editorId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100000
+        },
+        "criterionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "uniqueItems": true
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/TestData"
+          }
+        }
+      },
+      "required": [
+        "number",
+        "editorId",
+        "createdAt",
+        "title",
+        "code",
+        "criterionIds",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "TestCandidate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "analysisId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "ACCEPTED",
+            "REJECTED"
+          ]
+        },
+        "currentRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revision": {
+          "$ref": "#/components/schemas/TestRevision"
+        }
+      },
+      "required": [
+        "id",
+        "analysisId",
+        "status",
+        "currentRevision",
+        "version",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "TestDecisionInput": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACCEPTED",
+            "REJECTED"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "revision",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "REJECTED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ManualCommentInput": {
+      "type": "object",
+      "properties": {
+        "commentText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "lineNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "BASE",
+            "HEAD"
+          ]
+        }
+      },
+      "required": [
+        "commentText"
+      ],
+      "additionalProperties": false
+    },
+    "ManualComment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "snapshotId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "authorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "commentText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "lineNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "BASE",
+            "HEAD"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "snapshotId",
+        "authorId",
+        "createdAt",
+        "commentText"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewInput": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "APPROVED",
+            "CHANGES_REQUESTED",
+            "COMMENTED"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "decision",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewDecision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "reviewerId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "APPROVED",
+            "CHANGES_REQUESTED",
+            "COMMENTED"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "id",
+        "reviewerId",
+        "createdAt",
+        "decision",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "Coverage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "repositoryId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "commitSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "lineCovered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lineMissed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "branchCovered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "branchMissed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lineCoverage": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "branchCoverage": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "importedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "repositoryId",
+        "commitSha",
+        "lineCovered",
+        "lineMissed",
+        "branchCovered",
+        "branchMissed",
+        "lineCoverage",
+        "branchCoverage",
+        "importedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Dashboard": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewedPrCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reworkPrCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "averageFirstReviewHours": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reworkRate": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "riskDistribution": {
+          "type": "object",
+          "properties": {
+            "LOW": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "MEDIUM": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "HIGH": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "CRITICAL": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unanalysed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "unanalysed"
+          ],
+          "additionalProperties": false
+        },
+        "coverageTrend": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Coverage"
+          }
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "reviewedPrCount",
+        "reworkPrCount",
+        "averageFirstReviewHours",
+        "reworkRate",
+        "riskDistribution",
+        "coverageTrend"
+      ],
+      "additionalProperties": false
+    },
+    "AccountUpdate": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "LOCKED"
+          ]
+        },
+        "systemRole": {
+          "type": "string",
+          "enum": [
+            "USER",
+            "ADMIN"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "systemRole"
+      ],
+      "additionalProperties": false
+    },
+    "AiConfigInput": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "GEMINI"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "quota": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "promptVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "apiKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "timeoutSeconds",
+        "quota",
+        "enabled",
+        "promptVersion",
+        "apiKey"
+      ],
+      "additionalProperties": false
+    },
+    "AiConfig": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "GEMINI"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "quota": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "promptVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "provider",
+        "model",
+        "timeoutSeconds",
+        "quota",
+        "enabled",
+        "promptVersion"
+      ],
+      "additionalProperties": false
+    },
+    "AuditEntry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actorId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "resourceType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "resourceId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "actorId",
+        "projectId",
+        "action",
+        "resourceType",
+        "resourceId",
+        "outcome",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Project"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "MemberPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Member"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "RiskPolicyPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RiskPolicy"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "RepositoryPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Repository"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "SpecificationPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Specification"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "SpecVersionPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SpecVersion"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "CriterionPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Criterion"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "MethodContractPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/MethodContract"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "IssueLinkPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/IssueLink"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "PullRequestPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PullRequest"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Snapshot"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "ChangedFilePage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ChangedFile"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewerPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Reviewer"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "ExternalReviewPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ExternalReview"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "PrEventPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PrEvent"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "AnalysisPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Analysis"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "FindingPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Finding"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "AssessmentPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Assessment"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "ImpactLabelPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ImpactLabel"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "ManualCommentPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ManualComment"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewDecisionPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ReviewDecision"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "TestCandidatePage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/TestCandidate"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "TestRevisionPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/TestRevision"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "CoveragePage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Coverage"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "UserPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "AiConfigPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AiConfig"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "AuditEntryPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AuditEntry"
+          }
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "totalElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPages": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "items",
+        "page",
+        "size",
+        "totalElements",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "operations": {
+    "register": {
+      "id": "API-001",
+      "method": "POST",
+      "path": "/auth/register",
+      "roles": [
+        "PUBLIC"
+      ],
+      "description": "Email chuẩn hóa; không cấp ADMIN; email trùng 409.",
+      "parameters": [],
+      "body": {
+        "$ref": "#/components/schemas/Register"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/User"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": false,
+      "priority": "P0"
+    },
+    "login": {
+      "id": "API-002",
+      "method": "POST",
+      "path": "/auth/login",
+      "roles": [
+        "PUBLIC"
+      ],
+      "description": "Sai thông tin hoặc khóa trả 401 chung; refresh cookie HttpOnly.",
+      "parameters": [],
+      "body": {
+        "$ref": "#/components/schemas/Login"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Token"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": false,
+      "priority": "P0"
+    },
+    "refresh": {
+      "id": "API-003",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "roles": [
+        "REFRESH_COOKIE"
+      ],
+      "description": "Rotate refresh token trong transaction; token cũ không dùng lại.",
+      "parameters": [
+        {
+          "name": "X-CSRF-Token",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Token"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": false,
+      "priority": "P0"
+    },
+    "logout": {
+      "id": "API-004",
+      "method": "POST",
+      "path": "/auth/logout",
+      "roles": [
+        "REFRESH_COOKIE"
+      ],
+      "description": "Thu hồi session hiện tại, xóa cookie; idempotent.",
+      "parameters": [
+        {
+          "name": "X-CSRF-Token",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": false,
+      "priority": "P0"
+    },
+    "requestReset": {
+      "id": "API-005",
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "roles": [
+        "PUBLIC"
+      ],
+      "description": "Phản hồi chung; gửi email nếu đủ điều kiện; token 15 phút.",
+      "parameters": [],
+      "body": {
+        "$ref": "#/components/schemas/Forgot"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "CONDITIONAL_SMTP_REQUIRED",
+      "auth": false,
+      "priority": "P0"
+    },
+    "resetPassword": {
+      "id": "API-006",
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "roles": [
+        "PUBLIC"
+      ],
+      "description": "Token một lần; đổi hash và thu hồi refresh sessions.",
+      "parameters": [],
+      "body": {
+        "$ref": "#/components/schemas/Reset"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "CONDITIONAL_RESET_TOKEN_REQUIRED",
+      "auth": false,
+      "priority": "P0"
+    },
+    "getProfile": {
+      "id": "API-007",
+      "method": "GET",
+      "path": "/auth/me",
+      "roles": [
+        "AUTHENTICATED"
+      ],
+      "description": "Chỉ tài khoản hiện hành.",
+      "parameters": [],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/User"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "updateProfile": {
+      "id": "API-008",
+      "method": "PATCH",
+      "path": "/auth/me",
+      "roles": [
+        "AUTHENTICATED"
+      ],
+      "description": "Không nhận role/status từ client.",
+      "parameters": [
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ProfileUpdate"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/User"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "changePassword": {
+      "id": "API-009",
+      "method": "POST",
+      "path": "/auth/change-password",
+      "roles": [
+        "AUTHENTICATED"
+      ],
+      "description": "Kiểm tra mật khẩu hiện tại; thu hồi session.",
+      "parameters": [],
+      "body": {
+        "$ref": "#/components/schemas/PasswordChange"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listProjects": {
+      "id": "API-010",
+      "method": "GET",
+      "path": "/projects",
+      "roles": [
+        "AUTHENTICATED"
+      ],
+      "description": "Chỉ project có membership; không mặc nhiên cho Admin.",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ProjectPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "createProject": {
+      "id": "API-011",
+      "method": "POST",
+      "path": "/projects",
+      "roles": [
+        "PROJECT_CREATOR"
+      ],
+      "description": "Quyền tạo được cấp riêng; tạo project và Lead trong cùng transaction.",
+      "parameters": [],
+      "body": {
+        "$ref": "#/components/schemas/ProjectInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Project"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getProject": {
+      "id": "API-012",
+      "method": "GET",
+      "path": "/projects/{projectId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Kiểm tra membership.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Project"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "updateProject": {
+      "id": "API-013",
+      "method": "PATCH",
+      "path": "/projects/{projectId}",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Chỉ project hoạt động; version phải khớp.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ProjectInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Project"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "archiveProject": {
+      "id": "API-014",
+      "method": "POST",
+      "path": "/projects/{projectId}/archive",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Lưu trữ mềm; không tạo job mới.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Project"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listMembers": {
+      "id": "API-015",
+      "method": "GET",
+      "path": "/projects/{projectId}/members",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ người trong project.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/MemberPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "addMember": {
+      "id": "API-016",
+      "method": "POST",
+      "path": "/projects/{projectId}/members",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Không trùng; user tồn tại.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/MemberInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Member"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "changeRole": {
+      "id": "API-017",
+      "method": "PATCH",
+      "path": "/projects/{projectId}/members/{userId}",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Khóa project; không bỏ Lead cuối.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/RoleChange"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Member"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "removeMember": {
+      "id": "API-018",
+      "method": "DELETE",
+      "path": "/projects/{projectId}/members/{userId}",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Khóa project; không xóa Lead cuối.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listPolicies": {
+      "id": "API-019",
+      "method": "GET",
+      "path": "/projects/{projectId}/risk-policies",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Lịch sử policy bất biến.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/RiskPolicyPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "createPolicy": {
+      "id": "API-020",
+      "method": "POST",
+      "path": "/projects/{projectId}/risk-policies",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Tổng trọng số chính xác bằng 1; 0 < medium < high < critical <= 100; criticalModules cần bổ sung schema.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/RiskPolicyInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/RiskPolicy"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "connectRepository": {
+      "id": "API-021",
+      "method": "POST",
+      "path": "/projects/{projectId}/repositories",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Kiểm tra GitHub read-only; token write-only; không lưu nếu kết nối lỗi.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/RepositoryInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Repository"
+      },
+      "status": "LIVE_GITHUB_UNTESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listRepositories": {
+      "id": "API-022",
+      "method": "GET",
+      "path": "/projects/{projectId}/repositories",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Không trả credentialRef.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/RepositoryPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "createSpec": {
+      "id": "API-023",
+      "method": "POST",
+      "path": "/projects/{projectId}/specifications",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Tạo spec và DRAFT phiên bản 1; code duy nhất.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/SpecInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Specification"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listSpecs": {
+      "id": "API-024",
+      "method": "GET",
+      "path": "/projects/{projectId}/specifications",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Lọc theo membership.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecificationPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getSpec": {
+      "id": "API-025",
+      "method": "GET",
+      "path": "/specifications/{specId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Lấy danh tính đặc tả.",
+      "parameters": [
+        {
+          "name": "specId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Specification"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listVersions": {
+      "id": "API-026",
+      "method": "GET",
+      "path": "/specifications/{specId}/versions",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Lịch sử đầy đủ.",
+      "parameters": [
+        {
+          "name": "specId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersionPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "createVersion": {
+      "id": "API-027",
+      "method": "POST",
+      "path": "/specifications/{specId}/versions",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Tạo DRAFT mới; khóa spec khi cấp number; không sửa bản cũ.",
+      "parameters": [
+        {
+          "name": "specId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/VersionInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getVersion": {
+      "id": "API-028",
+      "method": "GET",
+      "path": "/spec-versions/{specVersionId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Đọc cả lịch sử đã lưu trữ.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "updateDraft": {
+      "id": "API-029",
+      "method": "PATCH",
+      "path": "/spec-versions/{specVersionId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ DRAFT; If-Match bắt buộc.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/VersionInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listCriterions": {
+      "id": "API-030",
+      "method": "GET",
+      "path": "/spec-versions/{specVersionId}/criteria",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Đọc đúng version.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/CriterionPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "addCriterion": {
+      "id": "API-031",
+      "method": "POST",
+      "path": "/spec-versions/{specVersionId}/criteria",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ DRAFT; khóa parent, tăng version; AC phải cùng version.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/CriterionInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Criterion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "updateCriterion": {
+      "id": "API-032",
+      "method": "PUT",
+      "path": "/spec-versions/{specVersionId}/criteria/{itemId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ DRAFT; kiểm tra item thuộc version; tăng version parent.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/CriterionInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Criterion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "removeCriterion": {
+      "id": "API-033",
+      "method": "DELETE",
+      "path": "/spec-versions/{specVersionId}/criteria/{itemId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ DRAFT; 409 nếu AC còn được liên kết.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listContracts": {
+      "id": "API-034",
+      "method": "GET",
+      "path": "/spec-versions/{specVersionId}/contracts",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Đọc đúng version.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/MethodContractPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "addContract": {
+      "id": "API-035",
+      "method": "POST",
+      "path": "/spec-versions/{specVersionId}/contracts",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ DRAFT; khóa parent, tăng version; AC phải cùng version.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ContractInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/MethodContract"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "updateContract": {
+      "id": "API-036",
+      "method": "PUT",
+      "path": "/spec-versions/{specVersionId}/contracts/{itemId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ DRAFT; kiểm tra item thuộc version; tăng version parent.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ContractInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/MethodContract"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "removeContract": {
+      "id": "API-037",
+      "method": "DELETE",
+      "path": "/spec-versions/{specVersionId}/contracts/{itemId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ DRAFT; 409 nếu AC còn được liên kết.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "submitSpec": {
+      "id": "API-038",
+      "method": "POST",
+      "path": "/spec-versions/{specVersionId}/submit",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "DRAFT → IN_REVIEW; kiểm tra nội dung.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "approveSpec": {
+      "id": "API-039",
+      "method": "POST",
+      "path": "/spec-versions/{specVersionId}/approve",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "IN_REVIEW → APPROVED; ghi actor và timestamp.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "returnSpec": {
+      "id": "API-040",
+      "method": "POST",
+      "path": "/spec-versions/{specVersionId}/return",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "IN_REVIEW → DRAFT; lý do cần audit mở rộng.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/Reason"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "archiveSpec": {
+      "id": "API-041",
+      "method": "POST",
+      "path": "/spec-versions/{specVersionId}/archive",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "APPROVED → ARCHIVED; giữ lịch sử, không dùng cho link mới.",
+      "parameters": [
+        {
+          "name": "specVersionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecVersion"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listIssues": {
+      "id": "API-042",
+      "method": "GET",
+      "path": "/specifications/{specId}/issues",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Đọc liên kết hiện có.",
+      "parameters": [
+        {
+          "name": "specId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/IssueLinkPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "linkIssue": {
+      "id": "API-043",
+      "method": "POST",
+      "path": "/specifications/{specId}/issues",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Repo cùng project; kiểm tra issue qua API đọc.",
+      "parameters": [
+        {
+          "name": "specId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/IssueLink"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/IssueLink"
+      },
+      "status": "LIVE_GITHUB_UNTESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "unlinkIssue": {
+      "id": "API-044",
+      "method": "DELETE",
+      "path": "/specifications/{specId}/issues/{repositoryId}/{issueNumber}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Xóa liên kết nội bộ, không sửa GitHub.",
+      "parameters": [
+        {
+          "name": "specId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "repositoryId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "issueNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": null,
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getSpecLinks": {
+      "id": "API-045",
+      "method": "GET",
+      "path": "/pulls/{prId}/spec-links",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Đọc tập spec đã liên kết.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecLinks"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "replaceSpecLinks": {
+      "id": "API-046",
+      "method": "PUT",
+      "path": "/pulls/{prId}/spec-links",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Thay tập link atomically; chỉ APPROVED cùng project; mark stale; tăng PR version.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/SpecLinks"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SpecLinks"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "syncPulls": {
+      "id": "API-047",
+      "method": "POST",
+      "path": "/repositories/{repositoryId}/sync",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Đọc GitHub phân trang; upsert; thất bại giữ dữ liệu cũ; timeout 503.",
+      "parameters": [
+        {
+          "name": "repositoryId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SyncResult"
+      },
+      "status": "LIVE_GITHUB_BOUNDED_SYNC_UNTESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listPulls": {
+      "id": "API-048",
+      "method": "GET",
+      "path": "/repositories/{repositoryId}/pulls",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Lọc state tùy chọn.",
+      "parameters": [
+        {
+          "name": "repositoryId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED",
+              "MERGED"
+            ]
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/PullRequestPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getPull": {
+      "id": "API-049",
+      "method": "GET",
+      "path": "/pulls/{prId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ đọc metadata đã sync.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/PullRequest"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listSnapshots": {
+      "id": "API-050",
+      "method": "GET",
+      "path": "/pulls/{prId}/snapshots",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Giữ snapshot cũ.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/SnapshotPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getDiff": {
+      "id": "API-051",
+      "method": "GET",
+      "path": "/snapshots/{snapshotId}/diff",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Trả completeness; patch null nếu thiếu; escape ở UI.",
+      "parameters": [
+        {
+          "name": "snapshotId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ChangedFilePage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listReviewers": {
+      "id": "API-052",
+      "method": "GET",
+      "path": "/pulls/{prId}/reviewers",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Reviewer được yêu cầu.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ReviewerPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listExternalReviews": {
+      "id": "API-053",
+      "method": "GET",
+      "path": "/pulls/{prId}/reviews",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Review ngoài Git, không trộn review nội bộ.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ExternalReviewPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getHistory": {
+      "id": "API-054",
+      "method": "GET",
+      "path": "/pulls/{prId}/history",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Sự kiện quan sát được; commit chi tiết cần mở rộng schema.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/PrEventPage"
+      },
+      "status": "OBSERVED_EVENTS_ONLY",
+      "auth": true,
+      "priority": "P0"
+    },
+    "requestAnalysis": {
+      "id": "API-055",
+      "method": "POST",
+      "path": "/pulls/{prId}/analyze",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chốt snapshot/spec/policy/config; cùng fingerprint active trả job cũ; outbox cùng transaction.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/AnalysisRequest"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Job"
+      },
+      "status": "PARTIAL_RULE_BASED_ONLY",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getJob": {
+      "id": "API-056",
+      "method": "GET",
+      "path": "/jobs/{jobId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Polling trạng thái DB; không trả lease token.",
+      "parameters": [
+        {
+          "name": "jobId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Job"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listAnalyses": {
+      "id": "API-057",
+      "method": "GET",
+      "path": "/pulls/{prId}/analyses",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Cả CURRENT và STALE.",
+      "parameters": [
+        {
+          "name": "prId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/AnalysisPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getAnalysis": {
+      "id": "API-058",
+      "method": "GET",
+      "path": "/analyses/{analysisId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Summary và giới hạn ngữ cảnh; dấu hiệu thiếu test cần lưu cấu trúc bổ sung.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Analysis"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getRisk": {
+      "id": "API-059",
+      "method": "GET",
+      "path": "/analyses/{analysisId}/risk",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Không biến feature thiếu thành 0; thiếu risk trả 404.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/RiskAssessment"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listFindings": {
+      "id": "API-060",
+      "method": "GET",
+      "path": "/analyses/{analysisId}/findings",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Evidence sai đánh dấu verified=false.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/FindingPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getCompliance": {
+      "id": "API-061",
+      "method": "GET",
+      "path": "/analyses/{analysisId}/compliance",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Từng AC; UNKNOWN khi thiếu evidence; human status riêng.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/AssessmentPage"
+      },
+      "status": "RULE_BASED_UNKNOWN_PLUS_HUMAN_STATUS",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getImpactLabels": {
+      "id": "API-062",
+      "method": "GET",
+      "path": "/analyses/{analysisId}/impact-labels",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "P1; chưa có storage; không bật trong MVP.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ImpactLabelPage"
+      },
+      "status": "DEFERRED_P1",
+      "auth": true,
+      "priority": "P1"
+    },
+    "confirmFinding": {
+      "id": "API-063",
+      "method": "POST",
+      "path": "/findings/{findingId}/decisions",
+      "roles": [
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Append-only; không sửa nội dung AI; lưu comment chỉnh sửa.",
+      "parameters": [
+        {
+          "name": "findingId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/FindingDecisionInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/FindingDecision"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "assessCriterion": {
+      "id": "API-064",
+      "method": "POST",
+      "path": "/analyses/{analysisId}/compliance/{criterionId}/decisions",
+      "roles": [
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "AC thuộc analysis; quyết định độc lập với AI.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "criterionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/AssessmentInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/HumanAssessment"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "comment": {
+      "id": "API-065",
+      "method": "POST",
+      "path": "/snapshots/{snapshotId}/comments",
+      "roles": [
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Comment nội bộ; path/line/side đồng thời hoặc không có; xác minh evidence.",
+      "parameters": [
+        {
+          "name": "snapshotId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ManualCommentInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ManualComment"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listComments": {
+      "id": "API-066",
+      "method": "GET",
+      "path": "/snapshots/{snapshotId}/comments",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ thành viên.",
+      "parameters": [
+        {
+          "name": "snapshotId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ManualCommentPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "decideReview": {
+      "id": "API-067",
+      "method": "POST",
+      "path": "/analyses/{analysisId}/reviews",
+      "roles": [
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Không approve analysis stale; không tác động Git state.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/ReviewInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ReviewDecision"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listReviewDecisions": {
+      "id": "API-068",
+      "method": "GET",
+      "path": "/analyses/{analysisId}/reviews",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ review nội bộ.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/ReviewDecisionPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listTests": {
+      "id": "API-069",
+      "method": "GET",
+      "path": "/analyses/{analysisId}/tests",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Test ứng viên sinh qua job, không chạy code.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/TestCandidatePage"
+      },
+      "status": "EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION",
+      "auth": true,
+      "priority": "P0"
+    },
+    "getTest": {
+      "id": "API-070",
+      "method": "GET",
+      "path": "/tests/{testId}",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Revision hiện hành.",
+      "parameters": [
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/TestCandidate"
+      },
+      "status": "EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listTestRevisions": {
+      "id": "API-071",
+      "method": "GET",
+      "path": "/tests/{testId}/revisions",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Lịch sử không ghi đè.",
+      "parameters": [
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/TestRevisionPage"
+      },
+      "status": "EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION",
+      "auth": true,
+      "priority": "P0"
+    },
+    "reviseTest": {
+      "id": "API-072",
+      "method": "POST",
+      "path": "/tests/{testId}/revisions",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Tạo revision mới; PENDING; giữ quyết định cũ; khóa candidate.",
+      "parameters": [
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/TestRevisionInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/TestCandidate"
+      },
+      "status": "EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION",
+      "auth": true,
+      "priority": "P0"
+    },
+    "decideTest": {
+      "id": "API-073",
+      "method": "POST",
+      "path": "/tests/{testId}/decisions",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Current revision, CURRENT analysis, expected đã xác nhận; 409 nếu xung đột.",
+      "parameters": [
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/TestDecisionInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/TestCandidate"
+      },
+      "status": "EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION",
+      "auth": true,
+      "priority": "P0"
+    },
+    "exportTests": {
+      "id": "API-074",
+      "method": "GET",
+      "path": "/analyses/{analysisId}/tests/export",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Chỉ ACCEPTED revision hiện hành và CURRENT; kiểm tra trong transaction; không thực thi.",
+      "parameters": [
+        {
+          "name": "analysisId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": true,
+      "response": {
+        "type": "string",
+        "format": "binary"
+      },
+      "status": "EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION",
+      "auth": true,
+      "priority": "P0"
+    },
+    "importCoverage": {
+      "id": "API-075",
+      "method": "POST",
+      "path": "/repositories/{repositoryId}/coverage",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "JaCoCo XML tối đa 5 MiB; tắt DTD/XXE; SHA hợp lệ và thuộc repo.",
+      "parameters": [
+        {
+          "name": "repositoryId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": {
+        "type": "object",
+        "properties": {
+          "commitSha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        },
+        "required": [
+          "commitSha",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "multipart": true,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Coverage"
+      },
+      "status": "LIVE_GITHUB_AND_JACOCO_UNTESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listCoverage": {
+      "id": "API-076",
+      "method": "GET",
+      "path": "/repositories/{repositoryId}/coverage",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Lọc commitSha nếu có; không suy diễn coverage.",
+      "parameters": [
+        {
+          "name": "repositoryId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        {
+          "name": "commitSha",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/CoveragePage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "dashboard": {
+      "id": "API-077",
+      "method": "GET",
+      "path": "/projects/{projectId}/dashboard",
+      "roles": [
+        "DEVELOPER",
+        "REVIEWER",
+        "LEAD"
+      ],
+      "description": "Khoảng [from,to) theo openedAt; distinct PR; N/A nếu mẫu số 0.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "repositoryId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/Dashboard"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listUsers": {
+      "id": "API-078",
+      "method": "GET",
+      "path": "/admin/users",
+      "roles": [
+        "ADMIN"
+      ],
+      "description": "Không trả password hash.",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/UserPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "manageAccount": {
+      "id": "API-079",
+      "method": "PATCH",
+      "path": "/admin/users/{userId}",
+      "roles": [
+        "ADMIN"
+      ],
+      "description": "Không khóa/hạ quyền admin hoạt động cuối; thu hồi session khi khóa.",
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\"[0-9]+\"$"
+          }
+        }
+      ],
+      "body": {
+        "$ref": "#/components/schemas/AccountUpdate"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/User"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "listAiConfigs": {
+      "id": "API-080",
+      "method": "GET",
+      "path": "/admin/ai-configurations",
+      "roles": [
+        "ADMIN"
+      ],
+      "description": "Không trả apiKey/secretRef.",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/AiConfigPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "configureAi": {
+      "id": "API-081",
+      "method": "POST",
+      "path": "/admin/ai-configurations",
+      "roles": [
+        "ADMIN"
+      ],
+      "description": "Tạo version mới; validate provider/model; lưu secret ngoài DB.",
+      "parameters": [],
+      "body": {
+        "$ref": "#/components/schemas/AiConfigInput"
+      },
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/AiConfig"
+      },
+      "status": "CONFIG_STORAGE_ONLY_PHASE13",
+      "auth": true,
+      "priority": "P0"
+    },
+    "audit": {
+      "id": "API-082",
+      "method": "GET",
+      "path": "/admin/audit",
+      "roles": [
+        "ADMIN"
+      ],
+      "description": "Log hệ thống; không source/token.",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/AuditEntryPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    },
+    "projectLogs": {
+      "id": "API-083",
+      "method": "GET",
+      "path": "/projects/{projectId}/audit",
+      "roles": [
+        "LEAD"
+      ],
+      "description": "Chỉ log project được cấp quyền.",
+      "parameters": [
+        {
+          "name": "projectId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        }
+      ],
+      "body": null,
+      "multipart": false,
+      "binary": false,
+      "response": {
+        "$ref": "#/components/schemas/AuditEntryPage"
+      },
+      "status": "IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED",
+      "auth": true,
+      "priority": "P0"
+    }
+  },
+  "screens": [
+    {
+      "id": "SCR-01",
+      "name": "Đăng nhập",
+      "ops": [
+        "login",
+        "refresh",
+        "logout"
+      ]
+    },
+    {
+      "id": "SCR-02",
+      "name": "Đăng ký",
+      "ops": [
+        "register"
+      ]
+    },
+    {
+      "id": "SCR-03",
+      "name": "Khôi phục mật khẩu",
+      "ops": [
+        "requestReset",
+        "resetPassword"
+      ]
+    },
+    {
+      "id": "SCR-04",
+      "name": "Hồ sơ cá nhân",
+      "ops": [
+        "getProfile",
+        "updateProfile",
+        "changePassword"
+      ]
+    },
+    {
+      "id": "SCR-05",
+      "name": "Danh sách dự án",
+      "ops": [
+        "listProjects",
+        "createProject"
+      ]
+    },
+    {
+      "id": "SCR-06",
+      "name": "Tổng quan dự án",
+      "ops": [
+        "getProject",
+        "updateProject",
+        "archiveProject"
+      ]
+    },
+    {
+      "id": "SCR-07",
+      "name": "Thành viên",
+      "ops": [
+        "listMembers",
+        "addMember",
+        "changeRole",
+        "removeMember"
+      ]
+    },
+    {
+      "id": "SCR-08",
+      "name": "Kho mã",
+      "ops": [
+        "listRepositories",
+        "connectRepository",
+        "syncPulls"
+      ]
+    },
+    {
+      "id": "SCR-09",
+      "name": "Danh sách đặc tả",
+      "ops": [
+        "listSpecs",
+        "createSpec",
+        "getSpec",
+        "listVersions",
+        "createVersion"
+      ]
+    },
+    {
+      "id": "SCR-10",
+      "name": "Đặc tả & hợp đồng",
+      "ops": [
+        "getVersion",
+        "updateDraft",
+        "listCriterions",
+        "addCriterion",
+        "updateCriterion",
+        "removeCriterion",
+        "listContracts",
+        "addContract",
+        "updateContract",
+        "removeContract",
+        "submitSpec",
+        "approveSpec",
+        "returnSpec",
+        "archiveSpec",
+        "listIssues",
+        "linkIssue",
+        "unlinkIssue"
+      ]
+    },
+    {
+      "id": "SCR-11",
+      "name": "Pull Requests",
+      "ops": [
+        "listPulls"
+      ]
+    },
+    {
+      "id": "SCR-12",
+      "name": "PR Workspace",
+      "ops": [
+        "getPull",
+        "getSpecLinks",
+        "replaceSpecLinks",
+        "listReviewers",
+        "listExternalReviews",
+        "listSnapshots",
+        "getHistory",
+        "requestAnalysis",
+        "getJob",
+        "listAnalyses",
+        "getAnalysis"
+      ]
+    },
+    {
+      "id": "SCR-13",
+      "name": "Diff Viewer",
+      "ops": [
+        "getDiff",
+        "listComments",
+        "comment"
+      ]
+    },
+    {
+      "id": "SCR-14",
+      "name": "Đánh giá rủi ro",
+      "ops": [
+        "getRisk",
+        "getImpactLabels"
+      ]
+    },
+    {
+      "id": "SCR-15",
+      "name": "AI Review",
+      "ops": [
+        "listFindings",
+        "confirmFinding",
+        "decideReview",
+        "listReviewDecisions"
+      ]
+    },
+    {
+      "id": "SCR-16",
+      "name": "Đối chiếu đặc tả",
+      "ops": [
+        "getCompliance",
+        "assessCriterion"
+      ]
+    },
+    {
+      "id": "SCR-17",
+      "name": "Test Laboratory",
+      "ops": [
+        "listTests",
+        "getTest",
+        "listTestRevisions",
+        "reviseTest",
+        "decideTest",
+        "exportTests"
+      ]
+    },
+    {
+      "id": "SCR-18",
+      "name": "Dashboard",
+      "ops": [
+        "dashboard",
+        "listCoverage",
+        "importCoverage"
+      ]
+    },
+    {
+      "id": "SCR-19",
+      "name": "Cấu hình rủi ro",
+      "ops": [
+        "listPolicies",
+        "createPolicy"
+      ]
+    },
+    {
+      "id": "SCR-20",
+      "name": "Quản trị tài khoản",
+      "ops": [
+        "listUsers",
+        "manageAccount"
+      ]
+    },
+    {
+      "id": "SCR-21",
+      "name": "Cấu hình AI",
+      "ops": [
+        "listAiConfigs",
+        "configureAi"
+      ]
+    },
+    {
+      "id": "SCR-22",
+      "name": "Nhật ký",
+      "ops": [
+        "audit",
+        "projectLogs"
+      ]
+    }
+  ]
+}

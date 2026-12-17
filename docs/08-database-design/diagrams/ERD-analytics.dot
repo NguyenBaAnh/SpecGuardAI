@@ -1,0 +1,14 @@
+digraph ERD {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.25,ranksep=0.55,splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=8,color="#526477",arrowsize=0.7];
+coverage_reports [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>coverage_reports</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">repository_id : uuid</TD></TR><TR><TD ALIGN="LEFT">commit_sha : text</TD></TR></TABLE>>];
+audit_entries [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>audit_entries</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">actor_id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR><TR><TD ALIGN="LEFT">resource_id : uuid</TD></TR></TABLE>>];
+projects [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>projects</B></TD></TR></TABLE>>];
+repository_connections [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>repository_connections</B></TD></TR></TABLE>>];
+users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>users</B></TD></TR></TABLE>>];
+repository_connections -> coverage_reports [dir=both,arrowtail="tee",arrowhead="crow",label="repository_id"];
+users -> coverage_reports [dir=both,arrowtail="tee",arrowhead="crow",label="imported_by"];
+users -> audit_entries [dir=both,arrowtail="tee",arrowhead="crow",label="actor_id"];
+projects -> audit_entries [dir=both,arrowtail="tee",arrowhead="crow",label="project_id"];
+}

@@ -1,0 +1,270 @@
+﻿module,table,column,sql_definition,description
+identity,users,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+identity,users,email,text NOT NULL UNIQUE CHECK (email = lower(btrim(email)) AND email <> ''),Email chuẩn hóa
+identity,users,password_hash,text NOT NULL,Hash mật khẩu Argon2id
+identity,users,full_name,text NOT NULL,Tên hiển thị
+identity,users,status,"text NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE','LOCKED'))",Trạng thái tài khoản
+identity,users,system_role,"text NOT NULL DEFAULT 'USER' CHECK (system_role IN ('USER','ADMIN'))",Vai trò toàn cục
+identity,users,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm tạo
+identity,users,version,bigint NOT NULL DEFAULT 0,Optimistic locking
+identity,refresh_sessions,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+identity,refresh_sessions,user_id,uuid NOT NULL REFERENCES users(id),Chủ phiên
+identity,refresh_sessions,token_hash,text NOT NULL UNIQUE,Hash token
+identity,refresh_sessions,expires_at,timestamptz NOT NULL,Hạn sử dụng
+identity,refresh_sessions,revoked_at,timestamptz,Thời điểm thu hồi
+identity,refresh_sessions,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm cấp
+identity,password_reset_tokens,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+identity,password_reset_tokens,user_id,uuid NOT NULL REFERENCES users(id),Tài khoản
+identity,password_reset_tokens,token_hash,text NOT NULL UNIQUE,Hash token
+identity,password_reset_tokens,expires_at,timestamptz NOT NULL,Hạn sử dụng
+identity,password_reset_tokens,used_at,timestamptz,Thời điểm đã dùng
+identity,password_reset_tokens,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm cấp
+identity,projects,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+identity,projects,name,text NOT NULL CHECK (btrim(name) <> ''),Tên dự án
+identity,projects,description,text NOT NULL DEFAULT '',Mô tả
+identity,projects,archived,boolean NOT NULL DEFAULT false,Lưu trữ thay vì xóa
+identity,projects,created_by,uuid NOT NULL REFERENCES users(id),Người tạo
+identity,projects,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm tạo
+identity,projects,version,bigint NOT NULL DEFAULT 0,Optimistic locking
+identity,project_members,project_id,uuid NOT NULL REFERENCES projects(id),Dự án
+identity,project_members,user_id,uuid NOT NULL REFERENCES users(id),Thành viên
+identity,project_members,role,"text NOT NULL CHECK (role IN ('DEVELOPER','REVIEWER','LEAD'))",Vai trò dự án
+identity,repository_connections,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+identity,repository_connections,project_id,uuid NOT NULL REFERENCES projects(id),Dự án
+identity,repository_connections,provider,"text NOT NULL CHECK (provider IN ('GITHUB','GITLAB'))",Nền tảng
+identity,repository_connections,external_id,text NOT NULL,ID kho phía Git
+identity,repository_connections,owner,text NOT NULL,Chủ kho
+identity,repository_connections,name,text NOT NULL,Tên kho
+identity,repository_connections,credential_ref,text,Tham chiếu secret store
+identity,repository_connections,active,boolean NOT NULL DEFAULT true,Trạng thái kết nối
+identity,risk_policies,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+identity,risk_policies,project_id,uuid NOT NULL REFERENCES projects(id),Dự án
+identity,risk_policies,version,integer NOT NULL CHECK (version > 0),Phiên bản
+identity,risk_policies,w_size,"numeric(10,9) NOT NULL CHECK (w_size BETWEEN 0 AND 1)",Trọng số quy mô
+identity,risk_policies,w_criticality,"numeric(10,9) NOT NULL CHECK (w_criticality BETWEEN 0 AND 1)",Trọng số quan trọng
+identity,risk_policies,w_test_gap,"numeric(10,9) NOT NULL CHECK (w_test_gap BETWEEN 0 AND 1)",Trọng số thiếu test
+identity,risk_policies,w_complexity,"numeric(10,9) NOT NULL CHECK (w_complexity BETWEEN 0 AND 1)",Trọng số phức tạp
+identity,risk_policies,w_spec,"numeric(10,9) NOT NULL CHECK (w_spec BETWEEN 0 AND 1)",Trọng số vi phạm spec
+identity,risk_policies,w_llm,"numeric(10,9) NOT NULL CHECK (w_llm BETWEEN 0 AND 1)",Trọng số LLM
+identity,risk_policies,medium_at,numeric NOT NULL DEFAULT 30,Ngưỡng medium
+identity,risk_policies,high_at,numeric NOT NULL DEFAULT 60,Ngưỡng high
+identity,risk_policies,critical_at,numeric NOT NULL DEFAULT 80,Ngưỡng critical
+spec,specifications,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+spec,specifications,project_id,uuid NOT NULL REFERENCES projects(id),Dự án
+spec,specifications,code,text NOT NULL,Mã đặc tả
+spec,specifications,title,text NOT NULL,Tiêu đề
+spec,spec_versions,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+spec,spec_versions,spec_id,uuid NOT NULL,Đặc tả gốc
+spec,spec_versions,project_id,uuid NOT NULL,Dự án để kiểm tra FK cùng phạm vi
+spec,spec_versions,number,integer NOT NULL CHECK (number > 0),Số phiên bản
+spec,spec_versions,status,"text NOT NULL DEFAULT 'DRAFT' CHECK (status IN ('DRAFT','IN_REVIEW','APPROVED','ARCHIVED'))",Trạng thái
+spec,spec_versions,content,text NOT NULL DEFAULT '',Nội dung đặc tả
+spec,spec_versions,created_by,uuid NOT NULL REFERENCES users(id),Người tạo
+spec,spec_versions,approved_by,uuid REFERENCES users(id),Lead xác nhận
+spec,spec_versions,approved_at,timestamptz,Thời điểm duyệt
+spec,spec_versions,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm tạo
+spec,spec_versions,version,bigint NOT NULL DEFAULT 0,Khóa lạc quan
+spec,acceptance_criteria,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+spec,acceptance_criteria,spec_version_id,uuid NOT NULL REFERENCES spec_versions(id),Phiên bản
+spec,acceptance_criteria,code,text NOT NULL,Mã AC
+spec,acceptance_criteria,criterion_text,text NOT NULL,Nội dung
+spec,acceptance_criteria,given_when_then,text,Đặc tả hành vi
+spec,acceptance_criteria,position,integer NOT NULL CHECK (position > 0),Thứ tự
+spec,method_contracts,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+spec,method_contracts,spec_version_id,uuid NOT NULL REFERENCES spec_versions(id),Phiên bản
+spec,method_contracts,signature,text NOT NULL,Chữ ký Java
+spec,method_contracts,precondition,text NOT NULL,Requires
+spec,method_contracts,postcondition,text NOT NULL,Ensures
+spec,method_contracts,invariant,text NOT NULL DEFAULT '',Invariant
+spec,method_contracts,exceptions,text NOT NULL DEFAULT '',Exceptional behavior
+spec,method_contracts,frame_condition,text NOT NULL DEFAULT '',Modifies
+spec,method_contracts,jml,text,Chú thích JML
+spec,contract_criteria,contract_id,uuid NOT NULL,Hợp đồng
+spec,contract_criteria,criterion_id,uuid NOT NULL,AC
+spec,contract_criteria,spec_version_id,uuid NOT NULL,Phiên bản chung
+spec,issue_links,spec_id,uuid NOT NULL,Đặc tả
+spec,issue_links,repository_id,uuid NOT NULL,Kho mã
+spec,issue_links,project_id,uuid NOT NULL,Dự án chung
+spec,issue_links,issue_number,bigint NOT NULL CHECK (issue_number > 0),Số issue
+git,pull_requests,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+git,pull_requests,repository_id,uuid NOT NULL,Kho mã
+git,pull_requests,project_id,uuid NOT NULL,Dự án
+git,pull_requests,number,bigint NOT NULL CHECK (number > 0),Số PR
+git,pull_requests,title,text NOT NULL,Tiêu đề
+git,pull_requests,author,text NOT NULL,Tác giả Git
+git,pull_requests,base_branch,text NOT NULL,Nhánh đích
+git,pull_requests,head_branch,text NOT NULL,Nhánh nguồn
+git,pull_requests,state,"text NOT NULL CHECK (state IN ('OPEN','CLOSED','MERGED'))",Trạng thái Git
+git,pull_requests,current_snapshot_id,uuid,Snapshot đang quan sát
+git,pull_requests,opened_at,timestamptz NOT NULL,Ngày mở
+git,pull_requests,updated_at,timestamptz NOT NULL,Ngày cập nhật Git
+git,pull_requests,merged_at,timestamptz,Ngày merge
+git,pull_requests,version,bigint NOT NULL DEFAULT 0,Khóa lạc quan
+git,pr_snapshots,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+git,pr_snapshots,pr_id,uuid NOT NULL,Pull Request
+git,pr_snapshots,project_id,uuid NOT NULL,Dự án
+git,pr_snapshots,base_sha,text NOT NULL CHECK (base_sha ~ '^[0-9a-f]{40}$'),SHA cơ sở
+git,pr_snapshots,head_sha,text NOT NULL CHECK (head_sha ~ '^[0-9a-f]{40}$'),SHA thay đổi
+git,pr_snapshots,complete,boolean NOT NULL,Đã thu thập đủ dữ liệu
+git,pr_snapshots,captured_at,timestamptz NOT NULL DEFAULT now(),Thời điểm chụp
+git,changed_files,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+git,changed_files,snapshot_id,uuid NOT NULL REFERENCES pr_snapshots(id),Snapshot
+git,changed_files,path,text NOT NULL CHECK (path <> ''),Đường dẫn mới
+git,changed_files,previous_path,text,Đường dẫn cũ nếu rename
+git,changed_files,patch,text,"Unified diff, có thể thiếu"
+git,changed_files,additions,integer NOT NULL CHECK (additions >= 0),Số dòng thêm
+git,changed_files,deletions,integer NOT NULL CHECK (deletions >= 0),Số dòng xóa
+git,changed_files,change_status,text NOT NULL,Loại thay đổi Git
+git,changed_files,completeness,"text NOT NULL CHECK (completeness IN ('COMPLETE','PARTIAL','MISSING','BINARY'))",Mức đầy đủ
+git,pr_spec_links,pr_id,uuid NOT NULL,PR
+git,pr_spec_links,spec_version_id,uuid NOT NULL,Spec version
+git,pr_spec_links,project_id,uuid NOT NULL,Dự án chung
+git,pr_reviewers,pr_id,uuid NOT NULL REFERENCES pull_requests(id),PR
+git,pr_reviewers,external_id,text NOT NULL,ID reviewer Git
+git,pr_reviewers,reviewer_name,text NOT NULL,Tên reviewer
+git,pr_reviews,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+git,pr_reviews,pr_id,uuid NOT NULL REFERENCES pull_requests(id),PR
+git,pr_reviews,external_id,text NOT NULL,ID review Git
+git,pr_reviews,author,text NOT NULL,Người review
+git,pr_reviews,state,text NOT NULL,Trạng thái review Git
+git,pr_reviews,is_human,boolean NOT NULL,Có phải review con người
+git,pr_reviews,submitted_at,timestamptz NOT NULL,Thời điểm gửi
+git,pr_events,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+git,pr_events,pr_id,uuid NOT NULL REFERENCES pull_requests(id),PR
+git,pr_events,external_id,text NOT NULL,ID sự kiện hoặc commit đã chuẩn hóa
+git,pr_events,event_type,text NOT NULL,Loại sự kiện
+git,pr_events,actor,text,Tác nhân
+git,pr_events,occurred_at,timestamptz NOT NULL,Thời điểm
+analysis,ai_configurations,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+analysis,ai_configurations,version,integer NOT NULL UNIQUE CHECK (version > 0),Phiên bản
+analysis,ai_configurations,provider,text NOT NULL,Nhà cung cấp
+analysis,ai_configurations,model,text NOT NULL,Model
+analysis,ai_configurations,timeout_seconds,integer NOT NULL CHECK (timeout_seconds > 0),Timeout
+analysis,ai_configurations,quota,integer NOT NULL CHECK (quota >= 0),Quota
+analysis,ai_configurations,enabled,boolean NOT NULL,Cho phép dùng
+analysis,ai_configurations,secret_ref,text NOT NULL,Tham chiếu bí mật
+analysis,ai_configurations,prompt_version,text NOT NULL,Phiên bản prompt
+analysis,analysis_jobs,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+analysis,analysis_jobs,project_id,uuid NOT NULL,Dự án
+analysis,analysis_jobs,snapshot_id,uuid NOT NULL,Snapshot
+analysis,analysis_jobs,policy_id,uuid NOT NULL,Risk policy
+analysis,analysis_jobs,config_id,uuid NOT NULL REFERENCES ai_configurations(id),Cấu hình AI
+analysis,analysis_jobs,requested_by,uuid NOT NULL REFERENCES users(id),Người yêu cầu
+analysis,analysis_jobs,strategy,"text NOT NULL CHECK (strategy IN ('RULE_BASED','LLM_ONLY','HYBRID'))",Chiến lược
+analysis,analysis_jobs,fingerprint,text NOT NULL CHECK (fingerprint ~ '^[0-9a-f]{64}$'),SHA-256 của đầu vào canonical
+analysis,analysis_jobs,status,"text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','RUNNING','COMPLETED','FAILED'))",Trạng thái
+analysis,analysis_jobs,attempts,integer NOT NULL DEFAULT 0 CHECK (attempts BETWEEN 0 AND 3),Số lượt claim
+analysis,analysis_jobs,lease_token,uuid,Fencing token
+analysis,analysis_jobs,lease_until,timestamptz,Hạn lease
+analysis,analysis_jobs,error_message,text,Lỗi đã lọc secret
+analysis,analysis_jobs,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm tạo
+analysis,analysis_jobs,finished_at,timestamptz,Thời điểm kết thúc
+analysis,job_spec_versions,job_id,uuid NOT NULL,Job
+analysis,job_spec_versions,spec_version_id,uuid NOT NULL,Spec version
+analysis,job_spec_versions,project_id,uuid NOT NULL,Dự án chung
+analysis,outbox_events,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+analysis,outbox_events,job_id,uuid NOT NULL REFERENCES analysis_jobs(id),Job
+analysis,outbox_events,attempt_no,integer NOT NULL CHECK (attempt_no BETWEEN 1 AND 3),Lượt dự kiến
+analysis,outbox_events,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm tạo
+analysis,outbox_events,published_at,timestamptz,Broker đã xác nhận
+analysis,analysis_results,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+analysis,analysis_results,job_id,uuid NOT NULL UNIQUE,Job duy nhất
+analysis,analysis_results,snapshot_id,uuid NOT NULL,Snapshot của job
+analysis,analysis_results,summary,text NOT NULL,Tóm tắt
+analysis,analysis_results,model,text NOT NULL,Model thực tế
+analysis,analysis_results,prompt_version,text NOT NULL,Prompt thực tế
+analysis,analysis_results,freshness,"text NOT NULL CHECK (freshness IN ('CURRENT','STALE'))",Độ mới kết quả
+analysis,analysis_results,context_complete,boolean NOT NULL,Ngữ cảnh đủ hay thiếu
+analysis,analysis_results,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm lưu
+analysis,risk_assessments,analysis_id,uuid PRIMARY KEY REFERENCES analysis_results(id),Kết quả
+analysis,risk_assessments,score,numeric NOT NULL CHECK (score BETWEEN 0 AND 100),Điểm không làm tròn khi phân loại
+analysis,risk_assessments,level,"text NOT NULL CHECK (level IN ('LOW','MEDIUM','HIGH','CRITICAL'))",Mức rủi ro
+analysis,risk_assessments,reasons,jsonb NOT NULL CHECK (jsonb_typeof(reasons) = 'array'),Lý do
+analysis,risk_assessments,feature_mask,jsonb NOT NULL CHECK (jsonb_typeof(feature_mask) = 'array'),Feature khả dụng
+analysis,risk_assessments,features,jsonb NOT NULL CHECK (jsonb_typeof(features) = 'object'),Điểm thành phần
+analysis,review_findings,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+analysis,review_findings,analysis_id,uuid NOT NULL REFERENCES analysis_results(id),Kết quả
+analysis,review_findings,message,text NOT NULL,Nhận xét
+analysis,review_findings,severity,"text NOT NULL CHECK (severity IN ('LOW','MEDIUM','HIGH','CRITICAL'))",Mức độ
+analysis,review_findings,path,text,Đường dẫn bằng chứng
+analysis,review_findings,line_number,integer CHECK (line_number > 0),Dòng
+analysis,review_findings,side,"text CHECK (side IN ('BASE','HEAD'))",Phía diff
+analysis,review_findings,verified,boolean NOT NULL DEFAULT false,Bằng chứng đã kiểm tra
+analysis,spec_assessments,analysis_id,uuid NOT NULL,Kết quả
+analysis,spec_assessments,job_id,uuid NOT NULL,Job
+analysis,spec_assessments,criterion_id,uuid NOT NULL,AC
+analysis,spec_assessments,spec_version_id,uuid NOT NULL,Phiên bản
+analysis,spec_assessments,ai_status,"text NOT NULL CHECK (ai_status IN ('SATISFIED','PARTIAL','NOT_SATISFIED','UNKNOWN'))",Đánh giá AI
+analysis,spec_assessments,evidence,jsonb,Bằng chứng đã kiểm tra
+review,test_candidates,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+review,test_candidates,analysis_id,uuid NOT NULL REFERENCES analysis_results(id),Kết quả
+review,test_candidates,current_revision,integer NOT NULL DEFAULT 1 CHECK (current_revision > 0),Revision hiện hành
+review,test_candidates,status,"text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','ACCEPTED','REJECTED'))",Trạng thái
+review,test_candidates,version,bigint NOT NULL DEFAULT 0,Khóa lạc quan
+review,test_revisions,candidate_id,uuid NOT NULL REFERENCES test_candidates(id),Test
+review,test_revisions,number,integer NOT NULL CHECK (number > 0),Revision
+review,test_revisions,title,text NOT NULL,Tiêu đề
+review,test_revisions,code,text NOT NULL,Mã JUnit chỉ là văn bản
+review,test_revisions,editor_id,uuid REFERENCES users(id),"Người chỉnh sửa, null nếu AI"
+review,test_revisions,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm
+review,test_data,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+review,test_data,candidate_id,uuid NOT NULL,Test
+review,test_data,revision,integer NOT NULL,Revision
+review,test_data,input_json,jsonb NOT NULL,Dữ liệu đầu vào
+review,test_data,expected_json,jsonb,"Kết quả mong đợi, JSON null khác SQL NULL"
+review,test_data,exception_type,text,Ngoại lệ mong đợi
+review,test_data,needs_confirmation,boolean NOT NULL,Cần người xác nhận
+review,test_revision_criteria,candidate_id,uuid NOT NULL,Test
+review,test_revision_criteria,revision,integer NOT NULL,Revision
+review,test_revision_criteria,analysis_id,uuid NOT NULL,Kết quả phân tích
+review,test_revision_criteria,criterion_id,uuid NOT NULL,AC
+review,test_decisions,candidate_id,uuid NOT NULL,Test
+review,test_decisions,revision,integer NOT NULL,Revision
+review,test_decisions,actor_id,uuid NOT NULL REFERENCES users(id),Người quyết định
+review,test_decisions,status,"text NOT NULL CHECK (status IN ('ACCEPTED','REJECTED'))",Quyết định
+review,test_decisions,reason,text,Lý do
+review,test_decisions,decided_at,timestamptz NOT NULL DEFAULT now(),Thời điểm
+review,finding_decisions,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+review,finding_decisions,finding_id,uuid NOT NULL REFERENCES review_findings(id),Finding
+review,finding_decisions,actor_id,uuid NOT NULL REFERENCES users(id),Reviewer
+review,finding_decisions,status,"text NOT NULL CHECK (status IN ('CONFIRMED','DISMISSED'))",Quyết định
+review,finding_decisions,comment,text NOT NULL DEFAULT '',Nhận xét
+review,finding_decisions,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm
+review,human_assessments,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+review,human_assessments,analysis_id,uuid NOT NULL,Kết quả
+review,human_assessments,criterion_id,uuid NOT NULL,AC
+review,human_assessments,actor_id,uuid NOT NULL REFERENCES users(id),Reviewer
+review,human_assessments,status,"text NOT NULL CHECK (status IN ('SATISFIED','PARTIAL','NOT_SATISFIED','UNKNOWN'))",Đánh giá con người
+review,human_assessments,reason,text NOT NULL,Giải thích
+review,human_assessments,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm
+review,review_decisions,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+review,review_decisions,analysis_id,uuid NOT NULL REFERENCES analysis_results(id),Kết quả
+review,review_decisions,reviewer_id,uuid NOT NULL REFERENCES users(id),Reviewer
+review,review_decisions,decision,"text NOT NULL CHECK (decision IN ('APPROVED','CHANGES_REQUESTED','COMMENTED'))",Quyết định nội bộ
+review,review_decisions,note,text NOT NULL DEFAULT '',Nhận xét
+review,review_decisions,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm
+review,manual_comments,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+review,manual_comments,snapshot_id,uuid NOT NULL REFERENCES pr_snapshots(id),Snapshot
+review,manual_comments,author_id,uuid NOT NULL REFERENCES users(id),Tác giả
+review,manual_comments,comment_text,text NOT NULL,Nội dung
+review,manual_comments,path,text,File
+review,manual_comments,line_number,integer CHECK (line_number > 0),Dòng
+review,manual_comments,side,"text CHECK (side IN ('BASE','HEAD'))",Phía diff
+review,manual_comments,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm
+analytics,coverage_reports,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+analytics,coverage_reports,repository_id,uuid NOT NULL REFERENCES repository_connections(id),Kho mã
+analytics,coverage_reports,commit_sha,text NOT NULL CHECK (commit_sha ~ '^[0-9a-f]{40}$'),SHA báo cáo
+analytics,coverage_reports,line_covered,bigint NOT NULL CHECK (line_covered >= 0),Dòng phủ
+analytics,coverage_reports,line_missed,bigint NOT NULL CHECK (line_missed >= 0),Dòng chưa phủ
+analytics,coverage_reports,branch_covered,bigint NOT NULL CHECK (branch_covered >= 0),Nhánh phủ
+analytics,coverage_reports,branch_missed,bigint NOT NULL CHECK (branch_missed >= 0),Nhánh chưa phủ
+analytics,coverage_reports,imported_by,uuid NOT NULL REFERENCES users(id),Người nhập
+analytics,coverage_reports,imported_at,timestamptz NOT NULL DEFAULT now(),Thời điểm nhập
+analytics,audit_entries,id,uuid PRIMARY KEY DEFAULT gen_random_uuid(),Định danh nội bộ
+analytics,audit_entries,actor_id,uuid REFERENCES users(id),Tác nhân hoặc worker hệ thống
+analytics,audit_entries,project_id,uuid REFERENCES projects(id),Dự án nếu có
+analytics,audit_entries,action,text NOT NULL,Hành động
+analytics,audit_entries,resource_type,text NOT NULL,Loại tài nguyên
+analytics,audit_entries,resource_id,uuid,"ID tài nguyên, polymorphic"
+analytics,audit_entries,outcome,text NOT NULL,Kết quả
+analytics,audit_entries,created_at,timestamptz NOT NULL DEFAULT now(),Thời điểm

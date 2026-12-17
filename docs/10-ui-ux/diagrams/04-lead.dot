@@ -1,0 +1,21 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.32, ranksep=0.5, fontname="DejaVu Sans", label="Tech Lead – quản lý chất lượng", labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#edf2f7", color="#64748b", fontname="DejaVu Sans", fontsize=10]; edge [color="#64748b", fontname="DejaVu Sans", fontsize=9];
+audit [label="SCR-22\nNhật ký"];
+dashboard [label="SCR-18\nDashboard"];
+editor [label="SCR-10\nĐặc tả & hợp đồng"];
+login [label="SCR-01\nĐăng nhập"];
+members [label="SCR-07\nThành viên"];
+policy [label="SCR-19\nCấu hình rủi ro"];
+project [label="SCR-06\nTổng quan dự án"];
+projects [label="SCR-05\nDanh sách dự án"];
+repos [label="SCR-08\nKho mã"];
+specs [label="SCR-09\nDanh sách đặc tả"];
+login -> projects [label=""];
+projects -> project [label=""];
+project -> members [label=""];
+members -> repos [label=""];
+repos -> specs [label=""];
+specs -> editor [label="Approve / Return"];
+editor -> policy [label=""];
+policy -> dashboard [label=""];
+dashboard -> audit [label=""];
+}

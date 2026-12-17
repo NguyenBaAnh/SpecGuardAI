@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="Start", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+a [shape="box", style="rounded,filled", label="«user task»\nChọn chức năng và phạm vi\n[User]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nLoại thao tác?"];
+b [shape="box", style="rounded,filled", label="«user task»\nNhập JaCoCo XML + commit SHA\n[Lead]"];
+c [shape="box", style="rounded,filled", label="«service task»\nKiểm tra quyền, XML, SHA; lưu report\n[Hệ thống]"];
+d [shape="box", style="rounded,filled", label="«service task»\nTổng hợp review, risk, coverage\n[Hệ thống]"];
+e [shape="box", style="rounded,filled", label="«user task»\nQuản lý tài khoản / cấu hình AI / audit\n[Admin]"];
+f [shape="box", style="rounded,filled", label="«service task»\nKiểm tra quyền và lưu audit\n[Hệ thống]"];
+h [shape="box", style="rounded,filled", label="«service task»\nHiển thị kết quả hoặc lỗi phù hợp\n[Hệ thống]"];
+z [shape="doublecircle", label="End", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+s -> a [label=""];
+a -> g [label=""];
+g -> b [label="Nhập coverage"];
+b -> c [label=""];
+c -> h [label=""];
+g -> d [label="Dashboard"];
+d -> h [label=""];
+g -> e [label="Quản trị"];
+e -> f [label=""];
+f -> h [label=""];
+h -> z [label=""];
+}

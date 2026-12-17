@@ -1,0 +1,37 @@
+﻿Test ID,Operation,Scenario,Expected,Execution
+AT-01,login,Sai mật khẩu hoặc user khóa,401; không phân biệt nguyên nhân,NOT_RUN
+AT-02,refresh,Dùng lại cookie đã rotate,401; không cấp token,NOT_RUN
+AT-03,refresh,Thiếu CSRF header,403,NOT_RUN
+AT-04,register,Email đã tồn tại,409,NOT_RUN
+AT-05,requestReset,Email không tồn tại,202 giống email tồn tại,NOT_RUN
+AT-06,resetPassword,Token đã dùng/hết hạn,401,NOT_RUN
+AT-07,getProject,User ngoài project,404,NOT_RUN
+AT-08,addMember,Developer gọi endpoint,403,NOT_RUN
+AT-09,removeMember,Xóa Lead cuối,409,NOT_RUN
+AT-10,updateProject,If-Match cũ,412,NOT_RUN
+AT-11,updateDraft,Thiếu If-Match,428,NOT_RUN
+AT-12,updateDraft,Spec APPROVED,409,NOT_RUN
+AT-13,approveSpec,Developer tự duyệt,403,NOT_RUN
+AT-14,replaceSpecLinks,Spec khác project hoặc chưa duyệt,404 hoặc 409 tương ứng,NOT_RUN
+AT-15,syncPulls,GitHub timeout,503; dữ liệu cũ giữ nguyên,NOT_RUN
+AT-16,getDiff,File binary hoặc thiếu patch,200; completeness rõ ràng,NOT_RUN
+AT-17,requestAnalysis,Hai yêu cầu cùng fingerprint active,202; cùng job ID,NOT_RUN
+AT-18,getJob,Worker retry hết 3 lần,"200; FAILED, attempts=3",NOT_RUN
+AT-19,getCompliance,Thiếu evidence,200; UNKNOWN,NOT_RUN
+AT-20,getRisk,Feature thiếu,"200; featureMask ghi nhận, không mặc định 0",NOT_RUN
+AT-21,decideTest,Revision cũ,409 hoặc 412 nếu ETag cũ,NOT_RUN
+AT-22,decideTest,Analysis STALE,409,NOT_RUN
+AT-23,reviseTest,Sửa test đã ACCEPTED,"201; PENDING, tăng revision",NOT_RUN
+AT-24,exportTests,Analysis STALE,409; không ZIP,NOT_RUN
+AT-25,exportTests,Có test pending/rejected,200; chỉ accepted đúng revision,NOT_RUN
+AT-26,importCoverage,XML có DTD/XXE,422; không truy cập external entity,NOT_RUN
+AT-27,importCoverage,File quá 5 MiB,413,NOT_RUN
+AT-28,dashboard,Không có review,200; average/rework null,NOT_RUN
+AT-29,manageAccount,Khóa admin cuối,409,NOT_RUN
+AT-30,getImpactLabels,P1 tắt,404,NOT_RUN
+AT-31,decideReview,Approve analysis stale,409; không gọi Git write,NOT_RUN
+AT-32,configureAi,Provider không khả dụng,503; không lộ secret,NOT_RUN
+AT-33,getAnalysis,User ngoài dự án,404,NOT_RUN
+AT-34,requestAnalysis,Project archived,409,NOT_RUN
+AT-35,requestAnalysis,Không có quyền gửi source ra AI,403,NOT_RUN
+AT-36,importCoverage,SHA không thuộc repository,422,NOT_RUN

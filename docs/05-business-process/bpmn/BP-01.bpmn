@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_01" targetNamespace="https://specguard.local/process">
+  <bpmn:process id="BP_01" name="Quản lý truy cập và dự án" isExecutable="false">
+    <bpmn:startEvent id="N_s" name="Bắt đầu">
+      <bpmn:outgoing>F_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="N_a" name="Đăng nhập / chọn thao tác [User]">
+      <bpmn:incoming>F_0</bpmn:incoming>
+      <bpmn:outgoing>F_1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="N_b" name="Kiểm tra phiên, role và project [Hệ thống]">
+      <bpmn:incoming>F_1</bpmn:incoming>
+      <bpmn:outgoing>F_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="N_g" name="Đủ quyền?">
+      <bpmn:incoming>F_2</bpmn:incoming>
+      <bpmn:outgoing>F_3</bpmn:outgoing>
+      <bpmn:outgoing>F_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="N_c" name="Nhập thông tin dự án / thành viên / repo [Lead]">
+      <bpmn:incoming>F_3</bpmn:incoming>
+      <bpmn:incoming>F_8</bpmn:incoming>
+      <bpmn:outgoing>F_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="N_d" name="Kiểm tra dữ liệu và kết nối đọc nếu cần [Hệ thống]">
+      <bpmn:incoming>F_5</bpmn:incoming>
+      <bpmn:outgoing>F_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="N_h" name="Hợp lệ?">
+      <bpmn:incoming>F_6</bpmn:incoming>
+      <bpmn:outgoing>F_7</bpmn:outgoing>
+      <bpmn:outgoing>F_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="N_e" name="Lưu thay đổi và audit [Hệ thống]">
+      <bpmn:incoming>F_7</bpmn:incoming>
+      <bpmn:outgoing>F_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="N_x" name="Thông báo từ chối / lỗi [Hệ thống]">
+      <bpmn:incoming>F_4</bpmn:incoming>
+      <bpmn:outgoing>F_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="N_z" name="Kết thúc">
+      <bpmn:incoming>F_9</bpmn:incoming>
+      <bpmn:incoming>F_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_0" sourceRef="N_s" targetRef="N_a" name="" />
+    <bpmn:sequenceFlow id="F_1" sourceRef="N_a" targetRef="N_b" name="" />
+    <bpmn:sequenceFlow id="F_2" sourceRef="N_b" targetRef="N_g" name="" />
+    <bpmn:sequenceFlow id="F_3" sourceRef="N_g" targetRef="N_c" name="Có" />
+    <bpmn:sequenceFlow id="F_4" sourceRef="N_g" targetRef="N_x" name="Không" />
+    <bpmn:sequenceFlow id="F_5" sourceRef="N_c" targetRef="N_d" name="" />
+    <bpmn:sequenceFlow id="F_6" sourceRef="N_d" targetRef="N_h" name="" />
+    <bpmn:sequenceFlow id="F_7" sourceRef="N_h" targetRef="N_e" name="Có" />
+    <bpmn:sequenceFlow id="F_8" sourceRef="N_h" targetRef="N_c" name="Không: sửa" />
+    <bpmn:sequenceFlow id="F_9" sourceRef="N_e" targetRef="N_z" name="" />
+    <bpmn:sequenceFlow id="F_10" sourceRef="N_x" targetRef="N_z" name="" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_01">
+    <bpmndi:BPMNPlane id="Plane_01" bpmnElement="BP_01">
+      <bpmndi:BPMNShape id="Shape_s" bpmnElement="N_s">
+        <dc:Bounds x="327.325203332" y="5.33320000027178e-05" width="46.665393335999994" height="46.665393335999994" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_a" bpmnElement="N_a">
+        <dc:Bounds x="253.32593336" y="74.6648" width="194.66393327999998" height="59.9985" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_b" bpmnElement="N_b">
+        <dc:Bounds x="239.32948327999998" y="162.6626" width="222.65683343999999" height="59.9985" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_g" bpmnElement="N_g">
+        <dc:Bounds x="257.32903328" y="250.66061332799998" width="186.65773344" height="90.663973344" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_c" bpmnElement="N_c">
+        <dc:Bounds x="119.99913328" y="381.3238" width="282.65533344" height="59.9985" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_d" bpmnElement="N_d">
+        <dc:Bounds x="-0.001599959999996271" y="527.9868" width="279.99619992" height="59.9985" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_h" bpmnElement="N_h">
+        <dc:Bounds x="247.99273336" y="615.984813328" width="146.66513328" height="90.663973344" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_e" bpmnElement="N_e">
+        <dc:Bounds x="240.65851672" y="746.6479999999999" width="161.33356656" height="59.9985" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_x" bpmnElement="N_x">
+        <dc:Bounds x="355.32391667999997" y="454.65529999999995" width="169.33016664" height="59.9985" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_z" bpmnElement="N_z">
+        <dc:Bounds x="351.32465666400003" y="834.645906664" width="57.331686672" height="57.331686672" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_0" bpmnElement="F_0">
+        <di:waypoint x="350.6579" y="46.998825" />
+        <di:waypoint x="350.6579" y="52.86534499999997" />
+        <di:waypoint x="350.6579" y="59.37184899999996" />
+        <di:waypoint x="350.6579" y="65.79835500000003" />
+        <di:waypoint x="350.6579" y="74.46480500000003" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_1" bpmnElement="F_1">
+        <di:waypoint x="350.6579" y="134.88996099999994" />
+        <di:waypoint x="350.6579" y="140.86314499999997" />
+        <di:waypoint x="350.6579" y="147.24965200000005" />
+        <di:waypoint x="350.6579" y="153.489496" />
+        <di:waypoint x="350.6579" y="162.46260500000002" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_2" bpmnElement="F_2">
+        <di:waypoint x="350.6579" y="223.11442199999996" />
+        <di:waypoint x="350.6579" y="229.02094099999997" />
+        <di:waypoint x="350.6579" y="235.407448" />
+        <di:waypoint x="350.6579" y="241.84728699999997" />
+        <di:waypoint x="350.6579" y="250.62040100000002" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_3" bpmnElement="F_3">
+        <di:waypoint x="325.29853399999996" y="329.311767" />
+        <di:waypoint x="314.21881099999996" y="343.284751" />
+        <di:waypoint x="301.165804" y="359.737673" />
+        <di:waypoint x="289.766089" y="374.12398" />
+        <di:waypoint x="284.312892" y="381.003808" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4" bpmnElement="F_4">
+        <di:waypoint x="375.217286" y="329.565094" />
+        <di:waypoint x="393.27016799999996" y="353.24450199999995" />
+        <di:waypoint x="414.6563" y="381.3238" />
+        <di:waypoint x="414.6563" y="381.3238" />
+        <di:waypoint x="414.6563" y="381.3238" />
+        <di:waypoint x="423.402748" y="416.549586" />
+        <di:waypoint x="430.615901" y="445.58885999999995" />
+        <di:waypoint x="432.802513" y="454.3619739999999" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_5" bpmnElement="F_5">
+        <di:waypoint x="237.06074" y="441.45563" />
+        <di:waypoint x="217.72789" y="464.401723" />
+        <di:waypoint x="190.541903" y="496.667583" />
+        <di:waypoint x="169.86242" y="521.200303" />
+        <di:waypoint x="164.209228" y="527.906802" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6" bpmnElement="F_6">
+        <di:waypoint x="191.955201" y="588.1719619999999" />
+        <di:waypoint x="218.51453699999996" y="602.9049269999999" />
+        <di:waypoint x="250.52706999999998" y="620.6778159999999" />
+        <di:waypoint x="276.059765" y="634.850795" />
+        <di:waypoint x="283.766239" y="639.130688" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_7" bpmnElement="F_7">
+        <di:waypoint x="321.32529999999997" y="707.1823199999999" />
+        <di:waypoint x="321.32529999999997" y="717.3553989999999" />
+        <di:waypoint x="321.32529999999997" y="728.0617979999998" />
+        <di:waypoint x="321.32529999999997" y="737.901552" />
+        <di:waypoint x="321.32529999999997" y="746.6479999999999" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_8" bpmnElement="F_8">
+        <di:waypoint x="312.685516" y="621.091139" />
+        <di:waypoint x="304.032399" y="582.158779" />
+        <di:waypoint x="291.99269999999996" y="527.9868" />
+        <di:waypoint x="291.99269999999996" y="527.9868" />
+        <di:waypoint x="291.99269999999996" y="527.9868" />
+        <di:waypoint x="280.326325" y="484.12123" />
+        <di:waypoint x="271.37988199999995" y="450.49540399999995" />
+        <di:waypoint x="269.05994" y="441.76228899999995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_9" bpmnElement="F_9">
+        <di:waypoint x="341.51146199999994" y="806.8878273" />
+        <di:waypoint x="347.097989" y="814.8809608" />
+        <di:waypoint x="353.16450399999997" y="823.5780766999999" />
+        <di:waypoint x="358.804363" y="831.6498749" />
+        <di:waypoint x="363.830904" y="838.8483616" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10" bpmnElement="F_10">
+        <di:waypoint x="439.989" y="515.0937889999999" />
+        <di:waypoint x="439.989" y="549.252935" />
+        <di:waypoint x="439.989" y="601.3183" />
+        <di:waypoint x="439.989" y="601.3183" />
+        <di:waypoint x="439.989" y="601.3183" />
+        <di:waypoint x="439.989" y="601.3183" />
+        <di:waypoint x="439.989" y="777.98055" />
+        <di:waypoint x="439.989" y="777.98055" />
+        <di:waypoint x="418.50953699999997" y="808.0451317" />
+        <di:waypoint x="401.25663499999996" y="832.2018611" />
+        <di:waypoint x="396.070098" y="839.4683460999998" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,28 @@
+﻿UC,FR,Operation,Tables_or_views
+UC-01,02,AuthService.login,users; refresh_sessions
+UC-02,"06,09",ProjectService.create/update/archive; RiskPolicyService.createVersion,projects; risk_policies
+UC-03,08,RepositoryService.connect,repository_connections
+UC-04,07,ProjectService.addMember/changeRole/removeMember,project_members; projects
+UC-05,"10,11",SpecificationService.create/createVersion/updateDraft,specifications; spec_versions
+UC-06,12,SpecificationService.addCriterion/addContract,acceptance_criteria; method_contracts; contract_criteria
+UC-07,14,SpecificationService.linkPr,pr_spec_links; spec_versions; pull_requests
+UC-08,"16,19,20,21",PullRequestService.sync,pull_requests; pr_snapshots; changed_files; pr_reviewers; pr_reviews; pr_events
+UC-09,"22,23,24,25,26,27,28,29",PrAnalysisFacade.request; AnalysisWorker.handle,analysis_jobs; job_spec_versions; outbox_events; analysis_results; risk_assessments; review_findings; spec_assessments
+UC-10,"24,25",AnalysisQueryService.getRisk,risk_assessments; risk_policies; analysis_results
+UC-11,"27,36",ReviewService.assessCriterion,spec_assessments; human_assessments
+UC-12,"30,31,32",TestGenerationService.generate,test_candidates; test_revisions; test_data; test_revision_criteria
+UC-13,"33,34",TestService.revise/decide,test_candidates; test_revisions; test_decisions; test_data
+UC-14,"36,37,38",ReviewService.confirmFinding/comment/decide,review_findings; finding_decisions; manual_comments; review_decisions
+UC-15,"39,40,41,42",AnalyticsService.dashboard,v_pr_review_metrics; v_coverage_ratios; v_latest_current_risk
+UC-16,"43,44,45",AdminService.manageAccount/configureAi/audit,users; ai_configurations; audit_entries
+UC-17,01,AuthService.register,users
+UC-18,02,AuthService.logout,refresh_sessions
+UC-19,03,AuthService.requestReset/resetPassword,password_reset_tokens; users; refresh_sessions
+UC-20,04,AuthService.updateProfile/changePassword,users
+UC-21,13,SpecificationService.linkIssue,issue_links
+UC-22,15,SpecificationService.submit/approve/returnToDraft,spec_versions; acceptance_criteria; method_contracts
+UC-23,"17,18,19,20,21",PullRequestService.getDetail/getDiff/getHistory,pull_requests; pr_snapshots; changed_files; pr_events; pr_reviewers; pr_reviews
+UC-24,35,TestService.exportApproved,test_candidates; test_revisions; test_decisions; analysis_results
+UC-25,41,CoverageService.importJacoco,coverage_reports
+UC-26,45,AuditService.projectLogs,audit_entries
+UC-27,05,AuthorizationService.require,project_members; users; projects

@@ -1,0 +1,174 @@
+name: SpecGuardAI CI-CD
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: specguard-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    name: Java and TypeScript quality checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Static guard checks
+        run: python3 scripts/phase15/verify_static.py
+      - name: Backend JUnit with PostgreSQL Testcontainers
+        run: mvn -B -ntp -f backend/pom.xml verify
+      - name: Reject missing or skipped integration tests
+        run: python3 scripts/phase15/assert_junit.py
+      - name: Frontend unit tests, typecheck and production build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: npm dependency audit (including development dependencies)
+        working-directory: frontend
+        run: |
+          npm audit --json > ../npm-audit-ci.json
+          npm audit --audit-level=high
+      - name: Publish test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-evidence
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            backend/target/surefire-reports/*.xml
+            backend/target/site/jacoco/
+            npm-audit-ci.json
+
+  docker-smoke-scan:
+    name: Compose startup, API smoke and image vulnerability scan
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Repository secret scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret
+          format: table
+          exit-code: '1'
+      - name: Create isolated disposable configuration
+        run: python3 scripts/phase15/create_ci_env.py
+      - name: Validate and build Compose
+        run: |
+          docker compose -p specguardci -f docker-compose.yml -f docker-compose.frontend.yml config -q
+          docker compose -p specguardci -f docker-compose.yml -f docker-compose.frontend.yml up -d --build --wait --wait-timeout 240
+          docker compose -p specguardci -f docker-compose.yml -f docker-compose.frontend.yml ps
+      - name: Smoke with generated test account (no external AI or GitHub credentials)
+        run: python3 scripts/phase15/smoke_http.py --write
+      - name: Backend image scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: specguardci-backend
+          scanners: vuln
+          format: json
+          output: trivy-backend.json
+          exit-code: '0'
+          ignore-unfixed: false
+      - name: Frontend image scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: specguardci-frontend
+          scanners: vuln
+          format: json
+          output: trivy-frontend.json
+          exit-code: '0'
+          ignore-unfixed: false
+          skip-setup-trivy: true
+      - name: Scan infrastructure images
+        shell: bash
+        run: |
+          trivy image --scanners vuln --format json --output trivy-postgres.json postgres:16
+          trivy image --scanners vuln --format json --output trivy-rabbitmq.json rabbitmq:3.13-management
+      - name: Fail on fixable high or critical findings
+        run: python3 scripts/phase15/check_trivy.py trivy-backend.json trivy-frontend.json trivy-postgres.json trivy-rabbitmq.json
+      - name: Upload scan and smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-security-evidence
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            test-results/http-smoke.json
+            trivy-backend.json
+            trivy-frontend.json
+            trivy-postgres.json
+            trivy-rabbitmq.json
+      - name: Save exactly the tested and scanned app images for tagged release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: docker save specguardci-backend specguardci-frontend | gzip -1 > specguard-images.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: tested-images
+          path: specguard-images.tar.gz
+          retention-days: 2
+          compression-level: 0
+      - name: Dispose CI stack, including only isolated CI volumes
+        if: always()
+        run: |
+          docker compose -p specguardci -f docker-compose.yml -f docker-compose.frontend.yml down -v --remove-orphans || true
+          rm -f .env
+
+  release:
+    name: CD - Publish tested images to GHCR
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [test, docker-smoke-scan]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-images
+      - name: Load verified images
+        run: gzip -dc specguard-images.tar.gz | docker load
+      - name: Publish release version and commit tag
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][a-zA-Z0-9.-]+)?$ ]]
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for service in backend frontend; do
+            docker tag "specguardci-$service" "$repo-$service:$GITHUB_REF_NAME"
+            docker tag "specguardci-$service" "$repo-$service:sha-$GITHUB_SHA"
+            docker push "$repo-$service:$GITHUB_REF_NAME"
+            docker push "$repo-$service:sha-$GITHUB_SHA"
+          done
+          docker logout ghcr.io

@@ -1,0 +1,6 @@
+[
+ {"criterion":"AC-01","input":{"balance":100,"amount":100},"expected":{"return":0}},
+ {"criterion":"AC-02","input":{"balance":100,"amount":60},"expected":{"return":40}},
+ {"criterion":"AC-03","input":{"balance":100,"amount":101},"expected":{"exception":"IllegalArgumentException"}},
+ {"criterion":"AC-03","input":{"balance":100,"amount":0},"expected":{"exception":"IllegalArgumentException"}}
+]

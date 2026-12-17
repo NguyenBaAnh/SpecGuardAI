@@ -1,0 +1,27 @@
+ID,Scenario,Expected,Mode
+FE-01,Login valid,Dashboard or projects load and token in memory,Browser fixture / live pending
+FE-02,Login invalid,Show 401 and no signed-in view,Live pending
+FE-03,Logout,Clear workspace and session,Browser fixture / live pending
+FE-04,Refresh access token,CSRF included and one refresh request,Node unit / live pending
+FE-05,Expired mutation,No automatic replay,Node unit / live pending
+FE-06,Project selection,Fetch membership and role from backend,Browser fixture / live pending
+FE-07,Developer attempts approve,Guard denies role and backend returns 403,Node unit / live pending
+FE-08,Admin without membership,No default source access,Node unit / live pending
+FE-09,Repository and PR navigation,Correct resource context and API paths,Browser fixture / live pending
+FE-10,Spec editing,If-Match uses resource version,Node unit / live pending
+FE-11,Stale ETag,412 error and manual reload,Node unit / live pending
+FE-12,Sync PR,Clear stale analysis context,Live pending
+FE-13,View diff,Correct old and new line numbers,Browser fixture / live pending
+FE-14,Job polling,Stops on terminal status and timeout,Live pending
+FE-15,Analysis risk,Render score and missing feature as N/A,Browser fixture / live pending
+FE-16,Human test confirmation,Block acceptance before confirmation,Browser fixture / live pending
+FE-17,Test accepted,Send current revision and If-Match,Browser fixture / live pending
+FE-18,Stale analysis,Disable test approval and export,Browser fixture / live pending
+FE-19,Export JUnit,Download ZIP response,Node unit / live pending
+FE-20,Import coverage,Send correct multipart without fixed boundary,Node unit / live pending
+FE-21,Dashboard no coverage,N/A rather than fabricated value,Browser fixture / live pending
+FE-22,Request timeout or network error,Clear busy state and useful error,Node unit / live pending
+FE-23,Responsive 390px,No document-wide horizontal overflow,Initial browser fixture / full audit pending
+FE-24,Reset email link,Render reset form and submit token to backend,Live pending
+FE-25,Refresh after logout,Discard late protected response,Node unit / live pending
+FE-26,Check each 83 operation,Compare real response to OpenAPI,Live pending

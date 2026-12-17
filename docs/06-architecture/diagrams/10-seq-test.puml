@@ -1,0 +1,20 @@
+@startuml
+hide footbox
+participant "Developer" as P0
+participant "Web UI" as P1
+participant "Test API" as P2
+participant "DB" as P3
+P0 -> P1: 1. Open candidate
+P1 -> P2: 2. GET candidate
+P2 -> P3: 3. Check role + read
+P2 --> P1: 4. Revision + evidence
+P0 -> P1: 5. Confirm current revision
+P1 -> P2: 6. POST accept
+P2 -> P3: 7. Check freshness + lock
+P3 --> P2: 8. Commit approval + audit
+P2 --> P1: 9. Accepted
+P0 -> P1: 10. Export approved tests
+P1 -> P2: 11. GET export
+P2 -> P3: 12. Read approved fresh revisions
+P2 --> P1: 13. ZIP Java + JSON
+@enduml

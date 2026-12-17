@@ -1,0 +1,84 @@
+﻿Screen,Name,OperationId,Method,Path,Roles,Backend status,Frontend binding
+SCR-01,Đăng nhập,login,POST,/auth/login,PUBLIC,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-01,Đăng nhập,refresh,POST,/auth/refresh,REFRESH_COOKIE,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-01,Đăng nhập,logout,POST,/auth/logout,REFRESH_COOKIE,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-02,Đăng ký,register,POST,/auth/register,PUBLIC,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-03,Khôi phục mật khẩu,requestReset,POST,/auth/forgot-password,PUBLIC,CONDITIONAL_SMTP_REQUIRED,Generated operation form / contextual navigation
+SCR-03,Khôi phục mật khẩu,resetPassword,POST,/auth/reset-password,PUBLIC,CONDITIONAL_RESET_TOKEN_REQUIRED,Generated operation form / contextual navigation
+SCR-04,Hồ sơ cá nhân,getProfile,GET,/auth/me,AUTHENTICATED,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-04,Hồ sơ cá nhân,updateProfile,PATCH,/auth/me,AUTHENTICATED,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-04,Hồ sơ cá nhân,changePassword,POST,/auth/change-password,AUTHENTICATED,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-05,Danh sách dự án,listProjects,GET,/projects,AUTHENTICATED,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-05,Danh sách dự án,createProject,POST,/projects,PROJECT_CREATOR,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-06,Tổng quan dự án,getProject,GET,/projects/{projectId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-06,Tổng quan dự án,updateProject,PATCH,/projects/{projectId},LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-06,Tổng quan dự án,archiveProject,POST,/projects/{projectId}/archive,LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-07,Thành viên,listMembers,GET,/projects/{projectId}/members,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-07,Thành viên,addMember,POST,/projects/{projectId}/members,LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-07,Thành viên,changeRole,PATCH,/projects/{projectId}/members/{userId},LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-07,Thành viên,removeMember,DELETE,/projects/{projectId}/members/{userId},LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-08,Kho mã,listRepositories,GET,/projects/{projectId}/repositories,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-08,Kho mã,connectRepository,POST,/projects/{projectId}/repositories,LEAD,LIVE_GITHUB_UNTESTED,Generated operation form / contextual navigation
+SCR-08,Kho mã,syncPulls,POST,/repositories/{repositoryId}/sync,DEVELOPER|REVIEWER|LEAD,LIVE_GITHUB_BOUNDED_SYNC_UNTESTED,Generated operation form / contextual navigation
+SCR-09,Danh sách đặc tả,listSpecs,GET,/projects/{projectId}/specifications,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-09,Danh sách đặc tả,createSpec,POST,/projects/{projectId}/specifications,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-09,Danh sách đặc tả,getSpec,GET,/specifications/{specId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-09,Danh sách đặc tả,listVersions,GET,/specifications/{specId}/versions,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-09,Danh sách đặc tả,createVersion,POST,/specifications/{specId}/versions,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,getVersion,GET,/spec-versions/{specVersionId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,updateDraft,PATCH,/spec-versions/{specVersionId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,listCriterions,GET,/spec-versions/{specVersionId}/criteria,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,addCriterion,POST,/spec-versions/{specVersionId}/criteria,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,updateCriterion,PUT,/spec-versions/{specVersionId}/criteria/{itemId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,removeCriterion,DELETE,/spec-versions/{specVersionId}/criteria/{itemId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,listContracts,GET,/spec-versions/{specVersionId}/contracts,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,addContract,POST,/spec-versions/{specVersionId}/contracts,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,updateContract,PUT,/spec-versions/{specVersionId}/contracts/{itemId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,removeContract,DELETE,/spec-versions/{specVersionId}/contracts/{itemId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,submitSpec,POST,/spec-versions/{specVersionId}/submit,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,approveSpec,POST,/spec-versions/{specVersionId}/approve,LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,returnSpec,POST,/spec-versions/{specVersionId}/return,LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,archiveSpec,POST,/spec-versions/{specVersionId}/archive,LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,listIssues,GET,/specifications/{specId}/issues,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,linkIssue,POST,/specifications/{specId}/issues,DEVELOPER|REVIEWER|LEAD,LIVE_GITHUB_UNTESTED,Generated operation form / contextual navigation
+SCR-10,Đặc tả & hợp đồng,unlinkIssue,DELETE,/specifications/{specId}/issues/{repositoryId}/{issueNumber},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-11,Pull Requests,listPulls,GET,/repositories/{repositoryId}/pulls,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,getPull,GET,/pulls/{prId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,getSpecLinks,GET,/pulls/{prId}/spec-links,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,replaceSpecLinks,PUT,/pulls/{prId}/spec-links,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,listReviewers,GET,/pulls/{prId}/reviewers,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,listExternalReviews,GET,/pulls/{prId}/reviews,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,listSnapshots,GET,/pulls/{prId}/snapshots,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,getHistory,GET,/pulls/{prId}/history,DEVELOPER|REVIEWER|LEAD,OBSERVED_EVENTS_ONLY,Generated operation form / contextual navigation
+SCR-12,PR Workspace,requestAnalysis,POST,/pulls/{prId}/analyze,DEVELOPER|REVIEWER|LEAD,PARTIAL_RULE_BASED_ONLY,Generated operation form / contextual navigation
+SCR-12,PR Workspace,getJob,GET,/jobs/{jobId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,listAnalyses,GET,/pulls/{prId}/analyses,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-12,PR Workspace,getAnalysis,GET,/analyses/{analysisId},DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-13,Diff Viewer,getDiff,GET,/snapshots/{snapshotId}/diff,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-13,Diff Viewer,listComments,GET,/snapshots/{snapshotId}/comments,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-13,Diff Viewer,comment,POST,/snapshots/{snapshotId}/comments,REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-14,Đánh giá rủi ro,getRisk,GET,/analyses/{analysisId}/risk,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-14,Đánh giá rủi ro,getImpactLabels,GET,/analyses/{analysisId}/impact-labels,DEVELOPER|REVIEWER|LEAD,DEFERRED_P1,Generated operation form / contextual navigation
+SCR-15,AI Review,listFindings,GET,/analyses/{analysisId}/findings,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-15,AI Review,confirmFinding,POST,/findings/{findingId}/decisions,REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-15,AI Review,decideReview,POST,/analyses/{analysisId}/reviews,REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-15,AI Review,listReviewDecisions,GET,/analyses/{analysisId}/reviews,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-16,Đối chiếu đặc tả,getCompliance,GET,/analyses/{analysisId}/compliance,DEVELOPER|REVIEWER|LEAD,RULE_BASED_UNKNOWN_PLUS_HUMAN_STATUS,Generated operation form / contextual navigation
+SCR-16,Đối chiếu đặc tả,assessCriterion,POST,/analyses/{analysisId}/compliance/{criterionId}/decisions,REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-17,Test Laboratory,listTests,GET,/analyses/{analysisId}/tests,DEVELOPER|REVIEWER|LEAD,EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION,Generated operation form / contextual navigation
+SCR-17,Test Laboratory,getTest,GET,/tests/{testId},DEVELOPER|REVIEWER|LEAD,EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION,Generated operation form / contextual navigation
+SCR-17,Test Laboratory,listTestRevisions,GET,/tests/{testId}/revisions,DEVELOPER|REVIEWER|LEAD,EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION,Generated operation form / contextual navigation
+SCR-17,Test Laboratory,reviseTest,POST,/tests/{testId}/revisions,DEVELOPER|REVIEWER|LEAD,EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION,Generated operation form / contextual navigation
+SCR-17,Test Laboratory,decideTest,POST,/tests/{testId}/decisions,DEVELOPER|REVIEWER|LEAD,EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION,Generated operation form / contextual navigation
+SCR-17,Test Laboratory,exportTests,GET,/analyses/{analysisId}/tests/export,DEVELOPER|REVIEWER|LEAD,EXISTING_CANDIDATES_ONLY_PHASE13_GENERATION,Generated operation form / contextual navigation
+SCR-18,Dashboard,dashboard,GET,/projects/{projectId}/dashboard,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-18,Dashboard,listCoverage,GET,/repositories/{repositoryId}/coverage,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-18,Dashboard,importCoverage,POST,/repositories/{repositoryId}/coverage,LEAD,LIVE_GITHUB_AND_JACOCO_UNTESTED,Generated operation form / contextual navigation
+SCR-19,Cấu hình rủi ro,listPolicies,GET,/projects/{projectId}/risk-policies,DEVELOPER|REVIEWER|LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-19,Cấu hình rủi ro,createPolicy,POST,/projects/{projectId}/risk-policies,LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-20,Quản trị tài khoản,listUsers,GET,/admin/users,ADMIN,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-20,Quản trị tài khoản,manageAccount,PATCH,/admin/users/{userId},ADMIN,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-21,Cấu hình AI,listAiConfigs,GET,/admin/ai-configurations,ADMIN,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-21,Cấu hình AI,configureAi,POST,/admin/ai-configurations,ADMIN,CONFIG_STORAGE_ONLY_PHASE13,Generated operation form / contextual navigation
+SCR-22,Nhật ký,audit,GET,/admin/audit,ADMIN,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation
+SCR-22,Nhật ký,projectLogs,GET,/projects/{projectId}/audit,LEAD,IMPLEMENTED_SOURCE_NOT_INTEGRATION_TESTED,Generated operation form / contextual navigation

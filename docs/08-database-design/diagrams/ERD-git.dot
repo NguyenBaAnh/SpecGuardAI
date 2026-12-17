@@ -1,0 +1,23 @@
+digraph ERD {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.25,ranksep=0.55,splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=8,color="#526477",arrowsize=0.7];
+pull_requests [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>pull_requests</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">repository_id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR><TR><TD ALIGN="LEFT">number : bigint</TD></TR><TR><TD ALIGN="LEFT">state : text</TD></TR><TR><TD ALIGN="LEFT">current_snapshot_id : uuid</TD></TR><TR><TD ALIGN="LEFT">version : bigint</TD></TR></TABLE>>];
+pr_snapshots [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>pr_snapshots</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">pr_id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR><TR><TD ALIGN="LEFT">base_sha : text</TD></TR><TR><TD ALIGN="LEFT">head_sha : text</TD></TR></TABLE>>];
+changed_files [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>changed_files</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">snapshot_id : uuid</TD></TR><TR><TD ALIGN="LEFT">path : text</TD></TR></TABLE>>];
+pr_spec_links [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>pr_spec_links</B></TD></TR><TR><TD ALIGN="LEFT">pr_id : uuid</TD></TR><TR><TD ALIGN="LEFT">spec_version_id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR></TABLE>>];
+pr_reviewers [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>pr_reviewers</B></TD></TR><TR><TD ALIGN="LEFT">pr_id : uuid</TD></TR><TR><TD ALIGN="LEFT">external_id : text</TD></TR></TABLE>>];
+pr_reviews [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>pr_reviews</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">pr_id : uuid</TD></TR><TR><TD ALIGN="LEFT">external_id : text</TD></TR><TR><TD ALIGN="LEFT">state : text</TD></TR></TABLE>>];
+pr_events [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>pr_events</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">pr_id : uuid</TD></TR><TR><TD ALIGN="LEFT">external_id : text</TD></TR></TABLE>>];
+repository_connections [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>repository_connections</B></TD></TR></TABLE>>];
+spec_versions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>spec_versions</B></TD></TR></TABLE>>];
+repository_connections -> pull_requests [dir=both,arrowtail="tee",arrowhead="crow",label="repository_id,project_id"];
+pull_requests -> pr_snapshots [dir=both,arrowtail="tee",arrowhead="crow",label="pr_id,project_id"];
+pr_snapshots -> changed_files [dir=both,arrowtail="tee",arrowhead="crow",label="snapshot_id"];
+pull_requests -> pr_spec_links [dir=both,arrowtail="tee",arrowhead="crow",label="pr_id,project_id"];
+spec_versions -> pr_spec_links [dir=both,arrowtail="tee",arrowhead="crow",label="spec_version_id,project_id"];
+pull_requests -> pr_reviewers [dir=both,arrowtail="tee",arrowhead="crow",label="pr_id"];
+pull_requests -> pr_reviews [dir=both,arrowtail="tee",arrowhead="crow",label="pr_id"];
+pull_requests -> pr_events [dir=both,arrowtail="tee",arrowhead="crow",label="pr_id"];
+pr_snapshots -> pull_requests [dir=both,arrowtail="tee",arrowhead="tee",label="current_snapshot_id,id"];
+}

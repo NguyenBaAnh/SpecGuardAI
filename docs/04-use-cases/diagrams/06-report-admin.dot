@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.55, fontname="DejaVu Sans", fontsize=14];
+node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#526779"];
+"aDev" [shape=box, style="rounded", color="#64748b", label="«actor»\nDev"];
+"aRev" [shape=box, style="rounded", color="#64748b", label="«actor»\nRev"];
+"aLead" [shape=box, style="rounded", color="#64748b", label="«actor»\nLead"];
+"aAdmin" [shape=box, style="rounded", color="#64748b", label="«actor»\nAdmin"];
+subgraph cluster_system { label="SpecGuard AI"; color="#7890a5"; style=rounded; node [shape=ellipse, style=filled, fillcolor="#edf4fa", color="#426886"];
+u15 [label="UC-15\nXem báo cáo thống kê"];
+u16 [label="UC-16\nQuản trị hệ thống"];
+u25 [label="UC-25\nNhập báo cáo coverage"];
+u26 [label="UC-26\nXem audit dự án"];
+}
+"aDev" -> u15 [dir=none];
+"aRev" -> u15 [dir=none];
+"aLead" -> u15 [dir=none];
+"aAdmin" -> u16 [dir=none];
+"aLead" -> u25 [dir=none];
+"aLead" -> u26 [dir=none];
+}

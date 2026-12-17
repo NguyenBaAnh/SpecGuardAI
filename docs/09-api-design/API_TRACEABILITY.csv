@@ -1,0 +1,84 @@
+﻿API,Method,Path,Operation,Roles,UC,FR,Tables,Priority
+API-001,POST,/auth/register,register,PUBLIC,17,01,users,P0
+API-002,POST,/auth/login,login,PUBLIC,01,02,"users, refresh_sessions",P0
+API-003,POST,/auth/refresh,refresh,REFRESH_COOKIE,01,02,"refresh_sessions, users",P0
+API-004,POST,/auth/logout,logout,REFRESH_COOKIE,18,02,refresh_sessions,P0
+API-005,POST,/auth/forgot-password,requestReset,PUBLIC,19,03,password_reset_tokens,P0
+API-006,POST,/auth/reset-password,resetPassword,PUBLIC,19,03,"users, password_reset_tokens, refresh_sessions",P0
+API-007,GET,/auth/me,getProfile,AUTHENTICATED,"20,27","04,05",users,P0
+API-008,PATCH,/auth/me,updateProfile,AUTHENTICATED,"20,27","04,05",users,P0
+API-009,POST,/auth/change-password,changePassword,AUTHENTICATED,"20,27","04,05","users, refresh_sessions",P0
+API-010,GET,/projects,listProjects,AUTHENTICATED,"02,27","05,06","projects, project_members",P0
+API-011,POST,/projects,createProject,PROJECT_CREATOR,"02,27","05,06","projects, project_members",P0
+API-012,GET,/projects/{projectId},getProject,DEVELOPER | REVIEWER | LEAD,"02,27","05,06",projects,P0
+API-013,PATCH,/projects/{projectId},updateProject,LEAD,"02,27","05,06",projects,P0
+API-014,POST,/projects/{projectId}/archive,archiveProject,LEAD,"02,27","05,06",projects,P0
+API-015,GET,/projects/{projectId}/members,listMembers,DEVELOPER | REVIEWER | LEAD,"04,27","05,07","project_members, users",P0
+API-016,POST,/projects/{projectId}/members,addMember,LEAD,"04,27","05,07",project_members,P0
+API-017,PATCH,/projects/{projectId}/members/{userId},changeRole,LEAD,"04,27","05,07","project_members, projects",P0
+API-018,DELETE,/projects/{projectId}/members/{userId},removeMember,LEAD,"04,27","05,07","project_members, projects",P0
+API-019,GET,/projects/{projectId}/risk-policies,listPolicies,DEVELOPER | REVIEWER | LEAD,"02,27","05,09",risk_policies,P0
+API-020,POST,/projects/{projectId}/risk-policies,createPolicy,LEAD,"02,27","05,09",risk_policies,P0
+API-021,POST,/projects/{projectId}/repositories,connectRepository,LEAD,"03,27","05,08",repository_connections,P0
+API-022,GET,/projects/{projectId}/repositories,listRepositories,DEVELOPER | REVIEWER | LEAD,"03,27","05,08",repository_connections,P0
+API-023,POST,/projects/{projectId}/specifications,createSpec,DEVELOPER | REVIEWER | LEAD,"05,27","05,10","specifications, spec_versions",P0
+API-024,GET,/projects/{projectId}/specifications,listSpecs,DEVELOPER | REVIEWER | LEAD,"05,27","05,10","specifications, spec_versions",P0
+API-025,GET,/specifications/{specId},getSpec,DEVELOPER | REVIEWER | LEAD,"05,27","05,10",specifications,P0
+API-026,GET,/specifications/{specId}/versions,listVersions,DEVELOPER | REVIEWER | LEAD,"05,27","05,11",spec_versions,P0
+API-027,POST,/specifications/{specId}/versions,createVersion,DEVELOPER | REVIEWER | LEAD,"05,27","05,11",spec_versions,P0
+API-028,GET,/spec-versions/{specVersionId},getVersion,DEVELOPER | REVIEWER | LEAD,"05,27","05,11",spec_versions,P0
+API-029,PATCH,/spec-versions/{specVersionId},updateDraft,DEVELOPER | REVIEWER | LEAD,"05,27","05,11",spec_versions,P0
+API-030,GET,/spec-versions/{specVersionId}/criteria,listCriterions,DEVELOPER | REVIEWER | LEAD,"06,27","05,12",acceptance_criteria,P0
+API-031,POST,/spec-versions/{specVersionId}/criteria,addCriterion,DEVELOPER | REVIEWER | LEAD,"06,27","05,12",acceptance_criteria,P0
+API-032,PUT,/spec-versions/{specVersionId}/criteria/{itemId},updateCriterion,DEVELOPER | REVIEWER | LEAD,"06,27","05,12",acceptance_criteria,P0
+API-033,DELETE,/spec-versions/{specVersionId}/criteria/{itemId},removeCriterion,DEVELOPER | REVIEWER | LEAD,"06,27","05,12",acceptance_criteria,P0
+API-034,GET,/spec-versions/{specVersionId}/contracts,listContracts,DEVELOPER | REVIEWER | LEAD,"06,27","05,12","method_contracts, contract_criteria",P0
+API-035,POST,/spec-versions/{specVersionId}/contracts,addContract,DEVELOPER | REVIEWER | LEAD,"06,27","05,12","method_contracts, contract_criteria",P0
+API-036,PUT,/spec-versions/{specVersionId}/contracts/{itemId},updateContract,DEVELOPER | REVIEWER | LEAD,"06,27","05,12","method_contracts, contract_criteria",P0
+API-037,DELETE,/spec-versions/{specVersionId}/contracts/{itemId},removeContract,DEVELOPER | REVIEWER | LEAD,"06,27","05,12","method_contracts, contract_criteria",P0
+API-038,POST,/spec-versions/{specVersionId}/submit,submitSpec,DEVELOPER | REVIEWER | LEAD,"22,27","05,15",spec_versions,P0
+API-039,POST,/spec-versions/{specVersionId}/approve,approveSpec,LEAD,"22,27","05,15",spec_versions,P0
+API-040,POST,/spec-versions/{specVersionId}/return,returnSpec,LEAD,"22,27","05,15","spec_versions, audit_entries",P0
+API-041,POST,/spec-versions/{specVersionId}/archive,archiveSpec,LEAD,"22,27","05,15",spec_versions,P0
+API-042,GET,/specifications/{specId}/issues,listIssues,DEVELOPER | REVIEWER | LEAD,"21,27","05,13",issue_links,P0
+API-043,POST,/specifications/{specId}/issues,linkIssue,DEVELOPER | REVIEWER | LEAD,"21,27","05,13",issue_links,P0
+API-044,DELETE,/specifications/{specId}/issues/{repositoryId}/{issueNumber},unlinkIssue,DEVELOPER | REVIEWER | LEAD,"21,27","05,13",issue_links,P0
+API-045,GET,/pulls/{prId}/spec-links,getSpecLinks,DEVELOPER | REVIEWER | LEAD,"07,27","05,14",pr_spec_links,P0
+API-046,PUT,/pulls/{prId}/spec-links,replaceSpecLinks,DEVELOPER | REVIEWER | LEAD,"07,27","05,14","pr_spec_links, pull_requests, analysis_results",P0
+API-047,POST,/repositories/{repositoryId}/sync,syncPulls,DEVELOPER | REVIEWER | LEAD,"08,27","05,16,19,20,21","pull_requests, pr_snapshots, changed_files, pr_reviewers, pr_reviews, pr_events",P0
+API-048,GET,/repositories/{repositoryId}/pulls,listPulls,DEVELOPER | REVIEWER | LEAD,"23,27","05,17,19",pull_requests,P0
+API-049,GET,/pulls/{prId},getPull,DEVELOPER | REVIEWER | LEAD,"23,27","05,17,19",pull_requests,P0
+API-050,GET,/pulls/{prId}/snapshots,listSnapshots,DEVELOPER | REVIEWER | LEAD,"23,27","05,21",pr_snapshots,P0
+API-051,GET,/snapshots/{snapshotId}/diff,getDiff,DEVELOPER | REVIEWER | LEAD,"23,27","05,18",changed_files,P0
+API-052,GET,/pulls/{prId}/reviewers,listReviewers,DEVELOPER | REVIEWER | LEAD,"23,27","05,20",pr_reviewers,P0
+API-053,GET,/pulls/{prId}/reviews,listExternalReviews,DEVELOPER | REVIEWER | LEAD,"23,27","05,20",pr_reviews,P0
+API-054,GET,/pulls/{prId}/history,getHistory,DEVELOPER | REVIEWER | LEAD,"23,27","05,21","pr_events, pr_snapshots",P0
+API-055,POST,/pulls/{prId}/analyze,requestAnalysis,DEVELOPER | REVIEWER | LEAD,"09,12,27","05,22,23,24,25,26,27,28,30,31,32","analysis_jobs, job_spec_versions, outbox_events",P0
+API-056,GET,/jobs/{jobId},getJob,DEVELOPER | REVIEWER | LEAD,"09,27","05,22","analysis_jobs, analysis_results",P0
+API-057,GET,/pulls/{prId}/analyses,listAnalyses,DEVELOPER | REVIEWER | LEAD,"09,27","05,22,23","analysis_results, analysis_jobs, pr_snapshots",P0
+API-058,GET,/analyses/{analysisId},getAnalysis,DEVELOPER | REVIEWER | LEAD,"09,27","05,23,28",analysis_results,P0
+API-059,GET,/analyses/{analysisId}/risk,getRisk,DEVELOPER | REVIEWER | LEAD,"10,27","05,24,25","risk_assessments, analysis_jobs",P0
+API-060,GET,/analyses/{analysisId}/findings,listFindings,DEVELOPER | REVIEWER | LEAD,"14,27","05,26",review_findings,P0
+API-061,GET,/analyses/{analysisId}/compliance,getCompliance,DEVELOPER | REVIEWER | LEAD,"11,27","05,27,36","spec_assessments, human_assessments",P0
+API-062,GET,/analyses/{analysisId}/impact-labels,getImpactLabels,DEVELOPER | REVIEWER | LEAD,"09,27","05,29",GAP-04,P1
+API-063,POST,/findings/{findingId}/decisions,confirmFinding,REVIEWER | LEAD,"14,27","05,36","finding_decisions, review_findings",P0
+API-064,POST,/analyses/{analysisId}/compliance/{criterionId}/decisions,assessCriterion,REVIEWER | LEAD,"11,27","05,36","human_assessments, spec_assessments",P0
+API-065,POST,/snapshots/{snapshotId}/comments,comment,REVIEWER | LEAD,"14,27","05,37",manual_comments,P0
+API-066,GET,/snapshots/{snapshotId}/comments,listComments,DEVELOPER | REVIEWER | LEAD,"14,27","05,37",manual_comments,P0
+API-067,POST,/analyses/{analysisId}/reviews,decideReview,REVIEWER | LEAD,"14,27","05,38","review_decisions, analysis_results",P0
+API-068,GET,/analyses/{analysisId}/reviews,listReviewDecisions,DEVELOPER | REVIEWER | LEAD,"14,27","05,38",review_decisions,P0
+API-069,GET,/analyses/{analysisId}/tests,listTests,DEVELOPER | REVIEWER | LEAD,"12,27","05,30,31,32","test_candidates, test_revisions, test_data",P0
+API-070,GET,/tests/{testId},getTest,DEVELOPER | REVIEWER | LEAD,"13,27","05,30,31,32","test_candidates, test_revisions, test_data",P0
+API-071,GET,/tests/{testId}/revisions,listTestRevisions,DEVELOPER | REVIEWER | LEAD,"13,27","05,33","test_revisions, test_data, test_revision_criteria",P0
+API-072,POST,/tests/{testId}/revisions,reviseTest,DEVELOPER | REVIEWER | LEAD,"13,27","05,33","test_candidates, test_revisions, test_data, test_revision_criteria",P0
+API-073,POST,/tests/{testId}/decisions,decideTest,DEVELOPER | REVIEWER | LEAD,"13,27","05,34","test_decisions, test_candidates",P0
+API-074,GET,/analyses/{analysisId}/tests/export,exportTests,DEVELOPER | REVIEWER | LEAD,"24,27","05,35","test_candidates, test_revisions, test_decisions, analysis_results",P0
+API-075,POST,/repositories/{repositoryId}/coverage,importCoverage,LEAD,"25,27","05,41",coverage_reports,P0
+API-076,GET,/repositories/{repositoryId}/coverage,listCoverage,DEVELOPER | REVIEWER | LEAD,"25,27","05,41",coverage_reports,P0
+API-077,GET,/projects/{projectId}/dashboard,dashboard,DEVELOPER | REVIEWER | LEAD,"15,27","05,39,40,41,42","pull_requests, pr_reviews, coverage_reports, analysis_results, risk_assessments",P0
+API-078,GET,/admin/users,listUsers,ADMIN,"16,27","05,43",users,P0
+API-079,PATCH,/admin/users/{userId},manageAccount,ADMIN,"16,27","05,43","users, refresh_sessions",P0
+API-080,GET,/admin/ai-configurations,listAiConfigs,ADMIN,"16,27","05,44",ai_configurations,P0
+API-081,POST,/admin/ai-configurations,configureAi,ADMIN,"16,27","05,44",ai_configurations,P0
+API-082,GET,/admin/audit,audit,ADMIN,"16,27","05,45",audit_entries,P0
+API-083,GET,/projects/{projectId}/audit,projectLogs,LEAD,"26,27","05,45",audit_entries,P0

@@ -1,0 +1,35 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="Start", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+a [shape="box", style="rounded,filled", label="«service task»\nSinh ứng viên JUnit và test data PENDING\n[Worker]"];
+b [shape="box", style="rounded,filled", label="«user task»\nĐọc AC, input, expected và code\n[Thành viên]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nQuyết định?"];
+c [shape="box", style="rounded,filled", label="«user task»\nChỉnh sửa test / expected\n[Thành viên]"];
+d [shape="box", style="rounded,filled", label="«service task»\nLưu revision mới PENDING\n[Hệ thống]"];
+e [shape="box", style="rounded,filled", label="«user task»\nXác nhận revision\n[Thành viên]"];
+f [shape="box", style="rounded,filled", label="«service task»\nLưu REJECTED và lý do\n[Hệ thống]"];
+h [shape="diamond", style="filled", fillcolor="#fff2d7", label="×\nHiện hành và đủ điều kiện?"];
+i [shape="box", style="rounded,filled", label="«service task»\nLưu ACCEPTED và audit\n[Hệ thống]"];
+j [shape="box", style="rounded,filled", label="«user task»\nYêu cầu xuất bộ test\n[Thành viên]"];
+k [shape="box", style="rounded,filled", label="«service task»\nKiểm tra lại; xuất .java và JSON hợp lệ\n[Hệ thống]"];
+x [shape="box", style="rounded,filled", label="«service task»\nTừ chối; yêu cầu xác minh lại\n[Hệ thống]"];
+z [shape="doublecircle", label="End", width="0.48", fixedsize="true", style="filled", fillcolor="white", fontcolor="#26374a", fontsize="8"];
+s -> a [label=""];
+a -> b [label=""];
+b -> g [label=""];
+g -> c [label="Sửa"];
+c -> d [label=""];
+d -> b [label=""];
+g -> e [label="Duyệt"];
+g -> f [label="Từ chối"];
+e -> h [label=""];
+h -> i [label="Có"];
+h -> x [label="Không"];
+i -> j [label=""];
+j -> k [label=""];
+k -> z [label=""];
+x -> z [label=""];
+f -> z [label=""];
+}

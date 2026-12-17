@@ -1,0 +1,28 @@
+﻿UC,FR,Operation
+UC-01,02,AuthService.login
+UC-02,"06,09",ProjectService.create/update/archive; RiskPolicyService.createVersion
+UC-03,08,RepositoryService.connect
+UC-04,07,ProjectService.addMember/changeRole/removeMember
+UC-05,"10,11",SpecificationService.create/createVersion/updateDraft
+UC-06,12,SpecificationService.addCriterion/addContract
+UC-07,14,SpecificationService.linkPr
+UC-08,"16,19,20,21",PullRequestService.sync
+UC-09,"22,23,24,25,26,27,28,29",PrAnalysisFacade.request; AnalysisWorker.handle
+UC-10,"24,25",AnalysisQueryService.getRisk
+UC-11,"27,36",ReviewService.assessCriterion
+UC-12,"30,31,32",TestGenerationService.generate
+UC-13,"33,34",TestService.revise/decide
+UC-14,"36,37,38",ReviewService.confirmFinding/comment/decide
+UC-15,"39,40,41,42",AnalyticsService.dashboard
+UC-16,"43,44,45",AdminService.manageAccount/configureAi/audit
+UC-17,01,AuthService.register
+UC-18,02,AuthService.logout
+UC-19,03,AuthService.requestReset/resetPassword
+UC-20,04,AuthService.updateProfile/changePassword
+UC-21,13,SpecificationService.linkIssue
+UC-22,15,SpecificationService.submit/approve/returnToDraft
+UC-23,"17,18,19,20,21",PullRequestService.getDetail/getDiff/getHistory
+UC-24,35,TestService.exportApproved
+UC-25,41,CoverageService.importJacoco
+UC-26,45,AuditService.projectLogs
+UC-27,05,AuthorizationService.require

@@ -1,0 +1,45 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.55, fontname="DejaVu Sans", fontsize=14];
+node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#526779"];
+"aKhách" [shape=box, style="rounded", color="#64748b", label="«actor»\nKhách"];
+"aLead" [shape=box, style="rounded", color="#64748b", label="«actor»\nLead"];
+"aDev" [shape=box, style="rounded", color="#64748b", label="«actor»\nDev"];
+"aRev" [shape=box, style="rounded", color="#64748b", label="«actor»\nRev"];
+"aGitHub" [shape=box, style="rounded", color="#64748b", label="«actor»\nGitHub"];
+"aGemini" [shape=box, style="rounded", color="#64748b", label="«actor»\nGemini"];
+"aAdmin" [shape=box, style="rounded", color="#64748b", label="«actor»\nAdmin"];
+subgraph cluster_system { label="SpecGuard AI"; color="#7890a5"; style=rounded; node [shape=ellipse, style=filled, fillcolor="#edf4fa", color="#426886"];
+u01 [label="UC-01\nĐăng nhập"];
+u02 [label="UC-02\nQuản lý dự án"];
+u05 [label="UC-05\nTạo và quản lý đặc tả"];
+u08 [label="UC-08\nĐồng bộ Pull Request"];
+u09 [label="UC-09\nYêu cầu phân tích PR"];
+u13 [label="UC-13\nXác nhận hoặc chỉnh sửa test"];
+u14 [label="UC-14\nReview Pull Request nội bộ"];
+u15 [label="UC-15\nXem báo cáo thống kê"];
+u16 [label="UC-16\nQuản trị hệ thống"];
+}
+"aKhách" -> u01 [dir=none];
+"aLead" -> u02 [dir=none];
+"aDev" -> u05 [dir=none];
+"aRev" -> u05 [dir=none];
+"aLead" -> u05 [dir=none];
+"aDev" -> u08 [dir=none];
+"aRev" -> u08 [dir=none];
+"aLead" -> u08 [dir=none];
+"aGitHub" -> u08 [dir=none];
+"aDev" -> u09 [dir=none];
+"aRev" -> u09 [dir=none];
+"aLead" -> u09 [dir=none];
+"aGitHub" -> u09 [dir=none];
+"aGemini" -> u09 [dir=none];
+"aDev" -> u13 [dir=none];
+"aRev" -> u13 [dir=none];
+"aLead" -> u13 [dir=none];
+"aRev" -> u14 [dir=none];
+"aLead" -> u14 [dir=none];
+"aDev" -> u15 [dir=none];
+"aRev" -> u15 [dir=none];
+"aLead" -> u15 [dir=none];
+"aAdmin" -> u16 [dir=none];
+}

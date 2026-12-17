@@ -1,0 +1,10 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.32, ranksep=0.5, fontname="DejaVu Sans", label="Administrator – quản trị hệ thống", labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#edf2f7", color="#64748b", fontname="DejaVu Sans", fontsize=10]; edge [color="#64748b", fontname="DejaVu Sans", fontsize=9];
+admin [label="SCR-20\nQuản trị tài khoản"];
+ai [label="SCR-21\nCấu hình AI"];
+audit [label="SCR-22\nNhật ký"];
+login [label="SCR-01\nĐăng nhập"];
+login -> admin [label="ADMIN"];
+admin -> ai [label=""];
+ai -> audit [label=""];
+audit -> admin [label=""];
+}

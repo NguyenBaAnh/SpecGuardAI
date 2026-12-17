@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.55, fontname="DejaVu Sans", fontsize=14];
+node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#526779"];
+"aKhách" [shape=box, style="rounded", color="#64748b", label="«actor»\nKhách"];
+"aLead" [shape=box, style="rounded", color="#64748b", label="«actor»\nLead"];
+"aGitHub" [shape=box, style="rounded", color="#64748b", label="«actor»\nGitHub"];
+"aUser" [shape=box, style="rounded", color="#64748b", label="«actor»\nUser"];
+"aEmail" [shape=box, style="rounded", color="#64748b", label="«actor»\nEmail"];
+subgraph cluster_system { label="SpecGuard AI"; color="#7890a5"; style=rounded; node [shape=ellipse, style=filled, fillcolor="#edf4fa", color="#426886"];
+u01 [label="UC-01\nĐăng nhập"];
+u02 [label="UC-02\nQuản lý dự án"];
+u03 [label="UC-03\nKết nối repository"];
+u04 [label="UC-04\nQuản lý thành viên"];
+u17 [label="UC-17\nĐăng ký tài khoản"];
+u18 [label="UC-18\nĐăng xuất"];
+u19 [label="UC-19\nKhôi phục mật khẩu"];
+u20 [label="UC-20\nQuản lý hồ sơ"];
+u26 [label="UC-26\nXem audit dự án"];
+u27 [label="UC-27\nKiểm tra quyền truy cập"];
+}
+"aKhách" -> u01 [dir=none];
+"aLead" -> u02 [dir=none];
+"aLead" -> u03 [dir=none];
+"aGitHub" -> u03 [dir=none];
+"aLead" -> u04 [dir=none];
+"aKhách" -> u17 [dir=none];
+"aUser" -> u18 [dir=none];
+"aKhách" -> u19 [dir=none];
+"aEmail" -> u19 [dir=none];
+"aUser" -> u20 [dir=none];
+"aLead" -> u26 [dir=none];
+"aUser" -> u27 [dir=none];
+u02 -> u27 [style=dashed, arrowhead=open, label="«include»", constraint=false];
+u03 -> u27 [style=dashed, arrowhead=open, label="«include»", constraint=false];
+u04 -> u27 [style=dashed, arrowhead=open, label="«include»", constraint=false];
+u26 -> u27 [style=dashed, arrowhead=open, label="«include»", constraint=false];
+}

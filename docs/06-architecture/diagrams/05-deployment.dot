@@ -1,0 +1,26 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=.18, nodesep=.30, ranksep=.40]; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#526b83", fontname="DejaVu Sans", fontsize=12, margin=".15,.10"]; edge [color="#526b83", fontname="DejaVu Sans", fontsize=10];
+browser [label="Client browser"];
+web [label="Web container
+Static React + reverse proxy"];
+api [label="API container
+Spring Boot api profile"];
+worker [label="Worker container
+Spring Boot worker profile"];
+db [label="PostgreSQL
+Persistent volume"];
+mq [label="RabbitMQ
+Durable queue"];
+git [label="GitHub HTTPS"];
+ai [label="Gemini HTTPS"];
+mail [label="SMTP"];
+browser -> web [label="HTTPS"];
+web -> api [label="HTTP internal"];
+api -> db [label="SQL"];
+api -> mq [label="publish"];
+mq -> worker [label="deliver"];
+worker -> db [label="SQL"];
+api -> git [label="GET"];
+worker -> git [label="GET if needed"];
+worker -> ai [label="HTTPS"];
+api -> mail [label="TLS"];
+}

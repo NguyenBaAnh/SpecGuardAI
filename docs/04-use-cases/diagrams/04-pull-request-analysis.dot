@@ -1,0 +1,36 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.55, fontname="DejaVu Sans", fontsize=14];
+node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#526779"];
+"aDev" [shape=box, style="rounded", color="#64748b", label="«actor»\nDev"];
+"aRev" [shape=box, style="rounded", color="#64748b", label="«actor»\nRev"];
+"aLead" [shape=box, style="rounded", color="#64748b", label="«actor»\nLead"];
+"aGitHub" [shape=box, style="rounded", color="#64748b", label="«actor»\nGitHub"];
+"aGemini" [shape=box, style="rounded", color="#64748b", label="«actor»\nGemini"];
+subgraph cluster_system { label="SpecGuard AI"; color="#7890a5"; style=rounded; node [shape=ellipse, style=filled, fillcolor="#edf4fa", color="#426886"];
+u08 [label="UC-08\nĐồng bộ Pull Request"];
+u09 [label="UC-09\nYêu cầu phân tích PR"];
+u10 [label="UC-10\nXem đánh giá rủi ro"];
+u12 [label="UC-12\nSinh test case và dữ liệu"];
+u23 [label="UC-23\nXem chi tiết PR và diff"];
+}
+"aDev" -> u08 [dir=none];
+"aRev" -> u08 [dir=none];
+"aLead" -> u08 [dir=none];
+"aGitHub" -> u08 [dir=none];
+"aDev" -> u09 [dir=none];
+"aRev" -> u09 [dir=none];
+"aLead" -> u09 [dir=none];
+"aGitHub" -> u09 [dir=none];
+"aGemini" -> u09 [dir=none];
+"aDev" -> u10 [dir=none];
+"aRev" -> u10 [dir=none];
+"aLead" -> u10 [dir=none];
+"aDev" -> u12 [dir=none];
+"aRev" -> u12 [dir=none];
+"aLead" -> u12 [dir=none];
+"aGemini" -> u12 [dir=none];
+"aDev" -> u23 [dir=none];
+"aRev" -> u23 [dir=none];
+"aLead" -> u23 [dir=none];
+u12 -> u09 [style=dashed, arrowhead=open, label="«extend»", constraint=false];
+}

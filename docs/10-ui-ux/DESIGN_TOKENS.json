@@ -1,0 +1,34 @@
+{
+  "color": {
+    "background": "#0b1220",
+    "surface": "#121d2e",
+    "border": "#2b3b50",
+    "text": "#e8eef7",
+    "muted": "#a4b3c7",
+    "primary": "#5eead4",
+    "danger": "#fca5a5",
+    "warning": "#fcd34d",
+    "success": "#86efac"
+  },
+  "font": {
+    "body": "system-ui, sans-serif",
+    "code": "Consolas, monospace"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "radius": [
+    4,
+    8,
+    12
+  ],
+  "breakpoints": {
+    "desktop": 1200,
+    "tablet": 768
+  }
+}

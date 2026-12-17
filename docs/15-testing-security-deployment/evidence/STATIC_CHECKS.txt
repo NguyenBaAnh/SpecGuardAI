@@ -1,0 +1,10 @@
+PASS CFG-01-lockfile
+PASS CFG-02-ci-release-guard
+PASS CFG-03-secret-files-ignored
+PASS CFG-04-deploy-private-services
+PASS CFG-05-deploy-secure-cookies
+PASS CFG-06-nonroot-images
+PASS CFG-07-read-only-git
+PASS CFG-08-health-dependencies
+PASS CFG-09-query-log-redaction
+PASS CFG-10-ai-human-gate

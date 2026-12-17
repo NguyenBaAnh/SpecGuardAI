@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> specguard-frontend@0.15.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.29 kB
+dist/assets/index-DB8fmMd_.css   10.87 kB │ gzip:  3.03 kB
+dist/assets/index-AODXl4ST.js   269.11 kB │ gzip: 68.38 kB
+
+✓ built in 88ms

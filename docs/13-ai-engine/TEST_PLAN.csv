@@ -1,0 +1,17 @@
+id,scenario,expected,status
+AI01,Rule-only without key,Existing rule result,NOT_RUN
+AI02,Disabled AI configuration,503,NOT_RUN
+AI03,Valid Gemini response,Atomic result with findings and pending tests,NOT_RUN
+AI04,Invalid JSON,Retry then failed,NOT_RUN
+AI05,Provider 429,Retry then failed,NOT_RUN
+AI06,Quota exhausted,No provider call,NOT_RUN
+AI07,Unknown criterion,Ignored,NOT_RUN
+AI08,Invalid diff location,Finding ignored,NOT_RUN
+AI09,Incomplete snapshot,Compliance unknown,NOT_RUN
+AI10,New commit during analysis,Stale result,NOT_RUN
+AI11,Expired lease,No result committed,NOT_RUN
+AI12,Unconfirmed expected result,Acceptance blocked,NOT_RUN
+AI13,Unsafe candidate lexical pattern,Candidate ignored,NOT_RUN
+AI14,Context too large,Job fails without truncation,NOT_RUN
+AI15,LLM-only score,Policy threshold applied,NOT_RUN
+AI16,Hybrid score,Normalized weighted score,NOT_RUN

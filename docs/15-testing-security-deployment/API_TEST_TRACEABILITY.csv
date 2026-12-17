@@ -1,0 +1,84 @@
+﻿API ID,Operation,Method,Path,Frontend unit evidence,Backend/system case or next manual check,Backend/system actual status
+API-001,register,POST,/auth/register,"Contract enumeration only, not endpoint behavior","IT-02 (schema/validation), IT-01 (fixtures), HTTP-06/07",NOT_RUN
+API-002,login,POST,/auth/login,"public role, no old bearer, HTTP 429 no replay","IT-01/02, HTTP-08/09",NOT_RUN
+API-003,refresh,POST,/auth/refresh,"CSRF cookie, refresh deduplication","IT-02, HTTP-13/14",NOT_RUN
+API-004,logout,POST,/auth/logout,"cookie header, no body",HTTP-15,NOT_RUN
+API-005,requestReset,POST,/auth/forgot-password,"Contract enumeration only, not endpoint behavior",SMTP test environment required,NOT_RUN
+API-006,resetPassword,POST,/auth/reset-password,"Contract enumeration only, not endpoint behavior",SMTP test environment required,NOT_RUN
+API-007,getProfile,GET,/auth/me,"GET auth token, refresh retry, response discarded after logout","IT-02, HTTP-12/15",NOT_RUN
+API-008,updateProfile,PATCH,/auth/me,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-009,changePassword,POST,/auth/change-password,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-010,listProjects,GET,/projects,"pagination, auth denial, refresh/fetch error",HTTP-03/04/05,NOT_RUN
+API-011,createProject,POST,/projects,mutation not replayed,"IT-01/02, HTTP-11",NOT_RUN
+API-012,getProject,GET,/projects/{projectId},"Contract enumeration only, not endpoint behavior",IT-01 cross-project,NOT_RUN
+API-013,updateProject,PATCH,/projects/{projectId},ETag preserve/missing/version mismatch,"Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-014,archiveProject,POST,/projects/{projectId}/archive,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-015,listMembers,GET,/projects/{projectId}/members,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-016,addMember,POST,/projects/{projectId}/members,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-017,changeRole,PATCH,/projects/{projectId}/members/{userId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-018,removeMember,DELETE,/projects/{projectId}/members/{userId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-019,listPolicies,GET,/projects/{projectId}/risk-policies,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-020,createPolicy,POST,/projects/{projectId}/risk-policies,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-021,connectRepository,POST,/projects/{projectId}/repositories,"Contract enumeration only, not endpoint behavior",Authorized read-only GitHub fixture/connection,NOT_RUN
+API-022,listRepositories,GET,/projects/{projectId}/repositories,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-023,createSpec,POST,/projects/{projectId}/specifications,"Contract enumeration only, not endpoint behavior",IT-01,NOT_RUN
+API-024,listSpecs,GET,/projects/{projectId}/specifications,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-025,getSpec,GET,/specifications/{specId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-026,listVersions,GET,/specifications/{specId}/versions,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-027,createVersion,POST,/specifications/{specId}/versions,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-028,getVersion,GET,/spec-versions/{specVersionId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-029,updateDraft,PATCH,/spec-versions/{specVersionId},"Contract enumeration only, not endpoint behavior",IT-01 412/409,NOT_RUN
+API-030,listCriterions,GET,/spec-versions/{specVersionId}/criteria,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-031,addCriterion,POST,/spec-versions/{specVersionId}/criteria,"Contract enumeration only, not endpoint behavior",IT-01,NOT_RUN
+API-032,updateCriterion,PUT,/spec-versions/{specVersionId}/criteria/{itemId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-033,removeCriterion,DELETE,/spec-versions/{specVersionId}/criteria/{itemId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-034,listContracts,GET,/spec-versions/{specVersionId}/contracts,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-035,addContract,POST,/spec-versions/{specVersionId}/contracts,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-036,updateContract,PUT,/spec-versions/{specVersionId}/contracts/{itemId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-037,removeContract,DELETE,/spec-versions/{specVersionId}/contracts/{itemId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-038,submitSpec,POST,/spec-versions/{specVersionId}/submit,"Contract enumeration only, not endpoint behavior",IT-01,NOT_RUN
+API-039,approveSpec,POST,/spec-versions/{specVersionId}/approve,LEAD vs DEVELOPER role hint,IT-01,NOT_RUN
+API-040,returnSpec,POST,/spec-versions/{specVersionId}/return,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-041,archiveSpec,POST,/spec-versions/{specVersionId}/archive,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-042,listIssues,GET,/specifications/{specId}/issues,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-043,linkIssue,POST,/specifications/{specId}/issues,"Contract enumeration only, not endpoint behavior",Authorized read-only GitHub fixture/connection,NOT_RUN
+API-044,unlinkIssue,DELETE,/specifications/{specId}/issues/{repositoryId}/{issueNumber},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-045,getSpecLinks,GET,/pulls/{prId}/spec-links,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-046,replaceSpecLinks,PUT,/pulls/{prId}/spec-links,"Contract enumeration only, not endpoint behavior",IT-01,NOT_RUN
+API-047,syncPulls,POST,/repositories/{repositoryId}/sync,"Contract enumeration only, not endpoint behavior",Authorized read-only GitHub fixture/connection,NOT_RUN
+API-048,listPulls,GET,/repositories/{repositoryId}/pulls,ADMIN not implicit project member,"Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-049,getPull,GET,/pulls/{prId},"path substitution, path encode","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-050,listSnapshots,GET,/pulls/{prId}/snapshots,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-051,getDiff,GET,/snapshots/{snapshotId}/diff,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-052,listReviewers,GET,/pulls/{prId}/reviewers,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-053,listExternalReviews,GET,/pulls/{prId}/reviews,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-054,getHistory,GET,/pulls/{prId}/history,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-055,requestAnalysis,POST,/pulls/{prId}/analyze,"Contract enumeration only, not endpoint behavior",IT-01 idempotence,NOT_RUN
+API-056,getJob,GET,/jobs/{jobId},"Contract enumeration only, not endpoint behavior",IT-01,NOT_RUN
+API-057,listAnalyses,GET,/pulls/{prId}/analyses,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-058,getAnalysis,GET,/analyses/{analysisId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-059,getRisk,GET,/analyses/{analysisId}/risk,"Contract enumeration only, not endpoint behavior",IT-01,NOT_RUN
+API-060,listFindings,GET,/analyses/{analysisId}/findings,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-061,getCompliance,GET,/analyses/{analysisId}/compliance,"Contract enumeration only, not endpoint behavior",IT-01,NOT_RUN
+API-062,getImpactLabels,GET,/analyses/{analysisId}/impact-labels,"Contract enumeration only, not endpoint behavior",P1 bonus; existing 501 not implemented,NOT_IMPLEMENTED (bonus)
+API-063,confirmFinding,POST,/findings/{findingId}/decisions,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-064,assessCriterion,POST,/analyses/{analysisId}/compliance/{criterionId}/decisions,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-065,comment,POST,/snapshots/{snapshotId}/comments,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-066,listComments,GET,/snapshots/{snapshotId}/comments,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-067,decideReview,POST,/analyses/{analysisId}/reviews,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-068,listReviewDecisions,GET,/analyses/{analysisId}/reviews,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-069,listTests,GET,/analyses/{analysisId}/tests,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-070,getTest,GET,/tests/{testId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-071,listTestRevisions,GET,/tests/{testId}/revisions,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-072,reviseTest,POST,/tests/{testId}/revisions,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-073,decideTest,POST,/tests/{testId}/decisions,"Contract enumeration only, not endpoint behavior",IT-01 human confirmation gate,NOT_RUN
+API-074,exportTests,GET,/analyses/{analysisId}/tests/export,binary response Blob,IT-01 accepted/stale ZIP,NOT_RUN
+API-075,importCoverage,POST,/repositories/{repositoryId}/coverage,multipart boundary,"Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-076,listCoverage,GET,/repositories/{repositoryId}/coverage,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-077,dashboard,GET,/projects/{projectId}/dashboard,missing query range,"Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-078,listUsers,GET,/admin/users,"Contract enumeration only, not endpoint behavior",IT-02 HTTP-10,NOT_RUN
+API-079,manageAccount,PATCH,/admin/users/{userId},"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-080,listAiConfigs,GET,/admin/ai-configurations,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-081,configureAi,POST,/admin/ai-configurations,"Contract enumeration only, not endpoint behavior","Admin-only config, key omission, approved live Gemini smoke",NOT_RUN
+API-082,audit,GET,/admin/audit,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN
+API-083,projectLogs,GET,/projects/{projectId}/audit,"Contract enumeration only, not endpoint behavior","Manual positive/negative API test; verify contract, roles and data constraints",NOT_RUN

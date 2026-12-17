@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.55, fontname="DejaVu Sans", fontsize=14];
+node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#526779"];
+"aDev" [shape=box, style="rounded", color="#64748b", label="«actor»\nDev"];
+"aRev" [shape=box, style="rounded", color="#64748b", label="«actor»\nRev"];
+"aLead" [shape=box, style="rounded", color="#64748b", label="«actor»\nLead"];
+"aGitHub" [shape=box, style="rounded", color="#64748b", label="«actor»\nGitHub"];
+subgraph cluster_system { label="SpecGuard AI"; color="#7890a5"; style=rounded; node [shape=ellipse, style=filled, fillcolor="#edf4fa", color="#426886"];
+u05 [label="UC-05\nTạo và quản lý đặc tả"];
+u06 [label="UC-06\nQuản lý tiêu chí và hợp đồng"];
+u07 [label="UC-07\nLiên kết PR với đặc tả"];
+u21 [label="UC-21\nLiên kết đặc tả với issue"];
+u22 [label="UC-22\nGửi và duyệt đặc tả"];
+}
+"aDev" -> u05 [dir=none];
+"aRev" -> u05 [dir=none];
+"aLead" -> u05 [dir=none];
+"aDev" -> u06 [dir=none];
+"aRev" -> u06 [dir=none];
+"aLead" -> u06 [dir=none];
+"aDev" -> u07 [dir=none];
+"aRev" -> u07 [dir=none];
+"aLead" -> u07 [dir=none];
+"aDev" -> u21 [dir=none];
+"aRev" -> u21 [dir=none];
+"aLead" -> u21 [dir=none];
+"aGitHub" -> u21 [dir=none];
+"aDev" -> u22 [dir=none];
+"aRev" -> u22 [dir=none];
+"aLead" -> u22 [dir=none];
+}

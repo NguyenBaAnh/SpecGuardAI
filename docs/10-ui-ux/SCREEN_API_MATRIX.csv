@@ -1,0 +1,84 @@
+﻿Screen,Name,OperationId,Method,Path,Roles,Request schema,Success status,Headers
+SCR-01,Đăng nhập,login,POST,/auth/login,PUBLIC,"{'application/json': {'schema': {'$ref': '#/components/schemas/Login'}, 'example': {'email': 'developer@example.test', 'password': 'ExamplePassword123!'}}}",200,
+SCR-01,Đăng nhập,refresh,POST,/auth/refresh,REFRESH_COOKIE,{},200,X-CSRF-Token
+SCR-01,Đăng nhập,logout,POST,/auth/logout,REFRESH_COOKIE,{},204,X-CSRF-Token
+SCR-02,Đăng ký,register,POST,/auth/register,PUBLIC,"{'application/json': {'schema': {'$ref': '#/components/schemas/Register'}, 'example': {'email': 'developer@example.test', 'fullName': 'Nguyen Van A', 'password': 'ExamplePassword123!'}}}",201,
+SCR-03,Khôi phục mật khẩu,requestReset,POST,/auth/forgot-password,PUBLIC,{'application/json': {'schema': {'$ref': '#/components/schemas/Forgot'}}},202,
+SCR-03,Khôi phục mật khẩu,resetPassword,POST,/auth/reset-password,PUBLIC,{'application/json': {'schema': {'$ref': '#/components/schemas/Reset'}}},204,
+SCR-04,Hồ sơ cá nhân,getProfile,GET,/auth/me,AUTHENTICATED,{},200,
+SCR-04,Hồ sơ cá nhân,updateProfile,PATCH,/auth/me,AUTHENTICATED,{'application/json': {'schema': {'$ref': '#/components/schemas/ProfileUpdate'}}},200,If-Match
+SCR-04,Hồ sơ cá nhân,changePassword,POST,/auth/change-password,AUTHENTICATED,{'application/json': {'schema': {'$ref': '#/components/schemas/PasswordChange'}}},204,
+SCR-05,Danh sách dự án,listProjects,GET,/projects,AUTHENTICATED,{},200,
+SCR-05,Danh sách dự án,createProject,POST,/projects,PROJECT_CREATOR,{'application/json': {'schema': {'$ref': '#/components/schemas/ProjectInput'}}},201,
+SCR-06,Tổng quan dự án,getProject,GET,/projects/{projectId},DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-06,Tổng quan dự án,updateProject,PATCH,/projects/{projectId},LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/ProjectInput'}}},200,If-Match
+SCR-06,Tổng quan dự án,archiveProject,POST,/projects/{projectId}/archive,LEAD,{},200,If-Match
+SCR-07,Thành viên,listMembers,GET,/projects/{projectId}/members,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-07,Thành viên,addMember,POST,/projects/{projectId}/members,LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/MemberInput'}}},201,
+SCR-07,Thành viên,changeRole,PATCH,/projects/{projectId}/members/{userId},LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/RoleChange'}}},200,
+SCR-07,Thành viên,removeMember,DELETE,/projects/{projectId}/members/{userId},LEAD,{},204,
+SCR-08,Kho mã,listRepositories,GET,/projects/{projectId}/repositories,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-08,Kho mã,connectRepository,POST,/projects/{projectId}/repositories,LEAD,"{'application/json': {'schema': {'$ref': '#/components/schemas/RepositoryInput'}, 'example': {'provider': 'GITHUB', 'owner': 'sample-team', 'name': 'wallet-service'}}}",201,
+SCR-08,Kho mã,syncPulls,POST,/repositories/{repositoryId}/sync,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-09,Danh sách đặc tả,listSpecs,GET,/projects/{projectId}/specifications,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-09,Danh sách đặc tả,createSpec,POST,/projects/{projectId}/specifications,DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/SpecInput'}}},201,
+SCR-09,Danh sách đặc tả,getSpec,GET,/specifications/{specId},DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-09,Danh sách đặc tả,listVersions,GET,/specifications/{specId}/versions,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-09,Danh sách đặc tả,createVersion,POST,/specifications/{specId}/versions,DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/VersionInput'}}},201,
+SCR-10,Đặc tả & hợp đồng,getVersion,GET,/spec-versions/{specVersionId},DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-10,Đặc tả & hợp đồng,updateDraft,PATCH,/spec-versions/{specVersionId},DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/VersionInput'}}},200,If-Match
+SCR-10,Đặc tả & hợp đồng,listCriterions,GET,/spec-versions/{specVersionId}/criteria,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-10,Đặc tả & hợp đồng,addCriterion,POST,/spec-versions/{specVersionId}/criteria,DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/CriterionInput'}}},201,If-Match
+SCR-10,Đặc tả & hợp đồng,updateCriterion,PUT,/spec-versions/{specVersionId}/criteria/{itemId},DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/CriterionInput'}}},200,If-Match
+SCR-10,Đặc tả & hợp đồng,removeCriterion,DELETE,/spec-versions/{specVersionId}/criteria/{itemId},DEVELOPER|REVIEWER|LEAD,{},204,If-Match
+SCR-10,Đặc tả & hợp đồng,listContracts,GET,/spec-versions/{specVersionId}/contracts,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-10,Đặc tả & hợp đồng,addContract,POST,/spec-versions/{specVersionId}/contracts,DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/ContractInput'}}},201,If-Match
+SCR-10,Đặc tả & hợp đồng,updateContract,PUT,/spec-versions/{specVersionId}/contracts/{itemId},DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/ContractInput'}}},200,If-Match
+SCR-10,Đặc tả & hợp đồng,removeContract,DELETE,/spec-versions/{specVersionId}/contracts/{itemId},DEVELOPER|REVIEWER|LEAD,{},204,If-Match
+SCR-10,Đặc tả & hợp đồng,submitSpec,POST,/spec-versions/{specVersionId}/submit,DEVELOPER|REVIEWER|LEAD,{},200,If-Match
+SCR-10,Đặc tả & hợp đồng,approveSpec,POST,/spec-versions/{specVersionId}/approve,LEAD,{},200,If-Match
+SCR-10,Đặc tả & hợp đồng,returnSpec,POST,/spec-versions/{specVersionId}/return,LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/Reason'}}},200,If-Match
+SCR-10,Đặc tả & hợp đồng,archiveSpec,POST,/spec-versions/{specVersionId}/archive,LEAD,{},200,If-Match
+SCR-10,Đặc tả & hợp đồng,listIssues,GET,/specifications/{specId}/issues,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-10,Đặc tả & hợp đồng,linkIssue,POST,/specifications/{specId}/issues,DEVELOPER|REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/IssueLink'}}},201,
+SCR-10,Đặc tả & hợp đồng,unlinkIssue,DELETE,/specifications/{specId}/issues/{repositoryId}/{issueNumber},DEVELOPER|REVIEWER|LEAD,{},204,
+SCR-11,Pull Requests,listPulls,GET,/repositories/{repositoryId}/pulls,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,getPull,GET,/pulls/{prId},DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,getSpecLinks,GET,/pulls/{prId}/spec-links,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,replaceSpecLinks,PUT,/pulls/{prId}/spec-links,DEVELOPER|REVIEWER|LEAD,"{'application/json': {'schema': {'$ref': '#/components/schemas/SpecLinks'}, 'example': {'specVersionIds': ['22222222-2222-4222-8222-222222222222']}}}",200,If-Match
+SCR-12,PR Workspace,listReviewers,GET,/pulls/{prId}/reviewers,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,listExternalReviews,GET,/pulls/{prId}/reviews,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,listSnapshots,GET,/pulls/{prId}/snapshots,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,getHistory,GET,/pulls/{prId}/history,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,requestAnalysis,POST,/pulls/{prId}/analyze,DEVELOPER|REVIEWER|LEAD,"{'application/json': {'schema': {'$ref': '#/components/schemas/AnalysisRequest'}, 'example': {'strategy': 'HYBRID'}}}",202,
+SCR-12,PR Workspace,getJob,GET,/jobs/{jobId},DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,listAnalyses,GET,/pulls/{prId}/analyses,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-12,PR Workspace,getAnalysis,GET,/analyses/{analysisId},DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-13,Diff Viewer,getDiff,GET,/snapshots/{snapshotId}/diff,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-13,Diff Viewer,listComments,GET,/snapshots/{snapshotId}/comments,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-13,Diff Viewer,comment,POST,/snapshots/{snapshotId}/comments,REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/ManualCommentInput'}}},201,
+SCR-14,Đánh giá rủi ro,getRisk,GET,/analyses/{analysisId}/risk,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-14,Đánh giá rủi ro,getImpactLabels,GET,/analyses/{analysisId}/impact-labels,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-15,AI Review,listFindings,GET,/analyses/{analysisId}/findings,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-15,AI Review,confirmFinding,POST,/findings/{findingId}/decisions,REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/FindingDecisionInput'}}},201,
+SCR-15,AI Review,decideReview,POST,/analyses/{analysisId}/reviews,REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/ReviewInput'}}},201,
+SCR-15,AI Review,listReviewDecisions,GET,/analyses/{analysisId}/reviews,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-16,Đối chiếu đặc tả,getCompliance,GET,/analyses/{analysisId}/compliance,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-16,Đối chiếu đặc tả,assessCriterion,POST,/analyses/{analysisId}/compliance/{criterionId}/decisions,REVIEWER|LEAD,{'application/json': {'schema': {'$ref': '#/components/schemas/AssessmentInput'}}},201,
+SCR-17,Test Laboratory,listTests,GET,/analyses/{analysisId}/tests,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-17,Test Laboratory,getTest,GET,/tests/{testId},DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-17,Test Laboratory,listTestRevisions,GET,/tests/{testId}/revisions,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-17,Test Laboratory,reviseTest,POST,/tests/{testId}/revisions,DEVELOPER|REVIEWER|LEAD,"{'application/json': {'schema': {'$ref': '#/components/schemas/TestRevisionInput'}, 'example': {'title': 'Withdraw entire balance', 'code': 'assertEquals(0, wallet.withdraw(100, 100));', 'criterionIds': ['22222222-2222-4222-8222-222222222222'], 'data': [{'input': {'balance': 100, 'amount': 100}, 'expected': 0, 'needsConfirmation': False}]}}}",201,If-Match
+SCR-17,Test Laboratory,decideTest,POST,/tests/{testId}/decisions,DEVELOPER|REVIEWER|LEAD,"{'application/json': {'schema': {'$ref': '#/components/schemas/TestDecisionInput'}, 'example': {'revision': 2, 'status': 'ACCEPTED'}}}",200,If-Match
+SCR-17,Test Laboratory,exportTests,GET,/analyses/{analysisId}/tests/export,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-18,Dashboard,dashboard,GET,/projects/{projectId}/dashboard,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-18,Dashboard,listCoverage,GET,/repositories/{repositoryId}/coverage,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-18,Dashboard,importCoverage,POST,/repositories/{repositoryId}/coverage,LEAD,"{'multipart/form-data': {'schema': {'type': 'object', 'properties': {'commitSha': {'type': 'string', 'pattern': '^[0-9a-f]{40}$'}, 'file': {'type': 'string', 'format': 'binary'}}, 'required': ['commitSha', 'file'], 'additionalProperties': False}}}",201,
+SCR-19,Cấu hình rủi ro,listPolicies,GET,/projects/{projectId}/risk-policies,DEVELOPER|REVIEWER|LEAD,{},200,
+SCR-19,Cấu hình rủi ro,createPolicy,POST,/projects/{projectId}/risk-policies,LEAD,"{'application/json': {'schema': {'$ref': '#/components/schemas/RiskPolicyInput'}, 'example': {'weights': {'size': 0.15, 'criticality': 0.2, 'testGap': 0.2, 'complexity': 0.1, 'spec': 0.2, 'llm': 0.15}, 'mediumAt': 30, 'highAt': 60, 'criticalAt': 80}}}",201,
+SCR-20,Quản trị tài khoản,listUsers,GET,/admin/users,ADMIN,{},200,
+SCR-20,Quản trị tài khoản,manageAccount,PATCH,/admin/users/{userId},ADMIN,{'application/json': {'schema': {'$ref': '#/components/schemas/AccountUpdate'}}},200,If-Match
+SCR-21,Cấu hình AI,listAiConfigs,GET,/admin/ai-configurations,ADMIN,{},200,
+SCR-21,Cấu hình AI,configureAi,POST,/admin/ai-configurations,ADMIN,{'application/json': {'schema': {'$ref': '#/components/schemas/AiConfigInput'}}},201,
+SCR-22,Nhật ký,audit,GET,/admin/audit,ADMIN,{},200,
+SCR-22,Nhật ký,projectLogs,GET,/projects/{projectId}/audit,LEAD,{},200,

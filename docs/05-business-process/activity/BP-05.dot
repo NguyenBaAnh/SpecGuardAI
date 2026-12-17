@@ -1,0 +1,29 @@
+// Semantic graph; use the matching .drawio or .svg for the swimlane layout.
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="", width="0.22", fixedsize="true", style="filled", fillcolor="#26374a", fontcolor="white", fontsize="8"];
+a [shape="box", style="rounded,filled", label="Đọc diff, risk, finding và từng AC\n[Reviewer / Lead]"];
+b [shape="box", style="rounded,filled", label="Kiểm tra snapshot và phiên bản hiện tại\n[Hệ thống]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="Kết quả stale?"];
+c [shape="box", style="rounded,filled", label="Chặn duyệt; yêu cầu phân tích lại\n[Hệ thống]"];
+d [shape="box", style="rounded,filled", label="Xác nhận / sửa / bác bỏ finding và AC\n[Reviewer / Lead]"];
+h [shape="diamond", style="filled", fillcolor="#fff2d7", label="Đạt yêu cầu review?"];
+e [shape="box", style="rounded,filled", label="Chọn APPROVED nội bộ\n[Reviewer / Lead]"];
+f [shape="box", style="rounded,filled", label="Chọn CHANGES_REQUESTED + lý do\n[Reviewer / Lead]"];
+i [shape="box", style="rounded,filled", label="Kiểm tra lại freshness; lưu audit\n[Hệ thống]"];
+z [shape="doublecircle", label="", width="0.22", fixedsize="true", style="filled", fillcolor="#26374a", fontcolor="white", fontsize="8"];
+s -> a [label=""];
+a -> b [label=""];
+b -> g [label=""];
+g -> c [label="Có"];
+g -> d [label="Không"];
+c -> z [label=""];
+d -> h [label=""];
+h -> e [label="Có"];
+h -> f [label="Không"];
+e -> i [label=""];
+f -> i [label=""];
+i -> z [label=""];
+}

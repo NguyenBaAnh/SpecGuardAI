@@ -1,0 +1,20 @@
+-- V2: indexes for lookup, idempotency and workload
+CREATE UNIQUE INDEX uq_active_analysis ON analysis_jobs(fingerprint) WHERE status IN ('PENDING','RUNNING');
+CREATE INDEX ix_members_user ON project_members(user_id,project_id);
+CREATE INDEX ix_pr_repo_state ON pull_requests(repository_id,state,updated_at DESC);
+CREATE INDEX ix_reviews_pr_time ON pr_reviews(pr_id,submitted_at) WHERE is_human;
+CREATE INDEX ix_events_pr_time ON pr_events(pr_id,occurred_at);
+CREATE INDEX ix_snapshot_project ON pr_snapshots(project_id,captured_at DESC);
+CREATE INDEX ix_links_spec ON pr_spec_links(spec_version_id);
+CREATE INDEX ix_jobs_lease ON analysis_jobs(lease_until) WHERE status='RUNNING';
+CREATE INDEX ix_jobs_snapshot ON analysis_jobs(snapshot_id,created_at DESC);
+CREATE INDEX ix_outbox_pending ON outbox_events(created_at) WHERE published_at IS NULL;
+CREATE INDEX ix_results_snapshot ON analysis_results(snapshot_id,created_at DESC) WHERE freshness='CURRENT';
+CREATE INDEX ix_findings_analysis ON review_findings(analysis_id);
+CREATE INDEX ix_test_analysis ON test_candidates(analysis_id,status);
+CREATE INDEX ix_data_revision ON test_data(candidate_id,revision);
+CREATE INDEX ix_human_assessment ON human_assessments(analysis_id,criterion_id,created_at DESC);
+CREATE INDEX ix_coverage_repo_sha ON coverage_reports(repository_id,commit_sha,imported_at DESC);
+CREATE INDEX ix_audit_project_time ON audit_entries(project_id,created_at DESC);
+CREATE INDEX ix_refresh_user ON refresh_sessions(user_id) WHERE revoked_at IS NULL;
+CREATE INDEX ix_reset_user ON password_reset_tokens(user_id) WHERE used_at IS NULL;

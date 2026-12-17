@@ -1,0 +1,103 @@
+﻿Test ID,Level,Module,Scenario,Expected,Actual status,Evidence / how to run
+UT-JAVA-01,Unit,Backend DomainTest,validatesPatchCountsAndEvidence(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-02,Unit,Backend AuthRateLimiterTest,concurrentRequestsRespectLimit(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-03,Unit,Backend CryptoSecurityTest,expiredSignedJwtIsRejected(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-04,Unit,Backend BoundarySecurityTest,malformedAndDuplicateCountersRejected(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-05,Unit,Backend ContractSecurityTest,acceptsTwelveCharacterPassword(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-06,Unit,Backend ContractSecurityTest,rejectsInvalidProviderAndTimeout(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-07,Unit,Backend CryptoSecurityTest,gcmAuthenticatesCiphertextAndPurpose(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-08,Unit,Backend BoundarySecurityTest,thresholdsAreInclusive(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-09,Unit,Backend DomainTest,jacocoRejectsNegativeCounters(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-10,Unit,Backend CryptoSecurityTest,argon2SaltAndPasswordVerification(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-11,Unit,Backend CryptoSecurityTest,jwtRejectsTamperingAndMalformedToken(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-12,Unit,Backend AuthRateLimiterTest,limitsAndResetsPerKey(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-13,Unit,Backend ContractSecurityTest,rejectsMassAssignmentOfAdminRole(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-14,Unit,Backend BoundarySecurityTest,internalDtdAndEntityRejected(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-15,Unit,Backend BoundarySecurityTest,invalidPolicyAndFeatureRejected(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-16,Unit,Backend DomainTest,missingFeaturesAreNotZero(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-17,Unit,Backend AuthRateLimiterTest,capacityDoesNotEvictActiveKeys(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-18,Unit,Backend ContractSecurityTest,rejectsShortPasswordAndMalformedEmail(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-19,Unit,Backend BoundarySecurityTest,legitimateJacocoExternalDtdDoesNotNeedNetwork(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-20,Unit,Backend CryptoSecurityTest,tokenHashAndCsrfAreDifferentFromRawToken(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-21,Unit,Backend ContractSecurityTest,rejectsUnrecognizedAnalysisStrategy(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-JAVA-22,Unit,Backend BoundarySecurityTest,missingUsableFeatureRejected(),Assertions pass,PASS,evidence/JUNIT_CONSOLE.txt
+UT-UI-01,Unit,Frontend API,"83 operations, 22 screens and 89 schemas",Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-02,Unit,Frontend API,all references resolve and API ids unique,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-03,Unit,Frontend API,path substitution,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-04,Unit,Frontend API,URL encodes path,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-05,Unit,Frontend API,missing path rejected,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-06,Unit,Frontend API,pagination query ignores unrelated context,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-07,Unit,Frontend API,dashboard missing time range rejected,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-08,Unit,Frontend API,CSRF cookie correctly decoded,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-09,Unit,Frontend API,missing CSRF is empty,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-10,Unit,Frontend API,RBAC unauthenticated restricted,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-11,Unit,Frontend API,RBAC developer cannot approve spec,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-12,Unit,Frontend API,RBAC Lead can approve,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-13,Unit,Frontend API,RBAC Admin not automatically project member,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-14,Unit,Frontend API,public login allowed,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-15,Unit,Frontend API,enum validates,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-16,Unit,Frontend API,integer and range validate,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-17,Unit,Frontend API,JSON array and object validate,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-18,Unit,Frontend API,boolean false preserved,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-19,Unit,Frontend API,diff BASE and HEAD line positions,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-20,Unit,Frontend API,authenticated GET uses bearer and same-origin cookies,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-21,Unit,Frontend API,login does not send previous access token,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-22,Unit,Frontend API,refresh uses CSRF but not bearer,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-23,Unit,Frontend API,ETag header preserved and returned,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-24,Unit,Frontend API,missing ETag blocked locally,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-25,Unit,Frontend API,problem response retains status and trace,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-26,Unit,Frontend API,expired access refreshes once and retries GET,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-27,Unit,Frontend API,expired mutation is not replayed automatically,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-28,Unit,Frontend API,parallel refresh deduplicated,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-29,Unit,Frontend API,invalid refresh clears expired session,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-30,Unit,Frontend API,logout has no JSON body,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-31,Unit,Frontend API,JaCoCo multipart does not override browser boundary,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-32,Unit,Frontend API,JUnit ZIP response is blob,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-33,Unit,Frontend API,failed fetch exposes friendly error,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-34,Unit,Frontend API,late protected response after logout is discarded,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-35,Unit,Frontend API,old 401 cannot refresh a new session,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-36,Unit,Frontend API,malformed CSRF cookie fails closed,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-37,Unit,Frontend API,invalid boolean is rejected rather than converted silently,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-38,Unit,Frontend API,429 propagates without refreshing or replaying credentials,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+UT-UI-39,Unit,Frontend API,cross-project path input cannot inject query or slash,Assertions pass,PASS,evidence/FRONTEND_TEST.txt
+CFG-01-lockfile,Static,Config,CFG-01-lockfile,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-02-ci-release-guard,Static,Config,CFG-02-ci-release-guard,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-03-secret-files-ignored,Static,Config,CFG-03-secret-files-ignored,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-04-deploy-private-services,Static,Config,CFG-04-deploy-private-services,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-05-deploy-secure-cookies,Static,Config,CFG-05-deploy-secure-cookies,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-06-nonroot-images,Static,Config,CFG-06-nonroot-images,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-07-read-only-git,Static,Config,CFG-07-read-only-git,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-08-health-dependencies,Static,Config,CFG-08-health-dependencies,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-09-query-log-redaction,Static,Config,CFG-09-query-log-redaction,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+CFG-10-ai-human-gate,Static,Config,CFG-10-ai-human-gate,Guard assertion passes,PASS,evidence/STATIC_CHECKS.txt
+BUILD-01,Build,Java,Compile 48 source files with ECJ and Boot 3.5.16 dependencies,No compilation error,PASS,evidence/JAVA_COMPILE.txt
+BUILD-02,Build,Frontend,"npm ci, TypeScript and Vite build",Production dist created,PASS,evidence/FRONTEND_BUILD.txt
+SEC-DEP-01,Security,npm,Audit all npm dependencies after upgrade,No recorded vulnerabilities in audit,PASS,evidence/NPM_AUDIT_AFTER.json
+IT-01,Integration,Backend,"Spec approve, stale ETag, cross-project access, idempotence, worker claim, test data confirmation, export, stale analysis",Correct status transitions and denial,NOT_RUN,BackendIntegrationTest.specificationAndAnalysisWorkflow; requires Docker
+IT-02,Integration,Backend,"Auth/register/profile/RBAC, invalid JWT, CSRF and refresh rotation",Expected 401/403/422 and no password hash,NOT_RUN,BackendIntegrationTest.authAndAuthorizationNegativeCases; requires Docker
+HTTP-01,System,Docker frontend/API,health,200 UP,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-02,System,Docker frontend/API,proxy-security-headers,"200, headers",NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-03,System,Docker frontend/API,anonymous,401,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-04,System,Docker frontend/API,invalid-jwt,401,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-05,System,Docker frontend/API,cross-origin-denied,403 or no ACAO,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-06,System,Docker frontend/API,invalid-registration,422,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-07,System,Docker frontend/API,register,201,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-08,System,Docker frontend/API,wrong-password,401,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-09,System,Docker frontend/API,login-and-cookies,"200, HttpOnly/Strict/no-store",NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-10,System,Docker frontend/API,admin-denied,403,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-11,System,Docker frontend/API,project-create-denied,403,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-12,System,Docker frontend/API,profile-no-secret,"200, no password hash",NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-13,System,Docker frontend/API,csrf-missing,403,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-14,System,Docker frontend/API,csrf-forged,403,NOT_RUN,scripts/phase15/smoke_http.py
+HTTP-15,System,Docker frontend/API,logout-revokes-token,204 then 401,NOT_RUN,scripts/phase15/smoke_http.py
+SCAN-01,Security,Trivy,backend container image CVE scan,Report all and no fixable HIGH/CRITICAL,NOT_RUN,.github/workflows/ci-cd.yml
+SCAN-02,Security,Trivy,frontend container image CVE scan,Report all and no fixable HIGH/CRITICAL,NOT_RUN,.github/workflows/ci-cd.yml
+SCAN-03,Security,Trivy,postgres container image CVE scan,Report all and no fixable HIGH/CRITICAL,NOT_RUN,.github/workflows/ci-cd.yml
+SCAN-04,Security,Trivy,rabbitmq container image CVE scan,Report all and no fixable HIGH/CRITICAL,NOT_RUN,.github/workflows/ci-cd.yml
+OPS-01,Operations,Release,Secret scan tracked repo,Successful controlled run,NOT_RUN,README_PHASE15.md; DEPLOYMENT.md; CI_CD.md
+OPS-02,Operations,Release,Docker compose health and restart,Successful controlled run,NOT_RUN,README_PHASE15.md; DEPLOYMENT.md; CI_CD.md
+OPS-03,Operations,Release,GitHub Actions release gates,Successful controlled run,NOT_RUN,README_PHASE15.md; DEPLOYMENT.md; CI_CD.md
+OPS-04,Operations,Release,GHCR publish tested images,Successful controlled run,NOT_RUN,README_PHASE15.md; DEPLOYMENT.md; CI_CD.md
+OPS-05,Operations,Release,Backup and restore drill,Successful controlled run,NOT_RUN,README_PHASE15.md; DEPLOYMENT.md; CI_CD.md
+OPS-06,Operations,Release,Live Gemini/GitHub authorized repository,Successful controlled run,NOT_RUN,README_PHASE15.md; DEPLOYMENT.md; CI_CD.md
+OPS-07,Operations,Release,HTTPS deployment and cookies,Successful controlled run,NOT_RUN,README_PHASE15.md; DEPLOYMENT.md; CI_CD.md

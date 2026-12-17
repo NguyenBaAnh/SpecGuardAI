@@ -1,0 +1,24 @@
+digraph ERD {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.25,ranksep=0.55,splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=8,color="#526477",arrowsize=0.7];
+specifications [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>specifications</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR></TABLE>>];
+spec_versions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>spec_versions</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">spec_id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR><TR><TD ALIGN="LEFT">number : integer</TD></TR><TR><TD ALIGN="LEFT">status : text</TD></TR><TR><TD ALIGN="LEFT">version : bigint</TD></TR></TABLE>>];
+acceptance_criteria [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>acceptance_criteria</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">spec_version_id : uuid</TD></TR></TABLE>>];
+method_contracts [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>method_contracts</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">spec_version_id : uuid</TD></TR></TABLE>>];
+contract_criteria [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>contract_criteria</B></TD></TR><TR><TD ALIGN="LEFT">contract_id : uuid</TD></TR><TR><TD ALIGN="LEFT">criterion_id : uuid</TD></TR><TR><TD ALIGN="LEFT">spec_version_id : uuid</TD></TR></TABLE>>];
+issue_links [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>issue_links</B></TD></TR><TR><TD ALIGN="LEFT">spec_id : uuid</TD></TR><TR><TD ALIGN="LEFT">repository_id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR></TABLE>>];
+projects [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>projects</B></TD></TR></TABLE>>];
+repository_connections [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>repository_connections</B></TD></TR></TABLE>>];
+users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>users</B></TD></TR></TABLE>>];
+projects -> specifications [dir=both,arrowtail="tee",arrowhead="crow",label="project_id"];
+users -> spec_versions [dir=both,arrowtail="tee",arrowhead="crow",label="created_by"];
+users -> spec_versions [dir=both,arrowtail="tee",arrowhead="crow",label="approved_by"];
+specifications -> spec_versions [dir=both,arrowtail="tee",arrowhead="crow",label="spec_id,project_id"];
+spec_versions -> acceptance_criteria [dir=both,arrowtail="tee",arrowhead="crow",label="spec_version_id"];
+spec_versions -> method_contracts [dir=both,arrowtail="tee",arrowhead="crow",label="spec_version_id"];
+method_contracts -> contract_criteria [dir=both,arrowtail="tee",arrowhead="crow",label="contract_id,spec_version_id"];
+acceptance_criteria -> contract_criteria [dir=both,arrowtail="tee",arrowhead="crow",label="criterion_id,spec_version_id"];
+specifications -> issue_links [dir=both,arrowtail="tee",arrowhead="crow",label="spec_id,project_id"];
+repository_connections -> issue_links [dir=both,arrowtail="tee",arrowhead="crow",label="repository_id,project_id"];
+}

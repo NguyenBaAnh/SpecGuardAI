@@ -1,0 +1,52 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> specguard-frontend@0.15.0 test
+> node --test tests/*.test.mjs
+
+✔ 83 operations, 22 screens and 89 schemas (2.19279ms)
+✔ all references resolve and API ids unique (0.377276ms)
+✔ path substitution (0.234155ms)
+✔ URL encodes path (0.093498ms)
+✔ missing path rejected (0.37384ms)
+✔ pagination query ignores unrelated context (0.118975ms)
+✔ dashboard missing time range rejected (0.105666ms)
+✔ CSRF cookie correctly decoded (0.122331ms)
+✔ missing CSRF is empty (0.103202ms)
+✔ RBAC unauthenticated restricted (0.214016ms)
+✔ RBAC developer cannot approve spec (0.127408ms)
+✔ RBAC Lead can approve (0.080599ms)
+✔ RBAC Admin not automatically project member (0.043715ms)
+✔ public login allowed (0.12176ms)
+✔ enum validates (0.145454ms)
+✔ integer and range validate (0.147758ms)
+✔ JSON array and object validate (0.09491ms)
+✔ boolean false preserved (0.038617ms)
+✔ diff BASE and HEAD line positions (0.27786ms)
+✔ authenticated GET uses bearer and same-origin cookies (3.101018ms)
+✔ login does not send previous access token (0.421361ms)
+✔ refresh uses CSRF but not bearer (0.453158ms)
+✔ ETag header preserved and returned (0.439417ms)
+✔ missing ETag blocked locally (0.274465ms)
+✔ problem response retains status and trace (0.711218ms)
+✔ expired access refreshes once and retries GET (0.723866ms)
+✔ expired mutation is not replayed automatically (0.780259ms)
+✔ parallel refresh deduplicated (10.393509ms)
+✔ invalid refresh clears expired session (0.558212ms)
+✔ logout has no JSON body (0.258912ms)
+✔ JaCoCo multipart does not override browser boundary (0.613364ms)
+✔ JUnit ZIP response is blob (0.781512ms)
+✔ failed fetch exposes friendly error (0.19047ms)
+✔ late protected response after logout is discarded (0.316796ms)
+✔ old 401 cannot refresh a new session (0.417665ms)
+✔ malformed CSRF cookie fails closed (0.061981ms)
+✔ invalid boolean is rejected rather than converted silently (0.056093ms)
+✔ 429 propagates without refreshing or replaying credentials (0.256648ms)
+✔ cross-project path input cannot inject query or slash (0.100638ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1981.043218

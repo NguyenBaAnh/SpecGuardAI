@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/specguard}
+    username: ${DATABASE_USER:specguard}
+    password: ${DATABASE_PASSWORD}
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: ${RABBIT_PORT:5672}
+    username: ${RABBIT_USER:specguard}
+    password: ${RABBIT_PASSWORD}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        prefetch: 1
+        default-requeue-rejected: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+specguard:
+  jwt-key: ${JWT_SECRET}
+  encryption-key: ${SECRET_ENCRYPTION_KEY}
+  secure-cookies: ${SECURE_COOKIES:true}
+  origins: ${CORS_ORIGINS:http://localhost:5173}
+  creator-emails: ${PROJECT_CREATOR_EMAILS:}
+  admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+  admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+  github-page-cap: ${GITHUB_PAGE_CAP:2}
+  github-pr-cap: ${GITHUB_PR_CAP:10}
+  reset-url: ${PASSWORD_RESET_URL:http://localhost:5173/reset-password}
+  mail-from: ${MAIL_FROM:}
+  worker-enabled: ${WORKER_ENABLED:true}

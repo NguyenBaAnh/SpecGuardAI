@@ -1,0 +1,31 @@
+digraph ERD {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.25,ranksep=0.55,splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=8,color="#526477",arrowsize=0.7];
+ai_configurations [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>ai_configurations</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">version : integer</TD></TR></TABLE>>];
+analysis_jobs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>analysis_jobs</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR><TR><TD ALIGN="LEFT">snapshot_id : uuid</TD></TR><TR><TD ALIGN="LEFT">policy_id : uuid</TD></TR><TR><TD ALIGN="LEFT">config_id : uuid</TD></TR><TR><TD ALIGN="LEFT">fingerprint : text</TD></TR><TR><TD ALIGN="LEFT">status : text</TD></TR><TR><TD ALIGN="LEFT">attempts : integer</TD></TR></TABLE>>];
+job_spec_versions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>job_spec_versions</B></TD></TR><TR><TD ALIGN="LEFT">job_id : uuid</TD></TR><TR><TD ALIGN="LEFT">spec_version_id : uuid</TD></TR><TR><TD ALIGN="LEFT">project_id : uuid</TD></TR></TABLE>>];
+outbox_events [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>outbox_events</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">job_id : uuid</TD></TR></TABLE>>];
+analysis_results [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>analysis_results</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">job_id : uuid</TD></TR><TR><TD ALIGN="LEFT">snapshot_id : uuid</TD></TR></TABLE>>];
+risk_assessments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>risk_assessments</B></TD></TR><TR><TD ALIGN="LEFT">analysis_id : uuid</TD></TR><TR><TD ALIGN="LEFT">score : numeric</TD></TR><TR><TD ALIGN="LEFT">level : text</TD></TR></TABLE>>];
+review_findings [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>review_findings</B></TD></TR><TR><TD ALIGN="LEFT">id : uuid</TD></TR><TR><TD ALIGN="LEFT">analysis_id : uuid</TD></TR><TR><TD ALIGN="LEFT">path : text</TD></TR></TABLE>>];
+spec_assessments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#E4EAF2"><B>spec_assessments</B></TD></TR><TR><TD ALIGN="LEFT">analysis_id : uuid</TD></TR><TR><TD ALIGN="LEFT">job_id : uuid</TD></TR><TR><TD ALIGN="LEFT">criterion_id : uuid</TD></TR><TR><TD ALIGN="LEFT">spec_version_id : uuid</TD></TR></TABLE>>];
+acceptance_criteria [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>acceptance_criteria</B></TD></TR></TABLE>>];
+pr_snapshots [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>pr_snapshots</B></TD></TR></TABLE>>];
+risk_policies [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>risk_policies</B></TD></TR></TABLE>>];
+spec_versions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>spec_versions</B></TD></TR></TABLE>>];
+users [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#526477"><TR><TD BGCOLOR="#F1F1F1"><B>users</B></TD></TR></TABLE>>];
+ai_configurations -> analysis_jobs [dir=both,arrowtail="tee",arrowhead="crow",label="config_id"];
+users -> analysis_jobs [dir=both,arrowtail="tee",arrowhead="crow",label="requested_by"];
+pr_snapshots -> analysis_jobs [dir=both,arrowtail="tee",arrowhead="crow",label="snapshot_id,project_id"];
+risk_policies -> analysis_jobs [dir=both,arrowtail="tee",arrowhead="crow",label="policy_id,project_id"];
+analysis_jobs -> job_spec_versions [dir=both,arrowtail="tee",arrowhead="crow",label="job_id,project_id"];
+spec_versions -> job_spec_versions [dir=both,arrowtail="tee",arrowhead="crow",label="spec_version_id,project_id"];
+analysis_jobs -> outbox_events [dir=both,arrowtail="tee",arrowhead="crow",label="job_id"];
+analysis_jobs -> analysis_results [dir=both,arrowtail="tee",arrowhead="tee",label="job_id,snapshot_id"];
+analysis_results -> risk_assessments [dir=both,arrowtail="tee",arrowhead="tee",label="analysis_id"];
+analysis_results -> review_findings [dir=both,arrowtail="tee",arrowhead="crow",label="analysis_id"];
+analysis_results -> spec_assessments [dir=both,arrowtail="tee",arrowhead="crow",label="analysis_id,job_id"];
+job_spec_versions -> spec_assessments [dir=both,arrowtail="tee",arrowhead="crow",label="job_id,spec_version_id"];
+acceptance_criteria -> spec_assessments [dir=both,arrowtail="tee",arrowhead="crow",label="criterion_id,spec_version_id"];
+}

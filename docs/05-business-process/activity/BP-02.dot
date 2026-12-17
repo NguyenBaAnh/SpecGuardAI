@@ -1,0 +1,29 @@
+// Semantic graph; use the matching .drawio or .svg for the swimlane layout.
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.28, splines=polyline];
+node [fontname="DejaVu Sans", fontsize=10, color="#34495e", style="filled", fillcolor="#f3f6fa", margin="0.13,0.08"];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.65];
+s [shape="circle", label="", width="0.22", fixedsize="true", style="filled", fillcolor="#26374a", fontcolor="white", fontsize="8"];
+a [shape="box", style="rounded,filled", label="Tạo / sửa bản DRAFT, AC và contract\n[Thành viên]"];
+b [shape="box", style="rounded,filled", label="Kiểm tra mã, trường bắt buộc\n[Hệ thống]"];
+g [shape="diamond", style="filled", fillcolor="#fff2d7", label="Hợp lệ?"];
+c [shape="box", style="rounded,filled", label="Gửi duyệt (IN_REVIEW)\n[Thành viên]"];
+d [shape="box", style="rounded,filled", label="Xem xét đặc tả\n[Lead]"];
+h [shape="diamond", style="filled", fillcolor="#fff2d7", label="Chấp nhận?"];
+e [shape="box", style="rounded,filled", label="Lưu APPROVED bất biến\n[Hệ thống]"];
+f [shape="box", style="rounded,filled", label="Chọn issue / PR cùng project\n[Thành viên]"];
+i [shape="box", style="rounded,filled", label="Xác minh và lưu link version\n[Hệ thống]"];
+z [shape="doublecircle", label="", width="0.22", fixedsize="true", style="filled", fillcolor="#26374a", fontcolor="white", fontsize="8"];
+s -> a [label=""];
+a -> b [label=""];
+b -> g [label=""];
+g -> c [label="Có"];
+g -> a [label="Không"];
+c -> d [label=""];
+d -> h [label=""];
+h -> e [label="Có"];
+h -> a [label="Không: trả DRAFT + lý do"];
+e -> f [label=""];
+f -> i [label=""];
+i -> z [label=""];
+}

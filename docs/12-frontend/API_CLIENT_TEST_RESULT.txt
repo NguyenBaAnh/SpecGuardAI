@@ -1,0 +1,224 @@
+
+> specguard-frontend@0.12.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: 83 operations, 22 screens and 89 schemas
+ok 1 - 83 operations, 22 screens and 89 schemas
+  ---
+  duration_ms: 2.325562
+  type: 'test'
+  ...
+# Subtest: all references resolve and API ids unique
+ok 2 - all references resolve and API ids unique
+  ---
+  duration_ms: 3.110832
+  type: 'test'
+  ...
+# Subtest: path substitution
+ok 3 - path substitution
+  ---
+  duration_ms: 0.480037
+  type: 'test'
+  ...
+# Subtest: URL encodes path
+ok 4 - URL encodes path
+  ---
+  duration_ms: 0.12584
+  type: 'test'
+  ...
+# Subtest: missing path rejected
+ok 5 - missing path rejected
+  ---
+  duration_ms: 0.775595
+  type: 'test'
+  ...
+# Subtest: pagination query ignores unrelated context
+ok 6 - pagination query ignores unrelated context
+  ---
+  duration_ms: 0.1521
+  type: 'test'
+  ...
+# Subtest: dashboard missing time range rejected
+ok 7 - dashboard missing time range rejected
+  ---
+  duration_ms: 0.16491
+  type: 'test'
+  ...
+# Subtest: CSRF cookie correctly decoded
+ok 8 - CSRF cookie correctly decoded
+  ---
+  duration_ms: 1.351818
+  type: 'test'
+  ...
+# Subtest: missing CSRF is empty
+ok 9 - missing CSRF is empty
+  ---
+  duration_ms: 0.262668
+  type: 'test'
+  ...
+# Subtest: RBAC unauthenticated restricted
+ok 10 - RBAC unauthenticated restricted
+  ---
+  duration_ms: 0.734873
+  type: 'test'
+  ...
+# Subtest: RBAC developer cannot approve spec
+ok 11 - RBAC developer cannot approve spec
+  ---
+  duration_ms: 0.559367
+  type: 'test'
+  ...
+# Subtest: RBAC Lead can approve
+ok 12 - RBAC Lead can approve
+  ---
+  duration_ms: 0.086682
+  type: 'test'
+  ...
+# Subtest: RBAC Admin not automatically project member
+ok 13 - RBAC Admin not automatically project member
+  ---
+  duration_ms: 0.073482
+  type: 'test'
+  ...
+# Subtest: public login allowed
+ok 14 - public login allowed
+  ---
+  duration_ms: 0.055914
+  type: 'test'
+  ...
+# Subtest: enum validates
+ok 15 - enum validates
+  ---
+  duration_ms: 0.174785
+  type: 'test'
+  ...
+# Subtest: integer and range validate
+ok 16 - integer and range validate
+  ---
+  duration_ms: 0.141734
+  type: 'test'
+  ...
+# Subtest: JSON array and object validate
+ok 17 - JSON array and object validate
+  ---
+  duration_ms: 0.132911
+  type: 'test'
+  ...
+# Subtest: boolean false preserved
+ok 18 - boolean false preserved
+  ---
+  duration_ms: 0.074212
+  type: 'test'
+  ...
+# Subtest: diff BASE and HEAD line positions
+ok 19 - diff BASE and HEAD line positions
+  ---
+  duration_ms: 0.802846
+  type: 'test'
+  ...
+# Subtest: authenticated GET uses bearer and same-origin cookies
+ok 20 - authenticated GET uses bearer and same-origin cookies
+  ---
+  duration_ms: 154.850713
+  type: 'test'
+  ...
+# Subtest: login does not send previous access token
+ok 21 - login does not send previous access token
+  ---
+  duration_ms: 2.088173
+  type: 'test'
+  ...
+# Subtest: refresh uses CSRF but not bearer
+ok 22 - refresh uses CSRF but not bearer
+  ---
+  duration_ms: 0.9311
+  type: 'test'
+  ...
+# Subtest: ETag header preserved and returned
+ok 23 - ETag header preserved and returned
+  ---
+  duration_ms: 0.803487
+  type: 'test'
+  ...
+# Subtest: missing ETag blocked locally
+ok 24 - missing ETag blocked locally
+  ---
+  duration_ms: 0.933554
+  type: 'test'
+  ...
+# Subtest: problem response retains status and trace
+ok 25 - problem response retains status and trace
+  ---
+  duration_ms: 1.195291
+  type: 'test'
+  ...
+# Subtest: expired access refreshes once and retries GET
+ok 26 - expired access refreshes once and retries GET
+  ---
+  duration_ms: 1.529677
+  type: 'test'
+  ...
+# Subtest: expired mutation is not replayed automatically
+ok 27 - expired mutation is not replayed automatically
+  ---
+  duration_ms: 4.198089
+  type: 'test'
+  ...
+# Subtest: parallel refresh deduplicated
+ok 28 - parallel refresh deduplicated
+  ---
+  duration_ms: 133.96349
+  type: 'test'
+  ...
+# Subtest: invalid refresh clears expired session
+ok 29 - invalid refresh clears expired session
+  ---
+  duration_ms: 11.536574
+  type: 'test'
+  ...
+# Subtest: logout has no JSON body
+ok 30 - logout has no JSON body
+  ---
+  duration_ms: 0.747182
+  type: 'test'
+  ...
+# Subtest: JaCoCo multipart does not override browser boundary
+ok 31 - JaCoCo multipart does not override browser boundary
+  ---
+  duration_ms: 33.187126
+  type: 'test'
+  ...
+# Subtest: JUnit ZIP response is blob
+ok 32 - JUnit ZIP response is blob
+  ---
+  duration_ms: 8.572445
+  type: 'test'
+  ...
+# Subtest: failed fetch exposes friendly error
+ok 33 - failed fetch exposes friendly error
+  ---
+  duration_ms: 0.878721
+  type: 'test'
+  ...
+# Subtest: late protected response after logout is discarded
+ok 34 - late protected response after logout is discarded
+  ---
+  duration_ms: 4.52937
+  type: 'test'
+  ...
+# Subtest: old 401 cannot refresh a new session
+ok 35 - old 401 cannot refresh a new session
+  ---
+  duration_ms: 11.356641
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7179.227532

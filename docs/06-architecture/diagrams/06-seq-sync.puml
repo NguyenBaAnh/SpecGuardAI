@@ -1,0 +1,17 @@
+@startuml
+hide footbox
+participant "Member" as P0
+participant "Web UI" as P1
+participant "PR API" as P2
+participant "GitHub" as P3
+participant "DB" as P4
+P0 -> P1: 1. Sync repository
+P1 -> P2: 2. POST sync
+P2 -> P4: 3. Check membership
+P2 -> P3: 4. GET PR pages
+P3 --> P2: 5. Metadata and patches
+P2 -> P4: 6. Upsert snapshot + stale
+P4 --> P2: 7. Commit
+P2 --> P1: 8. Sync outcome
+P1 --> P0: 9. Display results
+@enduml

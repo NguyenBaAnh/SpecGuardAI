@@ -1,0 +1,14 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=.18, nodesep=.30, ranksep=.40]; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#526b83", fontname="DejaVu Sans", fontsize=12, margin=".15,.10"]; edge [color="#526b83", fontname="DejaVu Sans", fontsize=10];
+p [label="PENDING"];
+r [label="RUNNING
+lease + attempt"];
+c [label="COMPLETED"];
+f [label="FAILED"];
+w [label="PENDING
+backoff / retry"];
+p -> r [label="claim"];
+r -> c [label="commit result"];
+r -> w [label="temporary error; attempts < 3"];
+w -> r [label="due + claim"];
+r -> f [label="permanent / exhausted"];
+}
