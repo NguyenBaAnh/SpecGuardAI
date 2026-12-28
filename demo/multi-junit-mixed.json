@@ -1,0 +1,120 @@
+{
+  "kind": "direct",
+  "id": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+  "report": {
+    "id": "7f8873d3-0e5b-49d0-9104-15e643170700",
+    "total": 9,
+    "status": "DONE",
+    "createdAt": "2026-12-28T08:35:19.159787Z",
+    "headSha": null,
+    "candidateTotal": 3,
+    "pass": 6,
+    "fail": 3,
+    "errors": 0,
+    "skipped": 0,
+    "aborted": 0,
+    "successPercent": 66.7
+  },
+  "total": 9,
+  "pass": 6,
+  "fail": 3,
+  "errors": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "successPercent": 66.7,
+  "rows": [
+    {
+      "testTitle": "A - Rút một phần",
+      "revision": 3,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ Rút một phần ✔\n      └─ withdrawal0_1() ✔\n\nTest run finished after 220 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         2 tests found           ]\n[         0 tests skipped         ]\n[         2 tests started         ]\n[         0 tests aborted         ]\n[         2 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "SAVED",
+      "durationMs": 3237,
+      "position": 0,
+      "resourceId": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+      "summary": {
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "Rút một phần",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal0_1()",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "testTitle": "B - Rút đúng số dư",
+      "revision": 3,
+      "status": "FAIL",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ withdrawal1_0() ✔\n      ├─ withdrawal1_1() ✔\n      └─ withdrawal1_2() ✘ expected: <100> but was: <99>\n\nFailures (1):\n  JUnit Jupiter:SpecGuardGeneratedTest:withdrawal1_2()\n    MethodSource [className = 'SpecGuardGeneratedTest', methodName = 'withdrawal1_2', methodParameterTypes = '']\n    => org.opentest4j.AssertionFailedError: expected: <100> but was: <99>\n       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)\n       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)\n       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)\n       SpecGuardGeneratedTest.withdrawal1_2(SpecGuardGeneratedTest.java:6)\n       java.base/java.lang.reflect.Method.invoke(Method.java:580)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\nTest run finished after 205 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         3 tests found           ]\n[         0 tests skipped         ]\n[         3 tests started         ]\n[         0 tests aborted         ]\n[         2 tests successful      ]\n[         1 tests failed          ]\n\n",
+      "sourceKind": "SAVED",
+      "durationMs": 3025,
+      "position": 1,
+      "resourceId": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+      "summary": {
+        "pass": 2,
+        "fail": 1,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "withdrawal1_0()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal1_1()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal1_2()",
+            "status": "FAIL"
+          }
+        ]
+      }
+    },
+    {
+      "testTitle": "C - Kiểm tra hạn mức",
+      "revision": 3,
+      "status": "FAIL",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ withdrawal2_0() ✔\n      ├─ withdrawal2_1() ✔\n      ├─ withdrawal2_2() ✘ expected: <2> but was: <1>\n      └─ withdrawal2_3() ✘ expected: <11> but was: <10>\n\nFailures (2):\n  JUnit Jupiter:SpecGuardGeneratedTest:withdrawal2_2()\n    MethodSource [className = 'SpecGuardGeneratedTest', methodName = 'withdrawal2_2', methodParameterTypes = '']\n    => org.opentest4j.AssertionFailedError: expected: <2> but was: <1>\n       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)\n       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)\n       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)\n       SpecGuardGeneratedTest.withdrawal2_2(SpecGuardGeneratedTest.java:6)\n       java.base/java.lang.reflect.Method.invoke(Method.java:580)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n  JUnit Jupiter:SpecGuardGeneratedTest:withdrawal2_3()\n    MethodSource [className = 'SpecGuardGeneratedTest', methodName = 'withdrawal2_3', methodParameterTypes = '']\n    => org.opentest4j.AssertionFailedError: expected: <11> but was: <10>\n       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)\n       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)\n       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)\n       SpecGuardGeneratedTest.withdrawal2_3(SpecGuardGeneratedTest.java:7)\n       java.base/java.lang.reflect.Method.invoke(Method.java:580)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\nTest run finished after 281 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         4 tests found           ]\n[         0 tests skipped         ]\n[         4 tests started         ]\n[         0 tests aborted         ]\n[         2 tests successful      ]\n[         2 tests failed          ]\n\n",
+      "sourceKind": "SAVED",
+      "durationMs": 3423,
+      "position": 2,
+      "resourceId": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+      "summary": {
+        "pass": 2,
+        "fail": 2,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "withdrawal2_0()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal2_1()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal2_2()",
+            "status": "FAIL"
+          },
+          {
+            "name": "withdrawal2_3()",
+            "status": "FAIL"
+          }
+        ]
+      }
+    }
+  ]
+}

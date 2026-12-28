@@ -1,6 +1,6 @@
 param([string]$BaseUrl='http://localhost:8080/api/v1')
 $ErrorActionPreference='Stop'
-$email=Read-Host 'Enter an email in PROJECT_CREATOR_EMAILS'
+$email=Read-Host 'Enter a non-admin user email'
 $secure=Read-Host 'Enter a new or existing password (at least 12 characters)' -AsSecureString
 $ptr=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
 try {$password=[Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)} finally {[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)}

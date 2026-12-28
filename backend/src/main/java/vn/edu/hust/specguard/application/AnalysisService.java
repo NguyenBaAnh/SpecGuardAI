@@ -53,12 +53,14 @@ public class AnalysisService {
         UUID policy=Database.id(db.one("select id from risk_policies where project_id=? order by version desc limit 1",project).get("id"));
         UUID config=Database.id(db.one("select id from ai_configurations order by version desc limit 1").get("id"));
         if(!strategy.equals("RULE_BASED") && db.count("select count(*) from ai_configurations where id=? and enabled and quota>0 and provider='GEMINI'",config)!=1)throw ApiException.unavailable("Configure Gemini first");
-        String fingerprint=Crypto.sha256(project+"|"+snapshot+"|"+versions+"|"+policy+"|"+config+"|"+strategy);
+        String model=strategy.equals("RULE_BASED")?null:c.nullable("model");
+        if(model!=null&&!GeminiEngine.liteModel(model))throw ApiException.invalid("Chỉ hỗ trợ lựa chọn Flash-Lite.");
+        String fingerprint=Crypto.sha256(project+"|"+snapshot+"|"+versions+"|"+policy+"|"+config+"|"+strategy+(model==null?"":"|"+model));
         var previous=db.optional("select id from analysis_jobs where fingerprint=? and status in ('PENDING','RUNNING')",fingerprint);
         UUID job;
         if(previous!=null)job=Database.id(previous.get("id"));
         else{
-            job=db.insertId("insert into analysis_jobs(project_id,snapshot_id,policy_id,config_id,requested_by,strategy,fingerprint) values(?,?,?,?,?,?,?) returning id",project,snapshot,policy,config,c.user(),strategy,fingerprint);
+            job=db.insertId("insert into analysis_jobs(project_id,snapshot_id,policy_id,config_id,requested_by,strategy,fingerprint,requested_model) values(?,?,?,?,?,?,?,?) returning id",project,snapshot,policy,config,c.user(),strategy,fingerprint,model);
             for(UUID v:versions)db.execute("insert into job_spec_versions(job_id,spec_version_id,project_id) values(?,?,?)",job,v,project);
             db.execute("insert into outbox_events(job_id,attempt_no) values(?,1)",job);
             access.audit(c.user(),project,"REQUEST_ANALYSIS","JOB",job,null);

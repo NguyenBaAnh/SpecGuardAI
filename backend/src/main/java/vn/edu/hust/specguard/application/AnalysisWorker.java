@@ -40,18 +40,23 @@ public class AnalysisWorker {
         UUID lease=tx.claim(job,attempt);
         if(lease==null)return;
         try{
-            var j=db.one("select strategy,config_id from analysis_jobs where id=?",job);
+            var j=db.one("select strategy from analysis_jobs where id=?",job);
             JsonNode output=null;
             if(!"RULE_BASED".equals(j.get("strategy"))){
-                UUID config=Database.id(j.get("configId"));
-                int quota=((Number)db.one("select quota from ai_configurations where id=?",config).get("quota")).intValue();
-                ai.reserve(config,quota);
                 output=ai.analyze(job,lease);
             }
             tx.complete(job,lease,output);
         }
+        catch(GeminiEngine.Failure e){
+            tx.fail(job,lease,e.getMessage(),false);
+        }
+        catch(java.net.http.HttpTimeoutException e){
+            tx.fail(job,lease,"Gemini quá thời gian chờ. Kiểm tra cấu hình timeout.",false);
+        }
         catch(Exception e){
-            tx.fail(job,lease,"Analysis failed; check configuration, quota and provider availability");
+            org.slf4j.LoggerFactory.getLogger(AnalysisWorker.class).warn("Job {} failed at {} ({})",job,
+                e.getStackTrace().length==0?"unknown":e.getStackTrace()[0],e.getClass().getSimpleName());
+            tx.fail(job,lease,"Lỗi xử lý phân tích: "+e.getClass().getSimpleName(),false);
         }
     }
     @Scheduled(fixedDelay=2000) public void publish(){

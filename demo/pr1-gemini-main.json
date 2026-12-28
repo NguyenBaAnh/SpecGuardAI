@@ -1,0 +1,46 @@
+{
+  "kind": "pr",
+  "id": "9de694dd-575f-4ae0-837e-3f971fd320fb",
+  "report": {
+    "id": "f2548e88-bfbd-4f32-bfa9-e5a270359a1f",
+    "total": 3,
+    "status": "DONE",
+    "createdAt": "2026-12-26T02:44:15.272704Z"
+  },
+  "pass": 3,
+  "fail": 0,
+  "errors": 0,
+  "successPercent": 100,
+  "rows": [
+    {
+      "testTitle": "TestInvalidWithdrawalAmount",
+      "revision": 2,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ WithdrawalTest ✔\n      └─ testInvalidWithdrawal() ✔\n\nTest run finished after 531 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         1 tests found           ]\n[         0 tests skipped         ]\n[         1 tests started         ]\n[         0 tests aborted         ]\n[         1 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "UPLOAD",
+      "durationMs": 7809,
+      "position": 0,
+      "resourceId": "03745fa4-8009-48cf-94f2-710fc5534210"
+    },
+    {
+      "testTitle": "TestFullWithdrawalAllowed",
+      "revision": 2,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ WithdrawalTest ✔\n      └─ testFullWithdrawal() ✔\n\nTest run finished after 531 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         1 tests found           ]\n[         0 tests skipped         ]\n[         1 tests started         ]\n[         0 tests aborted         ]\n[         1 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "UPLOAD",
+      "durationMs": 4844,
+      "position": 0,
+      "resourceId": "45e2ff4d-9677-4ac9-9f72-3b6c29d48507"
+    },
+    {
+      "testTitle": "TestPartialWithdrawal",
+      "revision": 2,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ WithdrawalTest ✔\n      └─ testPartialWithdrawal() ✔\n\nTest run finished after 350 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         1 tests found           ]\n[         0 tests skipped         ]\n[         1 tests started         ]\n[         0 tests aborted         ]\n[         1 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "UPLOAD",
+      "durationMs": 6271,
+      "position": 0,
+      "resourceId": "644cbf6b-0080-4c0f-bba3-fd2325bb1ded"
+    }
+  ]
+}

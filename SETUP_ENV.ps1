@@ -8,8 +8,7 @@ function New-Secret {
     return [Convert]::ToBase64String($bytes)
 }
 $admin = Read-Host 'Admin email (e.g. admin@example.test)'
-$creator = Read-Host 'Email of user allowed to create projects (e.g. lead@example.test)'
-if ($admin -notmatch '^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' -or $creator -notmatch '^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$') { throw 'Invalid email' }
+if ($admin -notmatch '^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$') { throw 'Invalid email' }
 $adminPassword = (New-Secret).Replace('+','a').Replace('/','b').Replace('=','c')
 $contents = @"
 DATABASE_USER=specguard
@@ -20,7 +19,6 @@ JWT_SECRET=$(New-Secret)
 SECRET_ENCRYPTION_KEY=$(New-Secret)
 SECURE_COOKIES=false
 CORS_ORIGINS=http://localhost:5173
-PROJECT_CREATOR_EMAILS=$creator
 BOOTSTRAP_ADMIN_EMAIL=$admin
 BOOTSTRAP_ADMIN_PASSWORD=$adminPassword
 GITHUB_PAGE_CAP=2

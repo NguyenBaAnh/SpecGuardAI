@@ -21,6 +21,21 @@ public class GitService {
         this.git=git;
         this.secrets=secrets;
     }
+    public Map<String,byte[]> analysisSources(UUID analysis,UUID project) {
+        var repo=db.one("""
+            select r.owner,r.name,r.credential_ref,s.head_sha from analysis_results a
+            join pr_snapshots s on s.id=a.snapshot_id join pull_requests p on p.id=s.pr_id
+            join repository_connections r on r.id=p.repository_id
+            where a.id=? and r.project_id=? and r.active and r.provider='GITHUB'
+            """,analysis,project);
+        var paths=db.rows("""
+            select f.path from changed_files f join analysis_results a on a.snapshot_id=f.snapshot_id
+            where a.id=? and f.change_status<>'removed' order by f.path
+            """,analysis).stream().map(row->(String)row.get("path")).toList();
+        return git.javaSources((String)repo.get("owner"),(String)repo.get("name"),(String)repo.get("headSha"),
+            secrets.read("GITHUB",(String)repo.get("credentialRef")),paths);
+    }
+
     @Transactional public Object handle(Call c){
         String op=c.operation();
         if(c.path().containsKey("projectId")){

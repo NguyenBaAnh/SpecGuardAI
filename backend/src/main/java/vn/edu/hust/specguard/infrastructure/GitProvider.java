@@ -9,5 +9,6 @@ public interface GitProvider {
     JsonNode repository(String owner,String name,String token);
     JsonNode issue(String owner,String name,long number,String token);
     JsonNode commit(String owner,String name,String sha,String token);
+    java.util.Map<String,byte[]> javaSources(String owner,String name,String sha,String token,List<String> changed);
     SyncBundle fetch(String owner,String name,String token);
 }

@@ -6602,7 +6602,6 @@ paths:
         xung đột.
       x-api-id: API-073
       x-roles:
-      - DEVELOPER
       - REVIEWER
       - LEAD
       x-use-cases:
@@ -8746,6 +8745,12 @@ components:
     TestRevision:
       type: object
       properties:
+        rejectionReason:
+          type: string
+          maxLength: 2000
+        previousRejectionReason:
+          type: string
+          maxLength: 2000
         number: *id018
         editorId:
           anyOf:

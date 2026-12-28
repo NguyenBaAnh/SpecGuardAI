@@ -31,15 +31,31 @@ services:
       timeout: 5s
       retries: 20
     ports: ['127.0.0.1:5672:5672','127.0.0.1:15672:15672']
+  junit-runner:
+    <<: *runtime
+    build: ./runner
+    network_mode: none
+    read_only: true
+    volumes: [junit_jobs:/jobs]
+    tmpfs: ["/work:rw,nosuid,nodev,noexec,size=72m,mode=0755"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, KILL, DAC_OVERRIDE, FOWNER]
+    pids_limit: 64
+    mem_limit: 384m
+    cpus: 1.0
   backend:
+    volumes: [junit_jobs:/jobs]
     <<: *runtime
     build: ./backend
     env_file: .env
     environment:
+      JUNIT_JOBS: /jobs
       DATABASE_URL: jdbc:postgresql://db:5432/specguard
       RABBIT_HOST: rabbitmq
     ports: ['127.0.0.1:8080:8080']
     depends_on:
+      junit-runner: {condition: service_started}
       db: {condition: service_healthy}
       rabbitmq: {condition: service_healthy}
     read_only: true
@@ -49,5 +65,6 @@ services:
     mem_limit: 1g
     pids_limit: 256
 volumes:
+  junit_jobs:
   pg_data:
   rabbit_data:

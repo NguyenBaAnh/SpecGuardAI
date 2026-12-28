@@ -71,7 +71,7 @@ API-069,GET,/analyses/{analysisId}/tests,listTests,DEVELOPER | REVIEWER | LEAD,"
 API-070,GET,/tests/{testId},getTest,DEVELOPER | REVIEWER | LEAD,"13,27","05,30,31,32","test_candidates, test_revisions, test_data",P0
 API-071,GET,/tests/{testId}/revisions,listTestRevisions,DEVELOPER | REVIEWER | LEAD,"13,27","05,33","test_revisions, test_data, test_revision_criteria",P0
 API-072,POST,/tests/{testId}/revisions,reviseTest,DEVELOPER | REVIEWER | LEAD,"13,27","05,33","test_candidates, test_revisions, test_data, test_revision_criteria",P0
-API-073,POST,/tests/{testId}/decisions,decideTest,DEVELOPER | REVIEWER | LEAD,"13,27","05,34","test_decisions, test_candidates",P0
+API-073,POST,/tests/{testId}/decisions,decideTest,REVIEWER | LEAD,"13,27","05,34","test_decisions, test_candidates",P0
 API-074,GET,/analyses/{analysisId}/tests/export,exportTests,DEVELOPER | REVIEWER | LEAD,"24,27","05,35","test_candidates, test_revisions, test_decisions, analysis_results",P0
 API-075,POST,/repositories/{repositoryId}/coverage,importCoverage,LEAD,"25,27","05,41",coverage_reports,P0
 API-076,GET,/repositories/{repositoryId}/coverage,listCoverage,DEVELOPER | REVIEWER | LEAD,"25,27","05,41",coverage_reports,P0

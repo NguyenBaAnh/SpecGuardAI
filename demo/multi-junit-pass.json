@@ -1,0 +1,120 @@
+{
+  "kind": "direct",
+  "id": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+  "report": {
+    "id": "cb863734-7f08-4d0f-8be1-455ec70da1f8",
+    "total": 9,
+    "status": "DONE",
+    "createdAt": "2026-12-28T08:35:31.569969Z",
+    "headSha": null,
+    "candidateTotal": 3,
+    "pass": 9,
+    "fail": 0,
+    "errors": 0,
+    "skipped": 0,
+    "aborted": 0,
+    "successPercent": 100
+  },
+  "total": 9,
+  "pass": 9,
+  "fail": 0,
+  "errors": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "successPercent": 100,
+  "rows": [
+    {
+      "testTitle": "A - Rút một phần",
+      "revision": 3,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ Rút một phần ✔\n      └─ withdrawal0_1() ✔\n\nTest run finished after 272 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         2 tests found           ]\n[         0 tests skipped         ]\n[         2 tests started         ]\n[         0 tests aborted         ]\n[         2 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "SAVED",
+      "durationMs": 2922,
+      "position": 0,
+      "resourceId": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+      "summary": {
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "Rút một phần",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal0_1()",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "testTitle": "B - Rút đúng số dư",
+      "revision": 5,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ withdrawal1_0() ✔\n      ├─ withdrawal1_1() ✔\n      └─ withdrawal1_2() ✔\n\nTest run finished after 188 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         3 tests found           ]\n[         0 tests skipped         ]\n[         3 tests started         ]\n[         0 tests aborted         ]\n[         3 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "SAVED",
+      "durationMs": 3220,
+      "position": 1,
+      "resourceId": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+      "summary": {
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "withdrawal1_0()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal1_1()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal1_2()",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "testTitle": "C - Kiểm tra hạn mức",
+      "revision": 5,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ withdrawal2_0() ✔\n      ├─ withdrawal2_1() ✔\n      ├─ withdrawal2_2() ✔\n      └─ withdrawal2_3() ✔\n\nTest run finished after 142 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         4 tests found           ]\n[         0 tests skipped         ]\n[         4 tests started         ]\n[         0 tests aborted         ]\n[         4 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "SAVED",
+      "durationMs": 3020,
+      "position": 2,
+      "resourceId": "640c76bc-33a7-4f8f-8af9-b3f2516d7f97",
+      "summary": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "withdrawal2_0()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal2_1()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal2_2()",
+            "status": "PASS"
+          },
+          {
+            "name": "withdrawal2_3()",
+            "status": "PASS"
+          }
+        ]
+      }
+    }
+  ]
+}

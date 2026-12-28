@@ -19,7 +19,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @Testcontainers(disabledWithoutDocker=true)
 @SpringBootTest(properties={
-    "specguard.worker-enabled=false","spring.rabbitmq.dynamic=false","specguard.creator-emails=lead@example.test","specguard.secure-cookies=false","specguard.admin-email=","specguard.admin-password="
+    "specguard.worker-enabled=false","spring.rabbitmq.dynamic=false","specguard.secure-cookies=false","specguard.admin-email=","specguard.admin-password="
 }
 )
 @AutoConfigureMockMvc
@@ -95,6 +95,13 @@ class BackendIntegrationTest {
         mvc.perform(get("/api/v1/analyses/"+analysis+"/tests/export").header("Authorization",lead)).andExpect(status().isConflict());
     }
 
+    @Test void adminCannotCreateProject() throws Exception {
+        String email="admin-"+UUID.randomUUID()+"@example.test";
+        String bearer="Bearer "+registerLogin(email);
+        db.execute("update users set system_role='ADMIN' where email=?",email);
+        mvc.perform(post("/api/v1/projects").header("Authorization",bearer).contentType("application/json")
+            .content("{\"name\":\"Admin project\"}")).andExpect(status().isForbidden());
+    }
     @Test void authAndAuthorizationNegativeCases() throws Exception {
         mvc.perform(get("/api/v1/projects")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/v1/projects").header("Authorization","Bearer malformed")).andExpect(status().isUnauthorized());
@@ -104,7 +111,7 @@ class BackendIntegrationTest {
         String bearer="Bearer "+registerLogin(email);
         mvc.perform(get("/api/v1/admin/users").header("Authorization",bearer)).andExpect(status().isForbidden());
         mvc.perform(post("/api/v1/projects").header("Authorization",bearer).contentType("application/json")
-            .content("{\"name\":\"Forbidden\"}")).andExpect(status().isForbidden());
+            .content("{\"name\":\"Wallet\"}")).andExpect(status().isCreated());
         mvc.perform(get("/api/v1/auth/me").header("Authorization",bearer)).andExpect(status().isOk())
             .andExpect(jsonPath("$.passwordHash").doesNotExist());
         mvc.perform(post("/api/v1/auth/login").contentType("application/json")

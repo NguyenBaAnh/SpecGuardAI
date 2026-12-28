@@ -1,0 +1,58 @@
+{
+  "kind": "pr",
+  "id": "45140fc4-08ef-492f-8914-5fd05cfb6dee",
+  "report": {
+    "id": "5d5f65f0-973c-4d3e-ba51-61099e788269",
+    "total": 3,
+    "status": "DONE",
+    "createdAt": "2026-12-28T08:25:15.896980Z",
+    "headSha": "a227a9da7688bc458db3a0c118dca2b48e5cb15d",
+    "candidateTotal": 1,
+    "pass": 2,
+    "fail": 1,
+    "errors": 0,
+    "skipped": 0,
+    "aborted": 0,
+    "successPercent": 66.7
+  },
+  "total": 3,
+  "pass": 2,
+  "fail": 1,
+  "errors": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "successPercent": 66.7,
+  "rows": [
+    {
+      "testTitle": "PR1 - Ba trường hợp rút tiền theo AC-01",
+      "revision": 2,
+      "status": "FAIL",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ partialWithdrawal() ✔\n      ├─ overdraw() ✔\n      └─ fullWithdrawal() ✘ Invalid withdrawal\n\nFailures (1):\n  JUnit Jupiter:SpecGuardGeneratedTest:fullWithdrawal()\n    MethodSource [className = 'demo.SpecGuardGeneratedTest', methodName = 'fullWithdrawal', methodParameterTypes = '']\n    => java.lang.IllegalArgumentException: Invalid withdrawal\n       demo.Withdrawal.remaining(Withdrawal.java:6)\n       demo.SpecGuardGeneratedTest.fullWithdrawal(SpecGuardGeneratedTest.java:6)\n       java.base/java.lang.reflect.Method.invoke(Method.java:580)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\nTest run finished after 273 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         3 tests found           ]\n[         0 tests skipped         ]\n[         3 tests started         ]\n[         0 tests aborted         ]\n[         2 tests successful      ]\n[         1 tests failed          ]\n\n",
+      "sourceKind": "GITHUB",
+      "durationMs": 3131,
+      "position": 0,
+      "resourceId": "0ccafb60-c130-4855-8f6e-900e5a73450b",
+      "summary": {
+        "pass": 2,
+        "fail": 1,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "partialWithdrawal()",
+            "status": "PASS"
+          },
+          {
+            "name": "overdraw()",
+            "status": "PASS"
+          },
+          {
+            "name": "fullWithdrawal()",
+            "status": "FAIL"
+          }
+        ]
+      }
+    }
+  ]
+}

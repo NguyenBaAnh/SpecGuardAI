@@ -313,6 +313,43 @@
       ],
       "additionalProperties": false
     },
+    "MemberEmail": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        }
+      },
+      "required": [
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    "MemberEmailRole": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "DEVELOPER",
+            "REVIEWER",
+            "LEAD"
+          ]
+        }
+      },
+      "required": [
+        "email",
+        "role"
+      ],
+      "additionalProperties": false
+    },
     "MemberInput": {
       "type": "object",
       "properties": {
@@ -355,6 +392,7 @@
     "Member": {
       "type": "object",
       "properties": {
+        "email": {"type":"string","format":"email"},
         "userId": {
           "type": "string",
           "format": "uuid"
@@ -1364,6 +1402,7 @@
     "AnalysisRequest": {
       "type": "object",
       "properties": {
+        "model": {"type":"string","maxLength":100},
         "strategy": {
           "type": "string",
           "enum": [
@@ -1982,7 +2021,7 @@
     },
     "TestRevision": {
       "type": "object",
-      "properties": {
+      "properties": {"rejectionReason":{"type":"string","maxLength":2000},"previousRejectionReason":{"type":"string","maxLength":2000},
         "number": {
           "type": "integer",
           "minimum": 1
@@ -3859,9 +3898,9 @@
       "method": "POST",
       "path": "/projects",
       "roles": [
-        "PROJECT_CREATOR"
+        "USER"
       ],
-      "description": "Quyền tạo được cấp riêng; tạo project và Lead trong cùng transaction.",
+      "description": "Mọi tài khoản USER đang hoạt động đều có thể tạo dự án và trở thành LEAD của dự án đó.",
       "parameters": [],
       "body": {
         "$ref": "#/components/schemas/ProjectInput"
@@ -4035,13 +4074,13 @@
       "priority": "P0"
     },
     "addMember": {
-      "id": "API-016",
+      "id": "API-016E",
       "method": "POST",
-      "path": "/projects/{projectId}/members",
+      "path": "/projects/{projectId}/members/by-email",
       "roles": [
         "LEAD"
       ],
-      "description": "Không trùng; user tồn tại.",
+      "description": "Nhập email của tài khoản đã đăng ký và chọn vai trò.",
       "parameters": [
         {
           "name": "projectId",
@@ -4054,7 +4093,7 @@
         }
       ],
       "body": {
-        "$ref": "#/components/schemas/MemberInput"
+        "$ref": "#/components/schemas/MemberEmailRole"
       },
       "multipart": false,
       "binary": false,
@@ -4066,13 +4105,13 @@
       "priority": "P0"
     },
     "changeRole": {
-      "id": "API-017",
+      "id": "API-017E",
       "method": "PATCH",
-      "path": "/projects/{projectId}/members/{userId}",
+      "path": "/projects/{projectId}/members/by-email",
       "roles": [
         "LEAD"
       ],
-      "description": "Khóa project; không bỏ Lead cuối.",
+      "description": "Nhập email thành viên và chọn vai trò mới.",
       "parameters": [
         {
           "name": "projectId",
@@ -4082,19 +4121,10 @@
             "type": "string",
             "format": "uuid"
           }
-        },
-        {
-          "name": "userId",
-          "in": "path",
-          "required": true,
-          "schema": {
-            "type": "string",
-            "format": "uuid"
-          }
         }
       ],
       "body": {
-        "$ref": "#/components/schemas/RoleChange"
+        "$ref": "#/components/schemas/MemberEmailRole"
       },
       "multipart": false,
       "binary": false,
@@ -4106,13 +4136,13 @@
       "priority": "P0"
     },
     "removeMember": {
-      "id": "API-018",
+      "id": "API-018E",
       "method": "DELETE",
-      "path": "/projects/{projectId}/members/{userId}",
+      "path": "/projects/{projectId}/members/by-email",
       "roles": [
         "LEAD"
       ],
-      "description": "Khóa project; không xóa Lead cuối.",
+      "description": "Nhập email thành viên cần xóa khỏi dự án. Tài khoản vẫn được giữ lại.",
       "parameters": [
         {
           "name": "projectId",
@@ -4122,18 +4152,11 @@
             "type": "string",
             "format": "uuid"
           }
-        },
-        {
-          "name": "userId",
-          "in": "path",
-          "required": true,
-          "schema": {
-            "type": "string",
-            "format": "uuid"
-          }
         }
       ],
-      "body": null,
+      "body": {
+        "$ref": "#/components/schemas/MemberEmail"
+      },
       "multipart": false,
       "binary": false,
       "response": null,
@@ -5312,6 +5335,7 @@
       "auth": true,
       "priority": "P0"
     },
+    "directReview": {"id":"API-DIRECT-01","method":"POST","path":"/projects/{projectId}/direct-review","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Phân tích mã Java trực tiếp","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],"body":{"type":"object","required":["file"],"properties":{"file":{"type":"string","format":"binary"},"spec":{"type":"string","maxLength":5000},"preview":{"type":"boolean","default":true},"retainSource":{"type":"boolean","default":false},"model":{"type":"string","maxLength":100}}},"multipart":true,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
     "syncPulls": {
       "id": "API-047",
       "method": "POST",
@@ -6250,6 +6274,17 @@
       "auth": true,
       "priority": "P0"
     },
+    "directHistory": {"id":"API-DIRECT-02","method":"GET","path":"/projects/{projectId}/direct-reviews","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Lịch sử mã trực tiếp","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"page","in":"query","schema":{"type":"integer","minimum":0}}],"body":null,"multipart":false,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "directDetail": {"id":"API-DIRECT-03","method":"GET","path":"/projects/{projectId}/direct-reviews/{reviewId}","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Chi tiết phân tích","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"reviewId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],"body":null,"multipart":false,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "directUpdate": {"id":"API-DIRECT-04","method":"POST","path":"/projects/{projectId}/direct-reviews/{reviewId}/tests/{position}","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Cập nhật test trực tiếp","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"reviewId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"position","in":"path","required":true,"schema":{"type":"integer"}}],"body":{"type":"object","required":["version","status"],"properties":{"version":{"type":"integer"},"status":{"type":"string","enum":["PENDING","ACCEPTED","REJECTED"]},"reason":{"type":"string"},"verified":{"type":"boolean"},"candidate":{"type":"object"}}},"multipart":false,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "junitHistory": {"id":"API-JUNIT-01","method":"GET","path":"/junit/{kind}/{id}/{position}/{revision}","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Lịch sử chạy JUnit","parameters":[{"name":"kind","in":"path","required":true,"schema":{"type":"string"}},{"name":"id","in":"path","required":true,"schema":{"type":"string"}},{"name":"position","in":"path","required":true,"schema":{"type":"integer"}},{"name":"revision","in":"path","required":true,"schema":{"type":"integer"}}],"body":null,"multipart":false,"binary":false,"response":{"type":"array","items":{"type":"object"}},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "runJunit": {"id":"API-JUNIT-02","method":"POST","path":"/junit/{kind}/{id}/{position}/{revision}","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Chạy JUnit","parameters":[{"name":"kind","in":"path","required":true,"schema":{"type":"string"}},{"name":"id","in":"path","required":true,"schema":{"type":"string"}},{"name":"position","in":"path","required":true,"schema":{"type":"integer"}},{"name":"revision","in":"path","required":true,"schema":{"type":"integer"}}],"body":{"type":"object","properties":{"file":{"type":"string","format":"binary"},"source":{"type":"string"}}},"multipart":true,"binary":false,"response":{"type":"array","items":{"type":"object"}},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "junitReports": {"id":"API-JUNIT-03","method":"GET","path":"/junit/{kind}/{id}/batch","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Báo cáo JUnit","parameters":[{"name":"kind","in":"path","required":true,"schema":{"type":"string"}},{"name":"id","in":"path","required":true,"schema":{"type":"string"}},{"name":"batchId","in":"query","schema":{"type":"string","format":"uuid"}}],"body":null,"multipart":false,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "runJunitBatch": {"id":"API-JUNIT-04","method":"POST","path":"/junit/{kind}/{id}/batch","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Chạy tất cả test đã duyệt","parameters":[{"name":"kind","in":"path","required":true,"schema":{"type":"string"}},{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"body":{"type":"object","properties":{"file":{"type":"string","format":"binary"},"source":{"type":"string"}}},"multipart":true,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "listChoices": {"id":"API-CHOICES","method":"GET","path":"/projects/{projectId}/choices/{resource}","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Chọn tài nguyên trong dự án","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"resource","in":"path","required":true,"schema":{"type":"string"}}],"body":null,"multipart":false,"binary":false,"response":{"type":"array","items":{"type":"object"}},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "previewJunit": {"id":"API-JUNIT-05","method":"POST","path":"/junit/{kind}/{id}/batch/preview","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Đọc tệp Java trước khi chạy JUnit","parameters":[{"name":"kind","in":"path","required":true,"schema":{"type":"string"}},{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"body":{"type":"object","properties":{"file":{"type":"string","format":"binary"}},"required":["file"]},"multipart":true,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "createCandidate": {"id":"API-PR-TEST-01","method":"POST","path":"/analyses/{analysisId}/tests","roles":["DEVELOPER","REVIEWER","LEAD"],"description":"Thêm test thủ công vào lần phân tích PR hiện hành. Test mới cần được duyệt trước khi chạy.","parameters":[{"name":"analysisId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],"body":{"$ref":"#/components/schemas/TestRevisionInput"},"multipart":false,"binary":false,"response":{"$ref":"#/components/schemas/TestCandidate"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
+    "geminiStatus": {"id":"API-GEMINI-STATUS","method":"GET","path":"/projects/{projectId}/gemini-status","roles":["LEAD","DEVELOPER","REVIEWER"],"description":"Hạn mức nội bộ và mô hình Gemini khả dụng","parameters":[{"name":"projectId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],"body":null,"multipart":false,"binary":false,"response":{"type":"object"},"status":"IMPLEMENTED","auth":true,"priority":"P0"},
     "listTests": {
       "id": "API-069",
       "method": "GET",
@@ -6259,7 +6294,7 @@
         "REVIEWER",
         "LEAD"
       ],
-      "description": "Test ứng viên sinh qua job, không chạy code.",
+      "description": "Xem test từ AI hoặc test nhập thủ công. Chỉ test đã duyệt được chạy.",
       "parameters": [
         {
           "name": "analysisId",
@@ -6428,7 +6463,6 @@
       "method": "POST",
       "path": "/tests/{testId}/decisions",
       "roles": [
-        "DEVELOPER",
         "REVIEWER",
         "LEAD"
       ],
@@ -6954,7 +6988,8 @@
       "ops": [
         "listRepositories",
         "connectRepository",
-        "syncPulls"
+        "syncPulls",
+          "directReview"
       ]
     },
     {
@@ -7055,6 +7090,12 @@
       "name": "Test Laboratory",
       "ops": [
         "listTests",
+        "geminiStatus",
+        "createCandidate",
+        "previewJunit", "listChoices",
+        "junitReports", "runJunitBatch",
+        "junitHistory", "runJunit",
+        "directHistory", "directDetail", "directUpdate",
         "getTest",
         "listTestRevisions",
         "reviseTest",

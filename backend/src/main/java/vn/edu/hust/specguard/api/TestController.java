@@ -15,6 +15,11 @@ public class TestController {
         this.service=service;
         this.support=support;
     }
+    @PostMapping(value="/analyses/{analysisId}/tests",consumes="application/json")
+    public ResponseEntity<?> createCandidate(@PathVariable Map<String,String> path,HttpServletRequest request,HttpServletResponse response,Authentication authentication,@RequestBody JsonNode body){
+        Call c=support.call("createCandidate","TestRevisionInput",path,body,request,response,null,authentication);
+        return support.respond(201,service.handle(c));
+    }
     @GetMapping(value="/analyses/{analysisId}/tests")
     public ResponseEntity<?> listTests(@PathVariable Map<String,String> path,HttpServletRequest request,HttpServletResponse response,Authentication authentication){
         Call c=support.call("listTests","",path,null,request,response,null,authentication);

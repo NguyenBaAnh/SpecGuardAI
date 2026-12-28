@@ -3,6 +3,9 @@ import com.fasterxml.jackson.databind.*;
 import java.net.URI;
 import java.net.http.*;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -25,6 +28,22 @@ public class GitHubAdapter implements GitProvider {
     }
     private record Reply(JsonNode json,boolean next){
     }
+    static ApiException accessError(int status,HttpHeaders headers){
+        if ("0".equals(headers.firstValue("x-ratelimit-remaining").orElse(""))) {
+            String retry="Hãy thử lại sau khi hạn mức được đặt lại.";
+            try {
+                var reset=Instant.ofEpochSecond(Long.parseLong(headers.firstValue("x-ratelimit-reset").orElse("")));
+                var local=reset.atZone(ZoneId.of("Asia/Ho_Chi_Minh"));
+                retry="Thử lại sau "+local.format(DateTimeFormatter.ofPattern("HH:mm:ss dd/MM/yyyy"))+" (giờ Việt Nam).";
+            } catch (NumberFormatException | java.time.DateTimeException ignored) {
+                // Some proxies omit the reset time.
+            }
+            return new ApiException(429,"GITHUB_RATE_LIMIT","Đã hết lượt đọc GitHub. "+retry);
+        }
+        if (status==429 || headers.firstValue("retry-after").isPresent())
+            return new ApiException(429,"GITHUB_RATE_LIMIT","GitHub đang giới hạn yêu cầu. Hãy thử lại sau.");
+        return ApiException.unavailable("GitHub từ chối truy cập. Kiểm tra quyền đọc kho mã và kết nối GitHub.");
+    }
     private Reply get(String path,String token){
         try{
             var req=HttpRequest.newBuilder(URI.create("https://api.github.com"+path)).timeout(Duration.ofSeconds(30)).header("Accept","application/vnd.github+json").header("X-GitHub-Api-Version","2022-11-28").header("User-Agent","SpecGuardAI");
@@ -32,7 +51,7 @@ public class GitHubAdapter implements GitProvider {
             var r=http.send(req.GET().build(),HttpResponse.BodyHandlers.ofString());
             if(r.statusCode()==404)throw ApiException.missing();
             if(r.statusCode()==401)throw ApiException.invalid("GitHub rejected credentials");
-            if(r.statusCode()==403||r.statusCode()==429)throw ApiException.unavailable("GitHub access denied or rate limited");
+            if(r.statusCode()==403||r.statusCode()==429)throw accessError(r.statusCode(),r.headers());
             if(r.statusCode()!=200)throw ApiException.unavailable("GitHub request failed");
             return new Reply(mapper.readTree(r.body()),r.headers().firstValue("Link").orElse("").contains("rel=\"next\""));
         }
@@ -70,6 +89,55 @@ public class GitHubAdapter implements GitProvider {
         if(!sha.matches("[0-9a-f]{40}"))throw ApiException.invalid("Invalid SHA");
         return get(base(owner,name)+"/commits/"+sha,token).json;
     }
+    public Map<String,byte[]> javaSources(String owner,String name,String sha,String token,List<String> changed) {
+        if (!sha.matches("[0-9a-f]{40}")) throw ApiException.invalid("Commit PR không hợp lệ.");
+        String git=base(owner,name)+"/git";
+        var listing=get(git+"/trees/"+sha+"?recursive=1",token).json;
+        if (listing.path("truncated").asBoolean()) throw ApiException.invalid("Cây mã GitHub quá lớn. Hãy dùng tệp thay thế.");
+        var entries=selectJava(listing.path("tree"),changed);
+        Map<String,byte[]> files=new LinkedHashMap<>();
+        int remaining=120000;
+        for(var e:entries.entrySet()){
+            var item=e.getValue();
+            int size=item.path("size").asInt(-1);
+            String hash=item.path("sha").asText();
+            if(size<0 || size>remaining || !hash.matches("[0-9a-f]{40}"))
+                throw ApiException.invalid("Mã Java vượt giới hạn 120.000 byte hoặc thiếu thông tin tệp.");
+            var blob=get(git+"/blobs/"+hash,token).json;
+            if(!hash.equals(blob.path("sha").asText()) || !"base64".equals(blob.path("encoding").asText()))
+                throw ApiException.unavailable("GitHub trả về mã nguồn không hợp lệ.");
+            byte[] bytes=Base64.getMimeDecoder().decode(blob.path("content").asText());
+            if(bytes.length!=size) throw ApiException.unavailable("GitHub trả về tệp không đầy đủ.");
+            files.put(e.getKey(),bytes);
+            remaining-=size;
+        }
+        return files;
+    }
+
+    static Map<String,JsonNode> selectJava(JsonNode tree,List<String> changed) {
+        Set<String> required=new LinkedHashSet<>(),roots=new HashSet<>();
+        for(String path:changed) {
+            if(!path.endsWith(".java") || ("/"+path).contains("/src/test/")) continue;
+            required.add(path);
+            int i=("/"+path).lastIndexOf("/src/main/java/");
+            if(i>=0) roots.add(path.substring(0,i+"src/main/java/".length()));
+        }
+        Map<String,JsonNode> module=new LinkedHashMap<>(),modified=new LinkedHashMap<>();
+        for(var item:tree){
+            String path=item.path("path").asText();
+            if(!"blob".equals(item.path("type").asText()) || !path.endsWith(".java")
+                || !item.path("mode").asText().startsWith("100") || ("/"+path).contains("/src/test/")) continue;
+            if(required.contains(path)) modified.put(path,item);
+            if(required.contains(path) || roots.stream().anyMatch(path::startsWith)) module.put(path,item);
+        }
+        if(required.isEmpty() || modified.size()!=required.size())
+            throw ApiException.invalid("Không tìm thấy đủ mã Java thay đổi trong PR. Hãy chọn tệp thay thế.");
+        if(modified.size()>50) throw ApiException.invalid("PR vượt 50 tệp Java. Hãy chọn tệp thay thế.");
+        // Include unchanged helpers in small modules without fetching an entire monorepo.
+        return module.size()<=12 && module.values().stream().mapToLong(n->n.path("size").asLong()).sum()<=120000
+            ?module:modified;
+    }
+
     public SyncBundle fetch(String owner,String name,String token){
         String base=base(owner,name);
         var prs=pages(base+"/pulls?state=all&sort=updated&direction=desc",token);

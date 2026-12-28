@@ -1,0 +1,58 @@
+{
+  "kind": "direct",
+  "id": "df1aa906-b357-4b74-b540-85c9412c2e1c",
+  "report": {
+    "id": "509f984c-7f0e-4076-bb36-3b409d988668",
+    "total": 3,
+    "status": "DONE",
+    "createdAt": "2026-12-28T08:32:01.531744Z",
+    "headSha": null,
+    "candidateTotal": 1,
+    "pass": 3,
+    "fail": 0,
+    "errors": 0,
+    "skipped": 0,
+    "aborted": 0,
+    "successPercent": 100
+  },
+  "total": 3,
+  "pass": 3,
+  "fail": 0,
+  "errors": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "successPercent": 100,
+  "rows": [
+    {
+      "testTitle": "WalletDemo java",
+      "revision": 5,
+      "status": "PASS",
+      "details": "╷\n└─ JUnit Jupiter ✔\n   └─ SpecGuardGeneratedTest ✔\n      ├─ partialWithdrawal() ✔\n      ├─ overdraw() ✔\n      └─ fullWithdrawal() ✔\n\nTest run finished after 232 ms\n[         2 containers found      ]\n[         0 containers skipped    ]\n[         2 containers started    ]\n[         0 containers aborted    ]\n[         2 containers successful ]\n[         0 containers failed     ]\n[         3 tests found           ]\n[         0 tests skipped         ]\n[         3 tests started         ]\n[         0 tests aborted         ]\n[         3 tests successful      ]\n[         0 tests failed          ]\n\n",
+      "sourceKind": "SAVED",
+      "durationMs": 3423,
+      "position": 0,
+      "resourceId": "df1aa906-b357-4b74-b540-85c9412c2e1c",
+      "summary": {
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "aborted": 0,
+        "errors": 0,
+        "methods": [
+          {
+            "name": "partialWithdrawal()",
+            "status": "PASS"
+          },
+          {
+            "name": "overdraw()",
+            "status": "PASS"
+          },
+          {
+            "name": "fullWithdrawal()",
+            "status": "PASS"
+          }
+        ]
+      }
+    }
+  ]
+}

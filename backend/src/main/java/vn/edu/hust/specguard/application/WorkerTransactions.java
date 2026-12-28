@@ -83,7 +83,7 @@ public class WorkerTransactions {
         if(output==null)reasons.add("No LLM or semantic compliance assessment in rule-only mode.");
         else reasons.add("LLM risk is advisory, not a calibrated probability.");
         boolean current=db.count("select count(*) from pull_requests p where p.id=? and p.current_snapshot_id=? and not exists(select spec_version_id from job_spec_versions where job_id=? except select spec_version_id from pr_spec_links where pr_id=p.id) and not exists(select spec_version_id from pr_spec_links where pr_id=p.id except select spec_version_id from job_spec_versions where job_id=?)",snap.get("prId"),snapshot,job,job)==1;
-        UUID analysis=db.insertId("insert into analysis_results(job_id,snapshot_id,summary,model,prompt_version,freshness,context_complete,test_gaps) values(?,?,?,?,?,?,?,?::jsonb) returning id",job,snapshot,output==null?String.join(" ",reasons):output.path("summary").asText(),output==null?"rule-based":db.one("select model from ai_configurations where id=?",j.get("configId")).get("model"),output==null?"rules-v1":"gemini-v13",current?"CURRENT":"STALE",complete,db.json(source&&!tests?List.of(Map.of("kind","NO_CHANGED_TEST","heuristic",true)):List.of()));
+        UUID analysis=db.insertId("insert into analysis_results(job_id,snapshot_id,summary,model,prompt_version,freshness,context_complete,test_gaps) values(?,?,?,?,?,?,?,?::jsonb) returning id",job,snapshot,output==null?String.join(" ",reasons):output.path("summary").asText(),output==null?"rule-based":j.get("requestedModel")!=null?j.get("requestedModel"):db.one("select model from ai_configurations where id=?",j.get("configId")).get("model"),output==null?"rules-v1":"gemini-v13",current?"CURRENT":"STALE",complete,db.json(source&&!tests?List.of(Map.of("kind","NO_CHANGED_TEST","heuristic",true)):List.of()));
         db.execute("insert into risk_assessments(analysis_id,score,level,reasons,feature_mask,features) values(?,?,?,?::jsonb,?::jsonb,?::jsonb)",analysis,result.score(),result.level(),db.json(reasons),db.json(result.featureMask()),db.json(features));
         for(var c:db.rows("select c.id,c.spec_version_id from acceptance_criteria c join job_spec_versions v on v.spec_version_id=c.spec_version_id where v.job_id=?",job)){
             String status="UNKNOWN", evidence=null;
@@ -118,7 +118,7 @@ public class WorkerTransactions {
             if(title.isBlank()||title.length()>300||code.length()>16000||!code.contains("@Test")||!code.contains("org.junit.jupiter")||code.matches("(?s).*(Runtime|ProcessBuilder|java\\.io|java\\.net|java\\.nio|System\\.|reflect|ClassLoader).*" )||!t.has("input")||!t.hasNonNull("expected"))continue;
             UUID id=db.insertId("insert into test_candidates(analysis_id) values(?) returning id",analysis);
             db.execute("insert into test_revisions(candidate_id,number,title,code) values(?,1,?,?)",id,title,code);
-            db.execute("insert into test_data(candidate_id,revision,input_json,expected_json,needs_confirmation) values(?,1,?::jsonb,?::jsonb,true)",id,db.json(t.get("input")),db.json(t.get("expected")));
+            db.execute("insert into test_data(candidate_id,revision,input_json,expected_json,needs_confirmation) values(?,1,?::jsonb,?::jsonb,true)",id,db.json(t.get("input").isObject()?t.get("input"):Map.of("value",t.get("input"))),db.json(t.get("expected")));
             db.execute("insert into test_revision_criteria(candidate_id,revision,analysis_id,criterion_id) values(?,1,?,?)",id,analysis,criterion);
         }
     }
@@ -131,11 +131,12 @@ public class WorkerTransactions {
     private static boolean isJavaTest(String p){
         return p.endsWith(".java")&&(p.contains("/src/test/")||p.startsWith("src/test/")||p.endsWith("Test.java")||p.endsWith("Tests.java"));
     }
-    @Transactional public void fail(UUID job,UUID lease,String message){
+    @Transactional public void fail(UUID job,UUID lease,String message){fail(job,lease,message,true);}
+    @Transactional public void fail(UUID job,UUID lease,String message,boolean retry){
         var row=db.optional("select attempts from analysis_jobs where id=? and status='RUNNING' and lease_token=? for update",job,lease);
         if(row==null)return;
         int attempts=((Number)row.get("attempts")).intValue();
-        if(attempts>=3)db.execute("update analysis_jobs set status='FAILED',error_message=?,finished_at=now(),lease_token=null,lease_until=null where id=?",message,job);
+        if(!retry||attempts>=3)db.execute("update analysis_jobs set status='FAILED',error_message=?,finished_at=now(),lease_token=null,lease_until=null where id=?",message,job);
         else{
             db.execute("update analysis_jobs set status='PENDING',error_message=?,lease_token=null,lease_until=null where id=?",message,job);
             db.execute("insert into outbox_events(job_id,attempt_no) values(?,?) on conflict do nothing",job,attempts+1);

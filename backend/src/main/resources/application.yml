@@ -32,7 +32,6 @@ specguard:
   encryption-key: ${SECRET_ENCRYPTION_KEY}
   secure-cookies: ${SECURE_COOKIES:true}
   origins: ${CORS_ORIGINS:http://localhost:5173}
-  creator-emails: ${PROJECT_CREATOR_EMAILS:}
   admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
   admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
   github-page-cap: ${GITHUB_PAGE_CAP:2}
