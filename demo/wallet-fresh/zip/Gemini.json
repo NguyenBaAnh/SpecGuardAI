@@ -1,0 +1,17 @@
+[
+  {
+    "input": "{\"balance\": 100, \"amount\": 60}",
+    "expected": "40",
+    "code": "@Test void testPartialWithdrawal() { assertEquals(40, WalletDemo.remaining(100, 60)); }"
+  },
+  {
+    "input": "{\"balance\": 100, \"amount\": 100}",
+    "expected": "0",
+    "code": "@Test void testFullWithdrawal() { assertEquals(0, WalletDemo.remaining(100, 100)); }"
+  },
+  {
+    "input": "{\"balance\": 100, \"amount\": 101}",
+    "expected": "IllegalArgumentException",
+    "code": "@Test void testOverdraftWithdrawal() { assertThrows(IllegalArgumentException.class, () -> WalletDemo.remaining(100, 101)); }"
+  }
+]
