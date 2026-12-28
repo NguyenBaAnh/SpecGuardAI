@@ -60,7 +60,7 @@ async function main(){
  async function generate(item){
    const {p,label}=item
    await input(item)
-   if(await p.locator('#gemini-model').count())await p.selectOption('#gemini-model','gemini-3.1-flash-lite',{timeout:20000})
+   if(await p.locator('#gemini-model').count())await require('./gemini-model.cjs').selectFlashLite(p)
    await click(p,'Phân tích và sinh test')
    await p.locator('.direct article,.direct [role=alert]').first().waitFor({timeout:135000})
    if(await p.locator('.direct [role=alert]').count())throw Error(await p.locator('.direct [role=alert]').innerText())

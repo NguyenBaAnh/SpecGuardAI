@@ -113,7 +113,7 @@ async function main(){
  await dev.selectOption('#field-prId',{label:await pr.textContent()})
  await dev.locator('#field-prId option:checked').filter({hasText:/SpecGuardAI.*#1\b/}).waitFor({state:'attached'})
  await dev.selectOption('#strategy','HYBRID')
- await dev.selectOption('#gemini-model','gemini-3.1-flash-lite',{timeout:20000})
+ await require('./gemini-model.cjs').selectFlashLite(dev)
  console.log(await dev.getByText(/lượt nội bộ hôm nay/).innerText())
  await submit(dev,202)
  await dev.getByText(/Phân tích hoàn tất|Phân tích thất bại/).first().waitFor({timeout:150000})

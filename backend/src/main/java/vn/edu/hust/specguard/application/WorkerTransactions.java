@@ -118,9 +118,22 @@ public class WorkerTransactions {
             if(title.isBlank()||title.length()>300||code.length()>16000||!code.contains("@Test")||!code.contains("org.junit.jupiter")||code.matches("(?s).*(Runtime|ProcessBuilder|java\\.io|java\\.net|java\\.nio|System\\.|reflect|ClassLoader).*" )||!t.has("input")||!t.hasNonNull("expected"))continue;
             UUID id=db.insertId("insert into test_candidates(analysis_id) values(?) returning id",analysis);
             db.execute("insert into test_revisions(candidate_id,number,title,code) values(?,1,?,?)",id,title,code);
-            db.execute("insert into test_data(candidate_id,revision,input_json,expected_json,needs_confirmation) values(?,1,?::jsonb,?::jsonb,true)",id,db.json(t.get("input").isObject()?t.get("input"):Map.of("value",t.get("input"))),db.json(t.get("expected")));
+            String exception=expectedException(code,t.get("expected"));
+            db.execute("insert into test_data(candidate_id,revision,input_json,expected_json,exception_type,needs_confirmation) values(?,1,?::jsonb,?::jsonb,?,true)",id,db.json(t.get("input").isObject()?t.get("input"):Map.of("value",t.get("input"))),exception==null?db.json(t.get("expected")):null,exception);
             db.execute("insert into test_revision_criteria(candidate_id,revision,analysis_id,criterion_id) values(?,1,?,?)",id,analysis,criterion);
         }
+    }
+    // The PR prompt puts exception names in expected. Require a matching JUnit assertion.
+    static String expectedException(String code,JsonNode expected){
+        if(!expected.isTextual())return null;
+        String name=expected.textValue().strip();
+        if(name.length()>255||!name.matches("[\\w$]+(?:\\.[\\w$]+)*"))return null;
+        var assertion=java.util.regex.Pattern.compile("\\bassertThrows(?:Exactly)?\\s*\\(\\s*([\\w.$]+)\\s*\\.class\\s*,").matcher(code);
+        while(assertion.find()){
+            String type=assertion.group(1);
+            if(type.equals(name)||type.endsWith("."+name))return type;
+        }
+        return null;
     }
     private static BigDecimal decimal(Object v){
         return new BigDecimal(v.toString());
