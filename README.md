@@ -2,11 +2,11 @@
 Môn Thiết kế & Xây dựng phần mềm, Chủ đề 02. Java 21, Spring Boot 3.5.16; React/TypeScript; PostgreSQL 16; RabbitMQ; Gemini tùy chọn. Bản tổng hợp trên nền ứng dụng 0.15.0, không đổi version runtime.
 
 ## Bắt đầu
-1. Giải nén vào thư mục không dấu (ví dụ C:/Projects/SpecGuardAI). Nếu đã có bản chạy ổn định: sao lưu, chỉ lấy tài liệu mới, các script đã sửa và thư mục demo; không thay .env/kho dữ liệu.
-2. Mở Docker Desktop. Nếu cài mới: powershell -NoProfile -ExecutionPolicy Bypass -File .\SETUP_ENV.ps1.
-3. Double-click START_PHASE15.bat hoặc chạy Docker Compose theo README_PHASE15.md.
+1. Clone hoặc giải nén vào thư mục riêng, ví dụ `C:/Projects/SpecGuardAI`. Xem [hướng dẫn cài đặt và tài khoản thử](docs/16-final-delivery/2026/SpecGuardAI_Cai_dat.pdf).
+2. Mở Docker Desktop với Linux containers. Nếu máy đang chạy bản khác, dừng nhóm container cũ trước khi dùng lại các cổng 5173, 8080, 5433, 5672 và 15672. Giữ nguyên volume và tệp `.env` của bản cũ.
+3. Mở CMD tại thư mục gốc. Nếu chưa có `.env`, chạy `powershell.exe -NoProfile -File .\SETUP_ENV.ps1` và nhập email quản trị. Sau đó mở `START_FULLSTACK.bat`. Lần đầu cần Internet để Docker tải thư viện. Đợi đến khi cửa sổ hiển thị địa chỉ giao diện.
 4. Mở http://localhost:5173; backend health http://localhost:8080/health.
-5. Kiểm thử: powershell -NoProfile -ExecutionPolicy Bypass -File .\RUN_TESTS_PHASE15.ps1 (JDK 21, Maven 3.9+, Node 22.12+, Python 3.11+, Docker). Script dùng npm.cmd và tạm thiết lập UTC khi Maven chạy.
+5. Đăng nhập ADMIN bằng email và mật khẩu ban đầu trong `.env`. Ba tài khoản dự án trong hướng dẫn cần đăng ký qua giao diện. Để thử mà chưa có khóa Gemini, tạo dự án rồi chọn Kho mã → Nhập mã trực tiếp → chọn `demo/WalletDemo.java` → Xem trước.
 6. Phase 14: cd evaluation; python evaluate.py (không cần key). Gemini tùy chọn, đừng ghi key vào mã nguồn.
 
 ## Bàn giao
